@@ -1,0 +1,36 @@
+These are either `rails console` ruby or `rake` task commands for various common tasks.
+
+* Harvest all publications for a single author given a cap profile id (both alternate names on and off)
+
+```ruby
+AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: true)
+```
+
+* show publications that would be harvested for a given cap profile id (both alternate names on and off) but not actually add them to the profile
+
+```ruby
+author = Author.find_by_cap_profile_id(12345)
+ids_to_harvest = ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true).generate_ids
+pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) }
+titles = pubs.collect { |i| i.at_xpath('//PublicationItem/Title').text }
+```
+
+* find cap profile id given a sunet ID
+
+```ruby
+Author.find_by_sunetid(sunetid)
+```
+
+* pull latest author data from SUL-CAP given a cap profile id
+
+```
+rake cap:poll_for_cap_profile_id[12345]
+```
+
+* show all publications for given a cap profile id
+
+```ruby
+author = Author.find_by_cap_profile_id(12345)
+author.publications
+author.approved_publications
+```
