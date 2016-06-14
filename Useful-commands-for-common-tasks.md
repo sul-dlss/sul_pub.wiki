@@ -34,3 +34,11 @@ author = Author.find_by_cap_profile_id(12345)
 author.publications
 author.approved_publications
 ```
+
+* search ScienceWire for a specific sciencewire_id
+
+```ruby
+sciencewire_id='42708914'
+client=ScienceWireClient.new
+client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id])
+```
