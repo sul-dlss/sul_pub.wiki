@@ -1,6 +1,6 @@
 # Useful GIT Commands
 
-- Cutting a release with a log of recent pull requests merged to master
+#### Cutting a release with a log of recent pull requests merged to master
 ```sh
 git checkout master
 git pull
