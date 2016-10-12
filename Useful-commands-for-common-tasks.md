@@ -50,3 +50,11 @@ client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) # new cod
 pmid='25277988'
 pmclient=PubmedClient.new
 pmclient.fetch_records_for_pmid_list([pmid])
+```
+
+* search all sources by pmid; order is local database, then sciencewire, then pubmed
+
+```ruby
+pmid='25277988'
+result=PubmedHarvester.search_all_sources_by_pmid([pmid])
+```
