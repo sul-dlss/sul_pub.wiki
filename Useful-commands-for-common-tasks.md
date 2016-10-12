@@ -40,5 +40,6 @@ author.approved_publications
 ```ruby
 sciencewire_id='42708914'
 client=ScienceWireClient.new
-client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id])
+client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) # new code with alternate name searching
+# client.get_full_sciencewire_pubs_for_sciencewire_ids(sciencewire_id) # old code without alternate name searching (currently still in prod)
 ```
