@@ -43,3 +43,10 @@ client=ScienceWireClient.new
 client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) # new code with alternate name searching
 # client.get_full_sciencewire_pubs_for_sciencewire_ids(sciencewire_id) # old code without alternate name searching (currently still in prod)
 ```
+
+* search PubMed for a specific pmid
+
+```ruby
+pmid='25277988'
+pmclient=PubmedClient.new
+pmclient.fetch_records_for_pmid_list([pmid])
