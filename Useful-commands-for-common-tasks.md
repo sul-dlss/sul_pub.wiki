@@ -58,3 +58,17 @@ pmclient.fetch_records_for_pmid_list([pmid])
 pmid='25277988'
 result=PubmedHarvester.search_all_sources_by_pmid([pmid])
 ```
+
+* Update the pub-hash for a publication from the ScienceWire source record (as cached in our database, no new pull from ScienceWire)
+```ruby
+sciencewire_id='42708914'
+publication=Publication.where(:sciencewire_id=>sciencewire_id)[0]
+
+sw_source=SciencewireSourceRecord.where(:sciencewire_id=>sciencewire_id)[0]
+sw_source.source_data # edit the record if needed
+
+pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
+publication.build_from_sciencewire_hash(pub_hash)
+publication.save
+
+```
