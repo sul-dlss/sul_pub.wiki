@@ -66,6 +66,7 @@ publication=Publication.where(:sciencewire_id=>sciencewire_id)[0]
 
 sw_source=SciencewireSourceRecord.where(:sciencewire_id=>sciencewire_id)[0]
 sw_source.source_data # edit the record if needed
+sw_source.save
 
 pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
 publication.build_from_sciencewire_hash(pub_hash)
