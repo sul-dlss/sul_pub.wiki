@@ -59,17 +59,43 @@ pmid='25277988'
 result=PubmedHarvester.search_all_sources_by_pmid([pmid])
 ```
 
-* Update the pub-hash for a publication from the ScienceWire source record (as cached in our database, no new pull from ScienceWire)
+* Update the pub-hash for a publication from the ScienceWire source record manually (as cached in our database, no new pull from ScienceWire)
+
+This is not a great idea and is only useful as a quick patch to an existing publication that is wrong in ScienceWire (e.g. a bad DOI in their system)
+
 ```ruby
 sciencewire_id='42708914'
-publication=Publication.where(:sciencewire_id=>sciencewire_id)[0]
+publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
 
-sw_source=SciencewireSourceRecord.where(:sciencewire_id=>sciencewire_id)[0]
-sw_source.source_data # edit the record if needed
+sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>sciencewire_id)
+puts sw_source.source_data
+sw_source.source_data.gsub!('some bad string','some fixed string')  # edit the record if needed
 sw_source.save
 
 pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
 publication.build_from_sciencewire_hash(pub_hash)
 publication.save
-
 ```
+
+* Get a Nokogiri XML Element with the publication data for Sciencewire given a sciencewire id
+
+```ruby
+sciencewire_id='42708914'
+result=ScienceWireClient.new.get_sw_xml_source_for_sw_id(sciencewire_id)
+```
+
+* Repull an existing sciencewire record publication data into the SciencewireSourceRecord document so you can update the local publication with the new data
+
+This is useful if an existing ScienceWire record is updated to correct data and we need to resync with them
+
+```ruby
+sciencewire_id='42708914'
+sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>sciencewire_id)
+sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire
+
+# now update the publication pubhash
+publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
+pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
+publication.build_from_sciencewire_hash(pub_hash)
+publication.save
+``` 
