@@ -40,8 +40,8 @@ author.approved_publications
 ```ruby
 sciencewire_id='42708914'
 client=ScienceWireClient.new
-client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) # new code with alternate name searching
-# client.get_full_sciencewire_pubs_for_sciencewire_ids(sciencewire_id) # old code without alternate name searching (currently still in prod)
+client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) # new 2.x code with alternate name searching
+# client.get_full_sciencewire_pubs_for_sciencewire_ids(sciencewire_id) # old 1.x code without alternate name searching (currently still in prod)
 ```
 
 * search PubMed for a specific pmid
@@ -91,7 +91,7 @@ This is useful if an existing ScienceWire record is updated to correct data and 
 ```ruby
 sciencewire_id='42708914'
 sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>sciencewire_id)
-sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire
+sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
 
 # now update the publication pubhash
 publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
