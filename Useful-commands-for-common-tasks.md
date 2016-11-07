@@ -27,6 +27,16 @@ author=Author.find_by_sunetid(sunetid)
 rake cap:poll_for_cap_profile_id[12345]
 ```
 
+or
+
+```
+cap_profile_id='12345'
+cap_http_client = CapHttpClient.new
+record = cap_http_client.get_auth_profile(cap_profile_id)
+poller = CapAuthorsPoller.new
+poller.process_record(record)
+```
+
 * show all publications for given a cap profile id
 
 ```ruby
