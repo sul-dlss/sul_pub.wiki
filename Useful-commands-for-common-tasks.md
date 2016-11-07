@@ -18,7 +18,7 @@ titles = pubs.collect { |i| i.at_xpath('//PublicationItem/Title').text }
 * find cap profile id given a sunet ID
 
 ```ruby
-Author.find_by_sunetid(sunetid)
+author=Author.find_by_sunetid(sunetid)
 ```
 
 * pull latest author data from SUL-CAP given a cap profile id
