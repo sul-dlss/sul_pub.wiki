@@ -38,6 +38,14 @@ poller = CapAuthorsPoller.new
 poller.process_record(record)
 ```
 
+* harvest all publications for a given cap profile id 
+
+```ruby
+# note, you may want to pull the latest profile data from CAP before doing this, command shown above
+RAILS_ENV=production bundle exec rake sw:cap_profile_harvest[41135]  # with default flag for alternate names data harvesting (currently false as of 12/1/2016)
+
+RAILS_ENV=production bundle exec rake sw:cap_profile_harvest_alt_names[41135]  # force alternate names data harvesting to be true
+```
 * show all publications for given a cap profile id
 
 ```ruby
