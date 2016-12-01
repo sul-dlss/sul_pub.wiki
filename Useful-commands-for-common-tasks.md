@@ -51,8 +51,7 @@ author.approved_publications
 ```ruby
 sciencewire_id='42708914'
 client=ScienceWireClient.new
-client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) # new 2.x code with alternate name searching
-# client.get_full_sciencewire_pubs_for_sciencewire_ids(sciencewire_id) # old 1.x code without alternate name searching (currently still in prod)
+client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) 
 ```
 
 * search PubMed for a specific pmid
