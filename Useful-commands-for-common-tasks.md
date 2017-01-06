@@ -24,7 +24,7 @@ author.author_identities # gives the users alternate names data
 
 * pull latest author data from SUL-CAP given a cap profile id
 
-```ruby
+```
 RAILS_ENV=production bundle exec rake cap:poll_for_cap_profile_id[12345]  # pulls in latest author identities as well as main author info
 ```
 
@@ -40,7 +40,7 @@ poller.process_record(record)
 
 * harvest all publications for a given cap profile id 
 
-```ruby
+```
 # note, you may want to pull the latest profile data from CAP before doing this, command shown above
 RAILS_ENV=production bundle exec rake sw:cap_profile_harvest[41135]  # with default flag for alternate names data harvesting (currently false as of 12/1/2016) ... default is in config/settings.yml (USE_AUTHOR_IDENTITIES)
 
