@@ -24,13 +24,13 @@ author.author_identities # gives the users alternate names data
 
 * pull latest author data from SUL-CAP given a cap profile id
 
-```
+```ruby
 RAILS_ENV=production bundle exec rake cap:poll_for_cap_profile_id[12345]  # pulls in latest author identities as well as main author info
 ```
 
 or
 
-```
+```ruby
 cap_profile_id='12345'
 cap_http_client = CapHttpClient.new
 record = cap_http_client.get_auth_profile(cap_profile_id)
