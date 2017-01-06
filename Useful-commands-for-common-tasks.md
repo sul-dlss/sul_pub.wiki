@@ -45,6 +45,19 @@ author = Author.find_by_cap_profile_id(12345)
 pub=Publication.find_or_create_by_pmid('20337330')  # this will pull from PubMed and create a pub record if it doesn't exist
 ScienceWireHarvester.new.add_contribution_for_harvest_suggestion(author,pub) # add this publication to this author
 ```
+
+For multiple PMIDs:
+
+```ruby
+pmids=%w{19752419 19752420 19674727 21526923 22555112 23337555 24835760 24727261 24652518 25307130 26143666 26086920 26681392}
+author = Author.find_by_cap_profile_id(12345)
+harvester=ScienceWireHarvester.new
+pmids.each do |pmid| 
+   pub=Publication.find_or_create_by_pmid(pmid)
+   harvester.add_contribution_for_harvest_suggestion(author,pub)
+end
+```
+
 * harvest all publications for a given cap profile id 
 
 ```
