@@ -38,6 +38,13 @@ poller = CapAuthorsPoller.new
 poller.process_record(record)
 ```
 
+* Create a new publication from a PMID and associate with an author
+
+```ruby
+author = Author.find_by_cap_profile_id(12345)
+pub=Publication.find_or_create_by_pmid('20337330')  # this will pull from PubMed and create a pub record if it doesn't exist
+ScienceWireHarvester.new.add_contribution_for_harvest_suggestion(author,pub) # add this publication to this author
+```
 * harvest all publications for a given cap profile id 
 
 ```
