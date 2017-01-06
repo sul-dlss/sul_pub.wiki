@@ -25,7 +25,7 @@ author.author_identities # gives the users alternate names data
 * pull latest author data from SUL-CAP given a cap profile id
 
 ```
-rake cap:poll_for_cap_profile_id[12345]  # pulls in latest author identities as well as main author info
+RAILS_ENV=production bundle exec rake cap:poll_for_cap_profile_id[12345]  # pulls in latest author identities as well as main author info
 ```
 
 or
