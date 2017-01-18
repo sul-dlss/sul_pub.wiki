@@ -48,6 +48,7 @@ ScienceWireHarvester.new.add_contribution_for_harvest_suggestion(author,pub) # a
 #authorship_hash = {:featured=>'false',:visibility=>'public',:status=>'new',:cap_profile_id=>author.cap_profile_id}
 #pub.contributions.build_or_update(author, authorship_hash)
 pub.add_all_db_contributions_to_my_pub_hash
+pub.save
 ```
 
 To add multiple PMIDs to an author:
@@ -60,6 +61,7 @@ pmids.each do |pmid|
    pub=Publication.find_or_create_by_pmid(pmid)
    harvester.add_contribution_for_harvest_suggestion(author,pub)
    pub.add_all_db_contributions_to_my_pub_hash
+   pub.save
 end
 ```
 
