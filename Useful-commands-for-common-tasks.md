@@ -44,6 +44,8 @@ poller.process_record(record)
 author = Author.find_by_cap_profile_id(84517)
 pub=Publication.find_or_create_by_pmid('20337330')  # this will pull from PubMed and create a pub record if it doesn't exist
 ScienceWireHarvester.new.add_contribution_for_harvest_suggestion(author,pub) # add this publication to this author
+authorship_hash = {:featured=>'false',:visibility=>'public',:status=>'new',:cap_profile_id=>author.cap_profile_id}
+pub.contributions.build_or_update(author, authorship_hash)
 pub.add_all_db_contributions_to_my_pub_hash
 ```
 
@@ -56,6 +58,8 @@ harvester=ScienceWireHarvester.new
 pmids.each do |pmid| 
    pub=Publication.find_or_create_by_pmid(pmid)
    harvester.add_contribution_for_harvest_suggestion(author,pub)
+   authorship_hash = {:featured=>'false',:visibility=>'public',:status=>'new',:cap_profile_id=>author.cap_profile_id}
+   pub.contributions.build_or_update(author, authorship_hash)
    pub.add_all_db_contributions_to_my_pub_hash
 end
 ```
