@@ -6,7 +6,7 @@ Periodically, we'll get an email or HelpSU ticket saying that we need to "catch 
 We'll do a specific targeted retrieval of known/manually determined citations for this faculty member and use a rake task to harvest those citations from ScienceWire.  Once we've made the authorship association for this faculty member, we can either wait for overnight processing to pick them up or send a note to CAP support to ask them to do a directed harvest for those faculty.
 
 ## Step-by-step guide
-Support staff (typically Peter or Grace) generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  Grace typically manually go into Web of Knowledge (another Thomson Reuters service and do a manual search to create a search result) for the faculty member.  See the spreadsheet below.
+Support staff (typically Peter or Grace) generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  Grace typically manually go into Web of Knowledge (another Thomson Reuters service and do a manual search to create a search result) for the faculty member.  See the spreadsheet below.  See https://github.com/sul-dlss/sul_pub/wiki/ScienceWire---manual-searching
 
 Export the spreadsheet as a tab-delimited file **(NOT COMMA!)**, with WOSID in the first column and profile ID in the second column.  Spaces are also fine to separate the columns.  You do not have to worry about duplicate citations, the script will only import new citations.  You do not need a header.  The format of the file **should have carriage returns and line feeds **to separate new lines.  Use a text editor that is capable of saving files in this way (i.e. both CR and LF).
 
