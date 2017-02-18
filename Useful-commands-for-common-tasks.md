@@ -5,6 +5,14 @@ These are either `rails console` ruby or `rake` task commands for various common
 ```ruby
 AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: true)
 ```
+* rebuild the pubhash from the source record in the database (useful if the methods that parse source records into pub hashes change)
+
+```ruby
+pub=Publication.find_by_pmid('12345') # OR 
+pub=Publication.find_by_sciencewire_id('12345')
+pub.rebuild_pub_hash
+pub.save
+```
 
 * show publications that would be harvested for a given cap profile id (both alternate names on and off) but not actually add them to the profile
 
