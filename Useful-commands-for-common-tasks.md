@@ -16,6 +16,20 @@ pub.rebuild_pub_hash
 pub.save
 ```
 
+### Rebuild all publication pubhash from source records for a given sunetID or capprofileID
+
+This is useful if the parsing or other algorithms used to be build the pubhash from a source records changes.  Note that it doesn't re-pull the source record itself from pubmed or scincewire- it just reparses the data we already have and rebuilds the pub hash.
+
+```ruby
+
+author=Author.find_by_sunet('sunet') # or
+author=Author.find_by_cap_profile_id(12345))
+
+author.publications.each do |pub|
+  pub.rebuild_pub_hash
+  pub.save
+end
+``` 
 ### Show publications that would be harvested for a given cap profile id (both alternate names on and off) but not actually add them to the profile
 
 ```ruby
@@ -155,13 +169,4 @@ publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
 pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
 publication.build_from_sciencewire_hash(pub_hash)
 publication.save
-``` 
-
-### Rebuild the pubhash from the PubMed Source record for a given sunetID
-
-This is useful if the parsing or other algorithms used to be build the pubhash from a pubmed source records changes.  Note that it doesn't re-pull the source record itself from pubmed - it just reparses and rebuilds the pub hash.
-
-```ruby
-
-
 ``` 
