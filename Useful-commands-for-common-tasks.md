@@ -1,11 +1,13 @@
 These are either `rails console` ruby or `rake` task commands for various common tasks.
 
-* Harvest all publications for a single author given a cap profile id (both alternate names on and off)
+### Harvest all publications for a single author given a cap profile id (both alternate names on and off)
 
 ```ruby
 AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: true)
 ```
-* rebuild the pubhash from the source record in the database (useful if the methods that parse source records into pub hashes change)
+### Rebuild the pubhash from the source record in the database
+
+Useful if the methods that parse source records into pub hashes change
 
 ```ruby
 pub=Publication.find_by_pmid('12345') # OR 
@@ -14,7 +16,7 @@ pub.rebuild_pub_hash
 pub.save
 ```
 
-* show publications that would be harvested for a given cap profile id (both alternate names on and off) but not actually add them to the profile
+### Show publications that would be harvested for a given cap profile id (both alternate names on and off) but not actually add them to the profile
 
 ```ruby
 author = Author.find_by_cap_profile_id(12345)
@@ -23,14 +25,14 @@ pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_f
 titles = pubs.collect { |i| i.at_xpath('//PublicationItem/Title').text }
 ```
 
-* find cap profile id given a sunet ID
+### Find cap profile id given a sunet ID
 
 ```ruby
 author=Author.find_by_sunetid(sunetid)
 author.author_identities # gives the users alternate names data
 ```
 
-* pull latest author data from SUL-CAP given a cap profile id
+### Pull latest author data from SUL-CAP given a cap profile id
 
 ```
 RAILS_ENV=production bundle exec rake cap:poll_for_cap_profile_id[12345]  # pulls in latest author identities as well as main author info
@@ -46,7 +48,7 @@ poller = CapAuthorsPoller.new
 poller.process_record(record)
 ```
 
-* Create a new publication from a PMID and associate with an author
+### Create a new publication from a PMID and associate with an author
 
 ```ruby
 author = Author.find_by_cap_profile_id(84517)
@@ -73,7 +75,7 @@ pmids.each do |pmid|
 end
 ```
 
-* harvest all publications for a given cap profile id 
+### Harvest all publications for a given cap profile id 
 
 ```
 # note, you may want to pull the latest profile data from CAP before doing this, command shown above
@@ -81,7 +83,7 @@ RAILS_ENV=production bundle exec rake sw:cap_profile_harvest[41135]  # with defa
 
 RAILS_ENV=production bundle exec rake sw:cap_profile_harvest_alt_names[41135]  # force alternate names data harvesting to be true
 ```
-* show all publications for given a cap profile id
+### Show all publications for given a cap profile id
 
 ```ruby
 author = Author.find_by_cap_profile_id(12345)
@@ -89,7 +91,7 @@ author.publications
 author.approved_publications
 ```
 
-* search ScienceWire for a specific sciencewire_id
+### Search ScienceWire for a specific sciencewire_id
 
 ```ruby
 sciencewire_id='42708914'
@@ -97,7 +99,7 @@ client=ScienceWireClient.new
 client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) 
 ```
 
-* search PubMed for a specific pmid
+### Search PubMed for a specific pmid
 
 ```ruby
 pmid='25277988'
@@ -105,14 +107,14 @@ pmclient=PubmedClient.new
 pmclient.fetch_records_for_pmid_list([pmid])
 ```
 
-* search all sources by pmid; order is local database, then sciencewire, then pubmed
+### Search all sources by pmid; order is local database, then sciencewire, then pubmed
 
 ```ruby
 pmid='25277988'
 result=PubmedHarvester.search_all_sources_by_pmid([pmid])
 ```
 
-* Update the pub-hash for a publication from the ScienceWire source record manually (as cached in our database, no new pull from ScienceWire)
+### Update the pub-hash for a publication from the ScienceWire source record manually (as cached in our database, no new pull from ScienceWire)
 
 This is not a great idea and is only useful as a quick patch to an existing publication that is wrong in ScienceWire (e.g. a bad DOI in their system)
 
@@ -130,14 +132,14 @@ publication.build_from_sciencewire_hash(pub_hash)
 publication.save
 ```
 
-* Get a Nokogiri XML Element with the publication data for Sciencewire given a sciencewire id
+### Get a Nokogiri XML Element with the publication data for Sciencewire given a sciencewire id
 
 ```ruby
 sciencewire_id='42708914'
 result=ScienceWireClient.new.get_sw_xml_source_for_sw_id(sciencewire_id)
 ```
 
-* Repull an existing sciencewire record publication data into the SciencewireSourceRecord document so you can update the local publication with the new data
+### Repull an existing sciencewire record publication data into the SciencewireSourceRecord document so you can update the local publication with the new data
 
 This is useful if an existing ScienceWire record is updated to correct data and we need to resync with them
 
@@ -147,9 +149,19 @@ sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>sciencewire_id)
 sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
 sw_source.save
 
-# now update the publication pubhash
+Now update the publication pubhash
+
 publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
 pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
 publication.build_from_sciencewire_hash(pub_hash)
 publication.save
+``` 
+
+### Rebuild the pubhash from the PubMed Source record for a given sunetID
+
+This is useful if the parsing or other algorithms used to be build the pubhash from a pubmed source records changes.  Note that it doesn't re-pull the source record itself from pubmed - it just reparses and rebuilds the pub hash.
+
+```ruby
+
+
 ``` 
