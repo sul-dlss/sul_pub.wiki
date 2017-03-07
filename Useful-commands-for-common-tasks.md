@@ -159,9 +159,9 @@ sciencewire_id='42708914'
 result=ScienceWireClient.new.get_sw_xml_source_for_sw_id(sciencewire_id)
 ```
 
-### Repull an existing sciencewire record publication data into the SciencewireSourceRecord document so you can update the local publication with the new data
+### Update an existing sciencewire record publication data into the SciencewireSourceRecord document
 
-This is useful if an existing ScienceWire record is updated to correct data and we need to resync with them
+This is useful if an existing ScienceWire record is updated to correct data and we need to resync with them and then update the local publication with the new data
 
 ```ruby
 sciencewire_id='42708914'
@@ -169,7 +169,7 @@ sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>sciencewire_id)
 sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
 sw_source.save
 
-Now update the publication pubhash
+# Now update the publication pubhash
 
 publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
 pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
