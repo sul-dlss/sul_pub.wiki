@@ -89,6 +89,12 @@ pmids.each do |pmid|
 end
 ```
 
+or 
+
+```ruby
+# import the provided list of PMIDs from a plain text file, no header row, one line per PMID, into the cap profile ID 12345
+RAILS_ENV=production bundle exec rake pubmed:pmid_profile_id_import['/tmp/list_of_pmids','12345']
+```
 ### Harvest all publications for a given cap profile id 
 
 ```
