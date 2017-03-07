@@ -22,7 +22,7 @@ This is useful if the parsing or other algorithms used to be build the pubhash f
 
 ```ruby
 
-author=Author.find_by_sunet('sunet') # or
+author=Author.find_by_sunetid('sunet') # or
 author=Author.find_by_cap_profile_id(12345)
 
 author.publications.each do |pub|
