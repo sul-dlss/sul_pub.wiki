@@ -1,5 +1,12 @@
 These are either `rails console` ruby or `rake` task commands for various common tasks.
 
+### Find cap profile id given a sunet ID
+
+```ruby
+author=Author.find_by_sunetid(sunetid)
+author.author_identities # gives the users alternate names data
+```
+
 ### Harvest all publications for a single author given a cap profile id (both alternate names on and off)
 
 ```ruby
@@ -37,13 +44,6 @@ author = Author.find_by_cap_profile_id(12345)
 ids_to_harvest = ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true).generate_ids
 pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) }
 titles = pubs.collect { |i| i.at_xpath('//PublicationItem/Title').text }
-```
-
-### Find cap profile id given a sunet ID
-
-```ruby
-author=Author.find_by_sunetid(sunetid)
-author.author_identities # gives the users alternate names data
 ```
 
 ### Pull latest author data from SUL-CAP given a cap profile id
@@ -91,7 +91,7 @@ end
 
 or 
 
-```ruby
+```
 # import the provided list of PMIDs from a plain text file, no header row, one line per PMID, into the cap profile ID 12345
 RAILS_ENV=production bundle exec rake pubmed:pmid_profile_id_import['/tmp/list_of_pmids','12345']
 ```
