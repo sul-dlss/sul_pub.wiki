@@ -176,3 +176,16 @@ pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
 publication.build_from_sciencewire_hash(pub_hash)
 publication.save
 ``` 
+
+or if you are starting from the publication record:
+
+```ruby
+author=Author.find_by_sunetid(sunetid)
+publication=author.publications.first
+sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>publication.sciencewire_id)
+sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
+sw_source.save
+pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(publication.sciencewire_id)
+publication.build_from_sciencewire_hash(pub_hash)
+publication.save
+```
