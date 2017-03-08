@@ -170,10 +170,8 @@ sw_source.sciencewire_update # updates the local sciencewire record with the res
 sw_source.save
 
 # Now update the publication pubhash
-
 publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
-pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(sciencewire_id)
-publication.build_from_sciencewire_hash(pub_hash)
+publication.build_from_sciencewire_hash(sw_source.source_as_hash)
 publication.save
 ``` 
 
@@ -185,7 +183,6 @@ publication=author.publications.first
 sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>publication.sciencewire_id)
 sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
 sw_source.save
-pub_hash=SciencewireSourceRecord.get_sciencewire_hash_for_sw_id(publication.sciencewire_id)
-publication.build_from_sciencewire_hash(pub_hash)
+publication.build_from_sciencewire_hash(sw_source.source_as_hash)
 publication.save
 ```
