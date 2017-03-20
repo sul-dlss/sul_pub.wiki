@@ -7,10 +7,20 @@ author=Author.find_by_sunetid(sunetid)
 author.author_identities # gives the users alternate names data
 ```
 
-### Harvest all publications for a single author given a cap profile id (both alternate names on and off)
+### Show publications that would be harvested for a given cap profile id but not actually add them to the profile
 
 ```ruby
-AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: true)
+author = Author.find_by_cap_profile_id(12345)
+ids_to_harvest = ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true).generate_ids # use alternate_name_query: false to skip alt names query
+pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) }
+titles = pubs.collect { |i| i.at_xpath('//PublicationItem/Title').text }
+```
+
+### Harvest all publications for a single author given a cap profile id
+
+```ruby
+AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: true)  # with alternate names
+AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: false)  # without alternate names
 ```
 ### Rebuild the pubhash from the source record in the database
 
@@ -37,14 +47,6 @@ author.publications.each do |pub|
   pub.save
 end
 ``` 
-### Show publications that would be harvested for a given cap profile id (both alternate names on and off) but not actually add them to the profile
-
-```ruby
-author = Author.find_by_cap_profile_id(12345)
-ids_to_harvest = ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true).generate_ids
-pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) }
-titles = pubs.collect { |i| i.at_xpath('//PublicationItem/Title').text }
-```
 
 ### Pull latest author data from SUL-CAP given a cap profile id
 
