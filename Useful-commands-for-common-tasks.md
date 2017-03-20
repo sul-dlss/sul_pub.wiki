@@ -12,8 +12,8 @@ author.author_identities # gives the users alternate names data
 ```ruby
 author = Author.find_by_cap_profile_id(12345)
 ids_to_harvest = ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true).generate_ids # use alternate_name_query: false to skip alt names query
-pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) }
-titles = pubs.collect { |i| i.at_xpath('//PublicationItem/Title').text }
+pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) };nil
+titles = pubs.collect { |i| "'#{i.at_xpath('//PublicationItem/Title').text}' BY #{i.at_xpath('//PublicationItem/AuthorList').text}" };nil;puts titles
 ```
 
 ### Harvest all publications for a single author given a cap profile id
