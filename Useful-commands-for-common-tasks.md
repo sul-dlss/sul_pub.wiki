@@ -14,9 +14,13 @@ Note this only shows new publications that would be harvested, not any current p
 ```ruby
 cap_profile_id='12345'
 author = Author.find_by_cap_profile_id(cap_profile_id)
-author.publications.with_sciencewire_id.pluck(:sciencewire_id).uniq # this shows the current publications
+author_pub_swids = author.publications.with_sciencewire_id.pluck(:sciencewire_id).uniq # this shows the current publications in their profile
 
-ids_to_harvest = ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true).generate_ids # use alternate_name_query: false to skip alt names query
+harvester=ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true)  # use alternate_name_query: false to skip alt names query
+ids_for_author = harvester.ids_for_author # just stanford (no alt names)
+ids_for_alternate_names = harvester.ids_for_alternate_names # all alternate names
+
+ids_to_harvest = harvester.generate_ids # gets all ids and removes the current ones (i.e. just the ones that would be harvested)
 pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) };nil
 titles = pubs.collect { |i| "'#{i.at_xpath('//PublicationItem/Title').text}' BY #{i.at_xpath('//PublicationItem/AuthorList').text}" };nil;puts titles
 ```
