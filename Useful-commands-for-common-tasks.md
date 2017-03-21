@@ -21,13 +21,23 @@ pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_f
 titles = pubs.collect { |i| "'#{i.at_xpath('//PublicationItem/Title').text}' BY #{i.at_xpath('//PublicationItem/AuthorList').text}" };nil;puts titles
 ```
 
-### Harvest all publications for a single author given a cap profile id
+### Harvest all publications for a single author given a cap profile id on the rails console
 
 ```ruby
 cap_profile_id='12345'
 AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: true)  # with alternate names
 AuthorHarvestJob.new.perform(cap_profile_id, harvest_alternate_names: false)  # without alternate names
 ```
+
+### Harvest all publications for a given cap profile id from a rake task
+
+```
+# note, you may want to pull the latest profile data from CAP before doing this, command shown above
+RAILS_ENV=production bundle exec rake sw:cap_profile_harvest[41135]  # with default flag for alternate names data harvesting (currently false as of 12/1/2016) ... default is in config/settings.yml (USE_AUTHOR_IDENTITIES)
+
+RAILS_ENV=production bundle exec rake sw:cap_profile_harvest_alt_names[41135]  # force alternate names data harvesting to be true
+```
+
 ### Rebuild the pubhash from the source record in the database
 
 Useful if the methods that parse source records into pub hashes change
@@ -102,14 +112,6 @@ or
 ```
 # import the provided list of PMIDs from a plain text file, no header row, one line per PMID, into the cap profile ID 12345
 RAILS_ENV=production bundle exec rake pubmed:pmid_profile_id_import['/tmp/list_of_pmids','12345']
-```
-### Harvest all publications for a given cap profile id 
-
-```
-# note, you may want to pull the latest profile data from CAP before doing this, command shown above
-RAILS_ENV=production bundle exec rake sw:cap_profile_harvest[41135]  # with default flag for alternate names data harvesting (currently false as of 12/1/2016) ... default is in config/settings.yml (USE_AUTHOR_IDENTITIES)
-
-RAILS_ENV=production bundle exec rake sw:cap_profile_harvest_alt_names[41135]  # force alternate names data harvesting to be true
 ```
 ### Show all publications for given a cap profile id
 
