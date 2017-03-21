@@ -38,6 +38,13 @@ RAILS_ENV=production bundle exec rake sw:cap_profile_harvest[41135]  # with defa
 RAILS_ENV=production bundle exec rake sw:cap_profile_harvest_alt_names[41135]  # force alternate names data harvesting to be true
 ```
 
+### Show all publication titles and their identifiers for a given author
+
+```ruby
+cap_profile_id='12345'
+author = Author.find_by_cap_profile_id(cap_profile_id)
+author.publications.each {|pub| puts pub.title + "|" + pub.publication_identifiers.map {|pub_id| "#{pub_id.identifier_type}:#{pub_id.identifier_value}"}.join('|')};nil
+```
 ### Rebuild the pubhash from the source record in the database
 
 Useful if the methods that parse source records into pub hashes change
