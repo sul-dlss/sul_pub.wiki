@@ -138,10 +138,10 @@ author.approved_publications
 client=ScienceWireClient.new
 
 sciencewire_id='42708914'
-client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) 
+result = client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id]) 
 
 wos_id='000323660000020'
-client.get_full_sciencewire_pubs_for_wos_ids([wos_id]) 
+result = client.get_full_sciencewire_pubs_for_wos_ids([wos_id]) 
 ```
 
 ### Search PubMed for a specific pmid
