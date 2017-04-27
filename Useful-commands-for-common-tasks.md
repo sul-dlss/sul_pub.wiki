@@ -132,7 +132,7 @@ author.publications
 author.approved_publications
 ```
 
-### Search ScienceWire for a specific sciencewire_id or WoSID
+### Search ScienceWire for a specific sciencewire_id or WoSID or DOI
 
 ```ruby
 client=ScienceWireClient.new
@@ -142,6 +142,9 @@ result = client.get_full_sciencewire_pubs_for_sciencewire_ids([sciencewire_id])
 
 wos_id='000323660000020'
 result = client.get_full_sciencewire_pubs_for_wos_ids([wos_id]) 
+
+doi='10.1038/nature11397'
+result = client.get_pub_by_doi(doi, 1)
 ```
 
 ### Search PubMed for a specific pmid
