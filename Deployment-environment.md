@@ -6,11 +6,11 @@ We have 5 VMs in deployment.
 
 ## Machines
 
-1. `sul-pub-prod` (aka `sulcap`) is the primary production environment. The CAP team uses this in their production environment. Connected to http://cap.stanford.edu.  Has a Medium SLA.  Deployed with `cap production deploy`
+1. `sul-pub-prod` (aka `sulcap`) is the primary production environment. The CAP team uses this in their production environment. Connected to http://cap.stanford.edu.  Has a Medium SLA.  Deployed with `cap prod deploy`
 1. `sul-pub-cap-qa` (aka `sulcap-qa`) is the UAT/QA environment. The CAP team uses this in their UAT/QA environment.  Connected to http://cap-uat.stanford.edu.  Has a Low SLA.  Deployed with `cap cap-qa deploy`
 1. `sul-pub-cap-dev` (aka `sulcap-dev`) is the CAP team's development environment for the sul-pub software. Has a Low SLA.  Deployed with `cap cap-development deploy`
-1. `sul-pub-stage` is the Pub team's QA/staging environment. Deployed with `cap staging deploy`
-1. `sul-pub-dev` is the Pub team's development environment. Deployed with `cap development deploy`
+1. `sul-pub-stage` is the Pub team's QA/staging environment. Deployed with `cap stage deploy`
+1. `sul-pub-dev` is the Pub team's development environment. Deployed with `cap dev deploy`
 
 ## To be decommissioned
 
