@@ -195,7 +195,6 @@ This is useful if an existing ScienceWire record is updated to correct data and 
 sciencewire_id='42708914'
 sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>sciencewire_id)
 sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
-sw_source.save
 
 # Now update the publication pubhash
 publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
@@ -210,7 +209,6 @@ author=Author.find_by_sunetid(sunetid)
 publication=author.publications.first
 sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>publication.sciencewire_id)
 sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
-sw_source.save
 publication.build_from_sciencewire_hash(sw_source.source_as_hash)
 publication.save
 ```
