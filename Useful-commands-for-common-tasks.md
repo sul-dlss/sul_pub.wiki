@@ -81,14 +81,15 @@ end
 RAILS_ENV=production bundle exec rake cap:poll_for_cap_profile_id[12345]  # pulls in latest author identities as well as main author info
 ```
 
-or
+or on console
 
 ```ruby
 cap_profile_id='12345'
 cap_http_client = CapHttpClient.new
 record = cap_http_client.get_auth_profile(cap_profile_id)
 poller = CapAuthorsPoller.new
-poller.process_record(record)
+puts JSON.pretty_generate(record) # display it
+poller.process_record(record) # actually process it
 ```
 
 ### Create a new publication from a PMID and associate with an author
