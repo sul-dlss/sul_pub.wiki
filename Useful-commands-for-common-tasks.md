@@ -187,28 +187,17 @@ sciencewire_id='42708914'
 result=ScienceWireClient.new.get_sw_xml_source_for_sw_id(sciencewire_id)
 ```
 
-### Update an existing sciencewire record publication data into the SciencewireSourceRecord document
+### Update an existing sciencewire or pubmed record publication data into the SciencewireSourceRecord/PubmedSourceREcord document and then update pubhash
 
-This is useful if an existing ScienceWire record is updated to correct data and we need to resync with them and then update the local publication with the new data
+This is useful if an existing ScienceWire and/or Pubmed record is updated to correct data and we need to resync with them and then update the local publication with the new data
 
 ```ruby
 sciencewire_id='42708914'
-sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>sciencewire_id)
-sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
-
-# Now update the publication pubhash
 publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
-publication.build_from_sciencewire_hash(sw_source.source_as_hash)
-publication.save
+publication.update_from_sciencewire
 ``` 
-
-or if you are starting from the publication record:
-
 ```ruby
-author=Author.find_by_sunetid(sunetid)
-publication=author.publications.first
-sw_source=SciencewireSourceRecord.find_by(:sciencewire_id=>publication.sciencewire_id)
-sw_source.sciencewire_update # updates the local sciencewire record with the result of an API call to ScienceWire, only works on 2.x version of the code with alt names searching
-publication.build_from_sciencewire_hash(sw_source.source_as_hash)
-publication.save
-```
+pmid='42708914'
+publication=Publication.find_by(:pmid=>pmid)
+publication.update_from_pubmed
+``` 
