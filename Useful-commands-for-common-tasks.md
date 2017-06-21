@@ -202,3 +202,16 @@ pmid='42708914'
 publication=Publication.find_by(:pmid=>pmid)
 publication.update_from_pubmed
 ``` 
+
+### Manually associate a publication with an author (useful for testing in UAT)
+
+```ruby
+pmid='42708914'
+cap_profile_id='12345'
+publication=Publication.find_by_pmid(pmid) # find an existing pub somehow
+author = Author.find_by_cap_profile_id(cap_profile_id) # author that we need to add this pub to
+
+sw=ScienceWireHarvester.new
+sw.add_contribution_for_harvest_suggestion(author,publication)
+```
+
