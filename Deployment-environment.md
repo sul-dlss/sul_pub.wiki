@@ -3,6 +3,7 @@ We have 5 VMs in deployment.
 * the username is `pub`
 * they run in `RAILS_ENV=production` mode, except `sul-pub-dev` which runs in `RAILS_ENV=development` mode
 * they each have MySQL database instance running locally
+* note, we (library) are the "Pub" team... the "CAP" team is in the School of Medicine
 
 ## Machines
 
@@ -12,10 +13,3 @@ We have 5 VMs in deployment.
 1. `sul-pub-stage` is the Pub team's QA/staging environment. Deployed with `cap stage deploy`
 1. `sul-pub-dev` is the Pub team's development environment. Deployed with `cap dev deploy`
 
-## To be decommissioned
-
-Server Name | User | Description |  Aliases |
---------------|------|-------------|--------|
-sulcap-prod-old | lyberadmin | Old production server  |
-sulcap-mysql-prod | lyberadmin | Old MySQL server  |
-sul-pub-qa    | pub| Old QA server |
