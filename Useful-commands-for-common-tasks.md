@@ -24,6 +24,18 @@ ids_to_harvest = harvester.generate_ids # gets all ids and removes the current o
 pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) };nil
 titles = pubs.collect { |i| "'#{i.at_xpath('//PublicationItem/Title').text}' BY #{i.at_xpath('//PublicationItem/AuthorList').text}" };nil;puts titles
 ```
+### Show IDs that result from a "dumb query" (i.e. name search only) regardless of number of publications currently on profile
+
+Note that runs only the main identity (no alternate names/identities)
+
+```ruby
+cap_profile_id='12345'
+author = Author.find_by_cap_profile_id(cap_profile_id)
+author_name = ScienceWire::AuthorName.new(author.last_name,author.first_name,author.middle_name)
+institution = ScienceWire::AuthorInstitution.new(Settings.HARVESTER.INSTITUTION.name,ScienceWire::AuthorAddress.new(Settings.HARVESTER.INSTITUTION.address.to_hash))
+author_attributes = ScienceWire::AuthorAttributes.new(author_name, '', [], institution)
+ids_for_dumb_query = harvester.ids_from_dumb_query(author_attributes)
+```
 
 ### Harvest all publications for a single author given a cap profile id on the rails console
 
@@ -62,7 +74,7 @@ pub.save
 
 ### Rebuild all publication pubhash from source records for a given sunetID or capprofileID
 
-This is useful if the parsing or other algorithms used to be build the pubhash from a source records changes.  Note that it doesn't re-pull the source record itself from pubmed or scincewire- it just reparses the data we already have and rebuilds the pub hash.
+This is useful if the parsing or other algorithms used to be build the pubhash from a source records changes.  Note that it doesn't re-pull the source record itself from pubmed or sciencewire- it just reparses the data we already have and rebuilds the pub hash.
 
 ```ruby
 
