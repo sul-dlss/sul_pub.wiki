@@ -32,6 +32,7 @@ Note that runs only the main identity (no alternate names/identities)
 cap_profile_id='12345'
 author = Author.find_by_cap_profile_id(cap_profile_id)
 author_name = ScienceWire::AuthorName.new(author.last_name,author.first_name,author.middle_name)
+harvester=ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true)  # use alternate_name_query: false to skip alt names query
 institution = ScienceWire::AuthorInstitution.new(Settings.HARVESTER.INSTITUTION.name,ScienceWire::AuthorAddress.new(Settings.HARVESTER.INSTITUTION.address.to_hash))
 author_attributes = ScienceWire::AuthorAttributes.new(author_name, '', [], institution)
 ids_for_dumb_query = harvester.ids_from_dumb_query(author_attributes)
