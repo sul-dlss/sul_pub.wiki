@@ -1,8 +1,10 @@
 ### Find DOI Records
 
 ```ruby
-dois = PublicationIdentifier.where(identifier_type: 'DOI').limit(200).sample(10).map(&:identifier_value).compact
-doi_records = dois.map {|doi| sleep(1); wos_queries.search_by_doi(doi) }
+dois = PublicationIdentifier.where(identifier_type: 'DOI').limit(200).sample(10).map do |pub_id|
+  pub_id[:identifier_uri] || pub_id[:identifier_value]
+end
+doi_records = dois.compact.map {|doi| sleep(1); wos_queries.search_by_doi(doi) }
 # prune the results that failed to match a DOI
 doi_records = doi_records.reject {|rec| rec.rec_nodes.empty? }
 ```
