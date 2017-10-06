@@ -1,5 +1,13 @@
 ### Find DOI Records
 
+The WoS technical support advisor indicates that the `DO` field queries are:
+- partial string matches
+- case insensitive
+
+This presents problems for accurate matching of DOI identifier strings.  See related issues and work in
+- https://github.com/sul-dlss/sul_pub/issues/241
+- https://github.com/sul-dlss/sul_pub/pull/242
+
 ```ruby
 dois = PublicationIdentifier.where(identifier_type: 'DOI').limit(200).sample(10).map do |pub_id|
   pub_id[:identifier_uri] || pub_id[:identifier_value]
