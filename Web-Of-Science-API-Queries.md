@@ -128,3 +128,29 @@ The hit rate for that PMID search might be low, maybe 50%, e.g. a few runs of th
 ["10019707", false], ["10022419", true]]
 ```
 
+##### To get PMIDs for WoS Records by WosID
+
+First, let's retrieve a publication record by the WosID:
+```ruby
+wos_id = '000070953800034'
+PublicationIdentifier.where(identifier_type: 'WosItemID', identifier_value: wos_id)
+wos_client = WosClient.new(Settings.WOS.AUTH_CODE, :debug);
+wos_queries = WosQueries.new(wos_client);
+records = wos_queries.retrieve_by_id("WOS:#{wos_id}")
+records.print # view the record XML
+# that works
+```
+
+It seems the only `REC` data that contains additional identifiers is in
+- xpath: `//dynamic_data/cluster_related/identifiers`
+- e.g. as in comment above 
+```xml
+<dynamic_data>
+    <cluster_related>
+      <identifiers>
+        <identifier type="eissn" value="1942-597X"/>
+        <identifier type="pmid" value="MEDLINE:24551397"/>
+      </identifiers>
+    </cluster_related>
+  </dynamic_data>
+```
