@@ -2,6 +2,13 @@ See related evaluation of how the WoS API meets our query use-cases:
 - https://github.com/sul-dlss/sul_pub/issues/231
 
 ### Find DOI Records
+The WoS API doc (ver 3.0, July 7, 2015) contains:
+- p. 29, has `Data Citation Index` field `DO=DOI`
+- p. 33 has `SciELO Citation Index` with the same field
+- p. 34 has `Web of Science Core Collection` with the `DO=DOI` field
+- p. 53 has a couple of things with a DOI field and xpath:
+  - `Book Digital Object Identifier (DOI) .../dynamic_data/cluster_related/identifiers`
+  - `Digital Object Identifier (DOI) .../dynamic_data/cluster_related/identifiers`
 
 The WoS technical support advisor indicates that the `DO` field queries are:
 - partial string matches
@@ -11,14 +18,19 @@ This presents problems for accurate matching of DOI identifier strings.  See rel
 - https://github.com/sul-dlss/sul_pub/issues/241
 - https://github.com/sul-dlss/sul_pub/pull/242
 
+Added a DOI search option to the `WosQueries` object to test this search option, e.g.
 ```ruby
+wos_client = WosClient.new(Settings.WOS.AUTH_CODE, :debug);
+wos_queries = WosQueries.new(wos_client);
+
 dois = PublicationIdentifier.where(identifier_type: 'DOI').limit(200).sample(10).map do |pub_id|
   pub_id[:identifier_uri] || pub_id[:identifier_value]
 end
 doi_records = dois.compact.map {|doi| sleep(1); wos_queries.search_by_doi(doi) }
 # prune the results that failed to match a DOI
-doi_records = doi_records.reject {|rec| rec.rec_nodes.empty? }
+doi_records = doi_records.reject {|rec| rec.empty? }
 ```
+
 Then extract identifiers from the records, when they are available, e.g.
 ```ruby
 doi_records.map {|rec| rec.doc.search('identifier').map {|id| "#{id['type']}: #{id['value']}" } }
@@ -28,6 +40,7 @@ doi_records.map {|rec| rec.doc.search('identifier').map {|id| "#{id['type']}: #{
 ["issn: 0002-8703", "eissn: 1097-5330", "doi: 10.1016/j.ahj.2013.05.024"], 
 ["issn: 0278-7407", "art_no: ARTN TC2006", "doi: 10.1029/2007TC002172"]]
 ```
+
 
 ### Find PMID Records
 
