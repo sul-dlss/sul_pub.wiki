@@ -154,3 +154,32 @@ It seems the only `REC` data that contains additional identifiers is in
     </cluster_related>
   </dynamic_data>
 ```
+
+## Locating existing sul_pub records for new WoS records
+
+```ruby
+wos_client = WosClient.new(Settings.WOS.AUTH_CODE, :info);
+wos_queries = WosQueries.new(wos_client);
+records = wos_queries.search_by_name('Altman, Russ');
+records.count  # => 464
+```
+
+Trying to find these records in the prod-db:
+```ruby
+wos_ids = records.uids.map {|uid| ids = uid.split(':'); ids.last if ids.first == 'WOS' }.compact;
+wos_ids.count  #=> 411
+wos_ids.map {|wos| PublicationIdentifier.where(identifier_type: 'WoSItemID', identifier_value: wos).first }.compact
+wos_items = wos_ids.map {|wos| PublicationIdentifier.where(identifier_type: 'WoSItemID', identifier_value: wos).first }.compact;
+wos_items.count  #=> 342 of 411 found
+```
+```ruby
+# For PMID
+pubmed_items = pmids.map {|pmid| PublicationIdentifier.where(identifier_type: 'PMID', identifier_value: pmid).first }.compact;
+pmids.count  #=> 53
+pubmed_items.count  #=> 51 of 53 found
+```
+
+
+
+
+
