@@ -168,12 +168,12 @@ Trying to find these records in the prod-db:
 ```ruby
 wos_ids = records.uids.map {|uid| ids = uid.split(':'); ids.last if ids.first == 'WOS' }.compact;
 wos_ids.count  #=> 411
-wos_ids.map {|wos| PublicationIdentifier.where(identifier_type: 'WoSItemID', identifier_value: wos).first }.compact
 wos_items = wos_ids.map {|wos| PublicationIdentifier.where(identifier_type: 'WoSItemID', identifier_value: wos).first }.compact;
 wos_items.count  #=> 342 of 411 found
 ```
 ```ruby
 # For PMID
+pmids = records.uids.map {|uid| ids = uid.split(':'); ids.last if ids.first == 'MEDLINE' }.compact;
 pubmed_items = pmids.map {|pmid| PublicationIdentifier.where(identifier_type: 'PMID', identifier_value: pmid).first }.compact;
 pmids.count  #=> 53
 pubmed_items.count  #=> 51 of 53 found
