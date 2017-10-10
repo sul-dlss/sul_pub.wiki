@@ -17,8 +17,8 @@ author = Author.find_by_cap_profile_id(cap_profile_id)
 author_pub_swids = author.publications.with_sciencewire_id.pluck(:sciencewire_id).uniq # this shows the current publications in their profile
 
 harvester=ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true)  # use alternate_name_query: false to skip alt names query
-ids_for_author = harvester.ids_for_author # just stanford (no alt names)
-ids_for_alternate_names = harvester.ids_for_alternate_names # all alternate names
+ids_for_author = harvester.send(:ids_for_author) # just stanford (no alt names)
+ids_for_alternate_names = harvester.send(:ids_for_alternate_names) # all alternate names
 
 ids_to_harvest = harvester.generate_ids # gets all ids and removes the current ones (i.e. just the ones that would be harvested)
 pubs = ids_to_harvest.collect { |swid| ScienceWireClient.new.get_sw_xml_source_for_sw_id(swid) };nil
@@ -35,7 +35,7 @@ author_name = ScienceWire::AuthorName.new(author.last_name,author.first_name,aut
 harvester=ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alternate_name_query: true)  # use alternate_name_query: false to skip alt names query
 institution = ScienceWire::AuthorInstitution.new(Settings.HARVESTER.INSTITUTION.name,ScienceWire::AuthorAddress.new(Settings.HARVESTER.INSTITUTION.address.to_hash))
 author_attributes = ScienceWire::AuthorAttributes.new(author_name, '', [], institution)
-ids_for_dumb_query = harvester.ids_from_dumb_query(author_attributes)
+ids_for_dumb_query = harvester.send(:ids_from_dumb_query,author_attributes)
 ```
 
 ### Harvest all publications for a single author given a cap profile id on the rails console
