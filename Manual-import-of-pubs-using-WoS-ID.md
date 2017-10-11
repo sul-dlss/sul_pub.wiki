@@ -10,6 +10,15 @@ Support staff (typically Peter or Grace) generates a spreadsheet that lists the 
 
 Export the spreadsheet as a tab-delimited file **(NOT COMMA!)**, with WOSID in the first column and profile ID in the second column.  Spaces are also fine to separate the columns.  You do not have to worry about duplicate citations, the script will only import new citations.  You do not need a header.  The format of the file **should have carriage returns and line feeds **to separate new lines.  Use a text editor that is capable of saving files in this way (i.e. both CR and LF).
 
+Example file:
+```
+WOS:000408326300020 9554
+WOS:000411299200030 9554
+WOS:000407495400035 9554
+WOS:000406465000026 9554
+WOS:000402473900013 9554
+```
+
 Place this file on the server
 ```
 sftp pub@sul-pub-prod
