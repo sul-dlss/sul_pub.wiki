@@ -26,3 +26,5 @@ http://ipscience-help.thomsonreuters.com/wosWebServicesExpanded/WebServicesExpan
 * DOI search (via DO search parameter)
     1. Case insensitive
     2. Partial matches are returned (i.e. a partial DOI search can return more than one entry)
+* Query for incremental updates based on time:
+We have a parameter that can be set for database update date, not pub year date.  See this link in the documentation:  http://ipscience-help.thomsonreuters.com/wosWebServicesExpanded/WebServiceOperationsGroup/WSPremiumOperations/wokSearchGroup/search.html.  Look at the symbolicTimeSpan.  That is the load date, or the date when the pubs were added to WoS database.  If you are using every 2 weeks, the parameter would be ‘2week’ for the symbolicTimeSpan attribute.
