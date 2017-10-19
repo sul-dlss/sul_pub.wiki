@@ -1,5 +1,3 @@
-# ScienceWire
-
 ## Manual Searching
 
 The link to manually run ScienceWire queries in a web browser (need to be VPNed/on campus for it to work):
