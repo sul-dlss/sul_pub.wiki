@@ -36,6 +36,13 @@ harvester=ScienceWire::HarvestBroker.new(author, ScienceWireHarvester.new, alter
 institution = ScienceWire::AuthorInstitution.new(Settings.HARVESTER.INSTITUTION.name,ScienceWire::AuthorAddress.new(Settings.HARVESTER.INSTITUTION.address.to_hash))
 author_attributes = ScienceWire::AuthorAttributes.new(author_name, '', [], institution)
 ids_for_dumb_query = harvester.send(:ids_from_dumb_query,author_attributes)
+
+# for another arbitrary institution from their profile
+institution = author.author_identities[0].institution
+ScienceWire::AuthorInstitution.new(institution,ScienceWire::AuthorAddress.new({}))
+author_attributes = ScienceWire::AuthorAttributes.new(author_name, '', [], institution)
+ids_for_dumb_query = harvester.send(:ids_from_dumb_query,author_attributes)
+
 ```
 
 ### Harvest all publications for a single author given a cap profile id on the rails console
