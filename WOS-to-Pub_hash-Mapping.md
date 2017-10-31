@@ -1,0 +1,2 @@
+The mapping from a Wos record to fields in the pub_hash is provided in the following document
+[wos-pub_hash-mapping](https://docs.google.com/document/d/1x5sZVpZ_nREWBizyiTCVuP6YmJ6-AhA2yfCxrWZi-FU/edit)
