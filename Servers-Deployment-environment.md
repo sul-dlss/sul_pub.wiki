@@ -15,4 +15,4 @@ Note: the library is the "Pub" team and is the maintainer of this harvesting cod
 | `sul-pub-cap-qa`  | https://sulcap-qa.stanford.edu  | CAP team's UAT/QA environment (i.e. the API that cap-uat.stanford.edu connects to) | Low  |  `cap cap-qa deploy` |  bi-weekly harvests for data |
 | `sul-pub-cap-dev`  | https://sulcap-dev.stanford.edu  | CAP team's development environment for the sul-pub software  | Low   | `cap cap-dev deploy`  | no automatic harvesting |
 | `sul-pub-stage` | n/a | Pub team's QA/staging environment. | none | `cap stage deploy` | no automatic harvesting |
-| `sul-pub-dev` | n/a | Pub team's development environment. | none | `cap dev deploy` | necessary still? |
+| `sul-pub-dev` | n/a | Pub team's development environment. | none | `cap dev deploy` | no automatic harvesting and runs in rails development mode |
