@@ -6,8 +6,8 @@ Throttling Limits:
 2. Sessions per 5 minutes = 5
 * 5 authentication requests in 5 minutes
 * Solution if error occurs – Reuse session (SID) for multiple query requests
-3. Requests per second = 2
-* 2 simultaneous requests can be sent per second
+3. Requests per second = 20
+* 20 simultaneous requests can be sent per second
 * Solution if error occurs – Limit simultaneous requests to 2 per second
 4. Queries per session limit = 2,500
 * 2,500 queries can be requested in one (1) session
