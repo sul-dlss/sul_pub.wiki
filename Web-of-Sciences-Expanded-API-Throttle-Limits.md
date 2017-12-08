@@ -8,7 +8,7 @@ Throttling Limits:
 * Solution if error occurs – Reuse session (SID) for multiple query requests
 3. Requests per second = 20
 * 20 simultaneous requests can be sent per second
-* Solution if error occurs – Limit simultaneous requests to 2 per second
+* Solution if error occurs – Limit simultaneous requests to 20 per second
 4. Queries per session limit = 2,500
 * 2,500 queries can be requested in one (1) session
 * Solution if error occurs– Periodically close the session (send close session request) before reaching 2,500 queries.  Then send the authenticate request to open a new session (SID)
