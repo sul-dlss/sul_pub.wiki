@@ -1,3 +1,11 @@
+### Harvest the records for a single author
+
+```
+sunetid='petucket'
+author=Author.find_by_sunetid(sunetid);
+WebOfScience::Harvester.new.process_author(author)
+```
+
 ### Fetch a WoS record by UID
 
 ```
