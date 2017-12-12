@@ -218,11 +218,16 @@ publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
 sw_source = SciencewireSourceRecord.find_by_sciencewire_id(sciencewire_id)
 sw_source.sciencewire_update
 publication.build_from_sciencewire_hash(sw_source_record.source_as_hash)
+publication.sync_publication_hash_and_db
+publication.save
 ``` 
 ```ruby
 pmid='42708914'
 publication=Publication.find_by(:pmid=>pmid)
-publication.update_from_pubmed
+pm_source_record = PubmedSourceRecord.find_by_pmid(pmid)
+pm_source_record.pubmed_update
+publication.pub_hash = pm_source_record.source_as_hash
+publication.save
 ``` 
 
 ### Manually associate a publication with an author (useful for testing in UAT)
