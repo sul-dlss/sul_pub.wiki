@@ -215,7 +215,9 @@ This is useful if an existing ScienceWire and/or Pubmed record is updated to cor
 ```ruby
 sciencewire_id='42708914'
 publication=Publication.find_by(:sciencewire_id=>sciencewire_id)
-publication.update_from_sciencewire
+sw_source = SciencewireSourceRecord.find_by_sciencewire_id(sciencewire_id)
+sw_source.sciencewire_update
+publication.build_from_sciencewire_hash(sw_source_record.source_as_hash)
 ``` 
 ```ruby
 pmid='42708914'
