@@ -1,3 +1,18 @@
+### Find cap profile id given a sunet ID
+
+```ruby
+sunetid='peter12345'
+author=Author.find_by_sunetid(sunetid)
+author.author_identities # gives the users alternate names data
+```
+
+### Search PubMed for a specific pmid
+
+```ruby
+pmid='25277988'
+pmclient=PubmedClient.new
+pmclient.fetch_records_for_pmid_list([pmid])
+
 ### Harvest the records for a single author
 
 ```
