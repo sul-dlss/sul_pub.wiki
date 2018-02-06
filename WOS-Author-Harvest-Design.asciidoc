@@ -38,4 +38,5 @@ The initial design of the WOS author harvest process is not optimal.  The WOS-AP
 ### Kafka with Rails
 
 Consider using Kafka with rails, see:
-  - https://medium.com/@maciejmensfeld/kafka-on-rails-using-kafka-with-ruby-on-rails-part-1-kafka-basics-and-its-advantages-88e80e221ac3
+
+- https://medium.com/@maciejmensfeld/kafka-on-rails-using-kafka-with-ruby-on-rails-part-1-kafka-basics-and-its-advantages-88e80e221ac3
