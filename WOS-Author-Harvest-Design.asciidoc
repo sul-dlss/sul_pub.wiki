@@ -8,10 +8,10 @@ The initial design of the WOS author harvest process is not optimal.  The WOS-AP
 ### Serial, batch retrieval from WOS API
 
 - Run an author query to get back WOS-UIDs
-  - this uses a single instance of the WOS-client
-  - get all the WOS-Links identifiers for all the UIDs
-  - remove any UIDs that can be matched to author-contributions via PublicationIdentifiers
-  - when matching PublicationIdentifiers - use only identifiers: UID, DOI, PMID, WosItemID (others?)
+  * this uses a single instance of the WOS-client
+  * get all the WOS-Links identifiers for all the UIDs
+  * remove any UIDs that can be matched to author-contributions via PublicationIdentifiers
+  * when matching PublicationIdentifiers - use only identifiers: UID, DOI, PMID, WosItemID (others?)
 - For all UIDs that do not match any contributions
   - retrieve the full records and save them to an intermediate store
     - key:value store (REDIS) or Kafka topic(s)
