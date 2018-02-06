@@ -14,9 +14,9 @@ The initial design of the WOS author harvest process is not optimal.  The WOS-AP
   * when matching PublicationIdentifiers - use only identifiers: UID, DOI, PMID, WosItemID (others?)
 - For all UIDs that do not match any contributions
   * retrieve the full records and save them to an intermediate store
-    + key:value store (REDIS) or Kafka topic(s)
-    + use the author-id + the UID as a compound key
-    + store the UID full record XML as the value
+    ~ key:value store (REDIS) or Kafka topic(s)
+    ~ use the author-id + the UID as a compound key
+    ~ store the UID full record XML as the value
   * include the Links-API identifiers in there too
   * consider various alternatives for the key:value details
   * a key:value store could help with recovery-mode after a restart
@@ -25,10 +25,10 @@ The initial design of the WOS author harvest process is not optimal.  The WOS-AP
 
 - Run parallel processes that consume from the key:value store
   * these processes should have no HTTP requests
-    + they should never hit the WOS-API or the Links-API
-    + one exception - they might need to queue or spawn some PubMed integration
+    ~ they should never hit the WOS-API or the Links-API
+    ~ one exception - they might need to queue or spawn some PubMed integration
   * retrieve any author-UID:xml (key:value) data and process it
-    + see `WebOfScience::ProcessRecords` and `WebOfScience::ProcessRecord`
+    ~ see `WebOfScience::ProcessRecords` and `WebOfScience::ProcessRecord`
 - once an author:UID record is processed, remove it from the queue (key:value store)
   * or consider keeping some cached data available for a short period of time?
   * a cache might be useful, because not all of the retrieved records are stored in the sul_pub db
