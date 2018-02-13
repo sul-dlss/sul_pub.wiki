@@ -19,38 +19,34 @@ pmclient.fetch_records_for_pmid_list([pmid])
 ```
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
-WebOfScience::Harvester.new.process_author(author)
+WebOfScience.harvester.process_author(author)
 ```
 
 ### Fetch a WoS record by UID
 
-```
+```ruby
 id = 'WOS:000087898000028'
-wos_client = WebOfScience::Client.new(Settings.WOS.AUTH_CODE, :info);
-wos_queries = WebOfScience::Queries.new(wos_client);
-result = wos_queries.retrieve_by_id(id);
-
-puts result.to_xml
+results = WebOfScience.queries.retrieve_by_id([id]);
+results.each { |rec| rec.print }
+```
+```
+bundle exec rake wos:publication['WOS:000087898000028']
 ```
 
 ### Fetch a WoS record by DOI
 
+The WOS-API does a partial string match on the DOI, it can return many results.
+
 ```
 doi = '10.1118/1.598623'
-wos_client = WebOfScience::Client.new(Settings.WOS.AUTH_CODE, :info);
-wos_queries = WebOfScience::Queries.new(wos_client);
-result = wos_queries.search_by_doi(doi);
-
-puts result.to_xml
+results = WebOfScience.queries.search_by_doi(doi);
+results.each { |rec| rec.print }
 ```
 
 ### Search for WoS records by name
 
 ```
 name='Mangiafico, Peter'
-wos_client = WebOfScience::Client.new(Settings.WOS.AUTH_CODE, :info);
-wos_queries = WebOfScience::Queries.new(wos_client);
-results = wos_queries.search_by_name(name);
-
+results = WebOfScience.queries.search_by_name(name);
 puts results.count
 ```
