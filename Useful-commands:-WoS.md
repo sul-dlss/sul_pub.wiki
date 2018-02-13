@@ -19,7 +19,7 @@ pmclient.fetch_records_for_pmid_list([pmid])
 ```
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
-WebOfScience.harvester.process_author(author)
+WebOfScience.harvester.process_author(author) # with options?
 ```
 
 ### Fetch a WoS record by UID
