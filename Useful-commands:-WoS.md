@@ -50,3 +50,9 @@ name='Mangiafico, Peter'
 results = WebOfScience.queries.search_by_name(name);
 puts results.count
 ```
+
+### Inspect some random `WebOfScienceSourceRecord` data
+
+```ruby
+WebOfScienceSourceRecord.where.not(pmid: nil).limit(500).sample(25).map { |src| src.record.pub_hash[:author] }
+```
