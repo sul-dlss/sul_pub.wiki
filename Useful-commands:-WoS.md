@@ -51,11 +51,16 @@ results = WebOfScience.queries.search_by_name(name);
 puts results.count
 ```
 
-### Inspect some random `WebOfScienceSourceRecord` data
+### `WebOfScienceSourceRecord` data
 
+- find all the MEDLINE records
 ```ruby
-WebOfScienceSourceRecord.where.not(pmid: nil)
+records = WebOfScienceSourceRecord.where(database: 'MEDLINE').map {|src| src.record };
+```
+- inspect some random records with PMIDs
+```ruby
+records = WebOfScienceSourceRecord.where.not(pmid: nil)
   .limit(500)
   .sample(25)
-  .map { |src| src.record.pub_hash[:author] }
+  .map { |src| src.record };
 ```
