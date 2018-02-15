@@ -56,6 +56,9 @@ puts results.count
 - find all the MEDLINE records
 ```ruby
 records = WebOfScienceSourceRecord.where(database: 'MEDLINE').map {|src| src.record };
+record = medline_records.sample;
+record.print # view XML
+record.pub_hash # data returned by sul_pub API
 ```
 - inspect some random records with PMIDs
 ```ruby
