@@ -22,6 +22,13 @@ author=Author.find_by_sunetid(sunetid);
 WebOfScience.harvester.process_author(author) # with options?
 ```
 
+### See the UIDs that would have resulted from a harvest (but don't process)
+
+```ruby
+sunetid='petucket'
+author=Author.find_by_sunetid(sunetid);
+uids = WebOfScience::QueryAuthor.new(author, options).uids
+```
 ### Fetch a WoS record by UID
 
 ```ruby
