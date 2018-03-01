@@ -50,6 +50,12 @@ name='Mangiafico, Peter'
 results = WebOfScience.queries.search_by_name(name);
 puts results.count
 ```
+### Search for a WoS record by title using WoS API and show the first record
+
+```
+title = "ESTIMATION OF THE AVERAGE WARFARIN MAINTENANCE DOSE IN SAUDI POPULATION"
+WebOfScience.queries.user_query("TI=\"#{title}\"").next_batch.to_a.first.pub_hash
+```
 
 ### `WebOfScienceSourceRecord` data
 
