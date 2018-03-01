@@ -16,7 +16,7 @@ pmclient.fetch_records_for_pmid_list([pmid])
 
 ### Harvest the records for a single author
 
-````ruby
+```ruby
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
 WebOfScience.harvester.process_author(author) # with options?
@@ -29,6 +29,7 @@ id = 'WOS:000087898000028'
 results = WebOfScience.queries.retrieve_by_id([id]);
 results.each { |rec| rec.print }
 ```
+
 ```
 bundle exec rake wos:publication['WOS:000087898000028']
 ```
@@ -37,7 +38,7 @@ bundle exec rake wos:publication['WOS:000087898000028']
 
 The WOS-API does a partial string match on the DOI, it can return many results.
 
-````ruby
+```ruby
 doi = '10.1118/1.598623'
 results = WebOfScience.queries.search_by_doi(doi);
 results.each { |rec| rec.print }
@@ -45,14 +46,14 @@ results.each { |rec| rec.print }
 
 ### Search for WoS records by name
 
-````ruby
+```ruby
 name='Mangiafico, Peter'
 results = WebOfScience.queries.search_by_name(name);
 puts results.count
 ```
 ### Search for a WoS record by title using WoS API and show the first record
 
-````ruby
+```ruby
 title = "ESTIMATION OF THE AVERAGE WARFARIN MAINTENANCE DOSE IN SAUDI POPULATION"
 WebOfScience.queries.user_query("TI=\"#{title}\"").next_batch.to_a.first.pub_hash
 ```
