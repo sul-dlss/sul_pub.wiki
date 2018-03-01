@@ -27,7 +27,7 @@ WebOfScience.harvester.process_author(author) # with options?
 ```ruby
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
-uids = WebOfScience::QueryAuthor.new(author, options).uids
+uids = WebOfScience::QueryAuthor.new(author).uids
 ```
 ### Fetch a WoS record by UID
 
