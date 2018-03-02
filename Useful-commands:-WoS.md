@@ -32,8 +32,8 @@ uids = WebOfScience::QueryAuthor.new(author).uids
 ### Fetch a WoS record by UID
 
 ```ruby
-id = 'WOS:000087898000028'
-results = WebOfScience.queries.retrieve_by_id([id]);
+uid = 'WOS:000087898000028'
+results = WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a;
 results.each { |rec| rec.print }
 ```
 
@@ -47,7 +47,7 @@ The WOS-API does a partial string match on the DOI, it can return many results.
 
 ```ruby
 doi = '10.1118/1.598623'
-results = WebOfScience.queries.search_by_doi(doi);
+results = WebOfScience.queries.search_by_doi(doi).next_batch.to_a;
 results.each { |rec| rec.print }
 ```
 
