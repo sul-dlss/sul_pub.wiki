@@ -42,10 +42,6 @@ or from terminal
 RAILS_ENV=production bundle exec rake wos:publication['WOS:000087898000028']
 ```
 
-```
-bundle exec rake wos:publication['WOS:000087898000028']
-```
-
 ### Fetch a WoS record by DOI
 
 The WOS-API does a partial string match on the DOI, it can return many results.
