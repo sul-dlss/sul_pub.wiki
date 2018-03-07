@@ -36,6 +36,11 @@ uid = 'WOS:000087898000028'
 results = WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a;
 results.each { |rec| rec.print }
 ```
+or from terminal
+
+```
+RAILS_ENV=production bundle exec rake wos:publication['WOS:000087898000028']
+```
 
 ```
 bundle exec rake wos:publication['WOS:000087898000028']
