@@ -85,18 +85,16 @@ records = WebOfScienceSourceRecord.where.not(pmid: nil)
 
 - update pub_hash mappings for WoS data
 ```ruby
-uid='WOS:000393359400001'
+uid='WOS:000425499800006'
 record = WebOfScienceSourceRecord.find_by_uid(uid)
 pub = Publication.find_by(wos_uid: uid)
 authors = pub.authors
-first_author = authors.first 
 wos_record = WebOfScience::Record.new(record: record.source_data,encoded_record: false)
-puts wos_record.pub_hash
-
 pub.pub_hash = wos_record.pub_hash
 pub.save! # update the pub_hash with wos_record data
 
 # add in any supplementary pubmed data if needed
-processor = WebOfScience::ProcessRecords.new(first_author,[wos_record])
-processor.execute
+#processor = WebOfScience::ProcessRecords.new(authors.first,[wos_record])
+processor = WebOfScience::ProcessRecords.new(authors.first,WebOfScience::Records.new(records:record.source_data))
+processor.send(:pubmed_additions,processor.send(:records))
 ```
