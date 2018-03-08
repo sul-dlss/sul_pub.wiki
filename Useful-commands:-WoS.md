@@ -85,7 +85,7 @@ records = WebOfScienceSourceRecord.where.not(pmid: nil)
 
 - update pub_hash mappings for WoS data
 ```ruby
-uid='WOS:000425499800006'
+uid='WOS:000425499800006'  # WOS:000393359400001
 record = WebOfScienceSourceRecord.find_by_uid(uid)
 pub = Publication.find_by(wos_uid: uid)
 authors = pub.authors
