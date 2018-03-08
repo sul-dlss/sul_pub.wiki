@@ -97,6 +97,6 @@ pub.pub_hash = wos_record.pub_hash
 pub.save! # update the pub_hash with wos_record data
 
 # add in any supplementary pubmed data if needed
-processor = WebOfScience::ProcessRecord.new(first_author,wos_record)
+processor = WebOfScience::ProcessRecords.new(first_author,[wos_record])
 processor.execute
 ```
