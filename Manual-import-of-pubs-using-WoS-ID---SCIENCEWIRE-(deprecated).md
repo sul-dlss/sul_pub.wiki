@@ -8,7 +8,7 @@ We'll do a specific targeted retrieval of known/manually determined citations fo
 ## Step-by-step guide
 Support staff (typically Peter or Grace) generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  Support staff (typically Peter or Grace) generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  Grace typically manually go into [Web of Knowledge](https://stanford.idm.oclc.org/login?url=http://webofknowledge.com/UA) (another Clarivate service) to do a manual search to create a search result for the faculty member.  
 
-Export the spreadsheet as a tab-delimited file **(NOT COMMA!)**, with WOSID in the first column and profile ID in the second column.  Spaces are also fine to separate the columns.  You do not have to worry about duplicate citations, the script will only import new citations.  You do not need a header.  The format of the file **should have carriage returns and line feeds **to separate new lines.  Use a text editor that is capable of saving files in this way (i.e. both CR and LF).
+Export the spreadsheet as a tab-delimited file **(NOT COMMA!)**, with WOSID in the first column and cap_profile_id in the second column.  Spaces are also fine to separate the columns.  You do not have to worry about duplicate citations, the script will only import new citations.  You do not need a header.  The format of the file **should have carriage returns and line feeds **to separate new lines.  Use a text editor that is capable of saving files in this way (i.e. both CR and LF).
 
 Example file:
 ```
