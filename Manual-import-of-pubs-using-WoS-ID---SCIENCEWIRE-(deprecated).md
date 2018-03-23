@@ -33,9 +33,9 @@ cd sul-pub/current
 RAILS_ENV=production bundle exec rake sw:wos_profile_id_report['/tmp/diehn.txt']
 ```
 
-To view progress, tail the log:
+To view progress (only of course in a different process or if you happened to use nohup above), tail the log:
 ```
-tail -99f log/wos_harvest.log
+tail -99f log/sciencewire.log
 ```
 
 ## Other interesting rake tasks
