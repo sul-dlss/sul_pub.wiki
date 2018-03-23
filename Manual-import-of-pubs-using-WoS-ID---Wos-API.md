@@ -33,7 +33,7 @@ cd sul-pub/current
 RAILS_ENV=production bundle exec rake wos:assign_uids[12345] < '/tmp/diehn.txt'
 ```
 
-To view progress, tail the log or just watch the output of the rake task:
+To view progress, tail the log (only of course in a different process or if you happened to use nohup above)or just watch the output of the rake task:
 ```
 tail -99f log/web_of_science.log
 ```
