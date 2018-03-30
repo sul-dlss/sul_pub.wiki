@@ -98,3 +98,10 @@ pub.save! # update the pub_hash with wos_record data
 processor = WebOfScience::ProcessRecords.new(authors.first,WebOfScience::Records.new(records:record.source_data))
 processor.send(:pubmed_additions,processor.send(:records))
 ```
+
+- update pubmed addition data for an older sciencewire record (useful if pmcid is missing for some reason)
+```ruby
+pub = Publication.find_by_pmid(25277988)
+pub.send(:add_any_pubmed_data_to_hash)
+pub.save
+```
