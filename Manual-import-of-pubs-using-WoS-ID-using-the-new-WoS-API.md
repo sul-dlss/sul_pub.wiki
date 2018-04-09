@@ -9,9 +9,9 @@ We'll do a specific targeted retrieval of known/manually determined citations fo
 Support staff (typically Peter or Grace) generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  Grace typically manually go into [Web of Knowledge](https://stanford.idm.oclc.org/login?url=http://webofknowledge.com/UA) (another Clarivate service) to do a manual search to create a search result for the faculty member.  
 
 Possible query to use:
-AUTHOR: Last Name, First Initital OR Last Name, First Name
-Refined by: ORGANIZATIONS-ENHANCED: ( Confirmed Organizations from Bio ) AND DOCUMENT TYPES: ( ARTICLE OR PROCEEDINGS PAPER OR REVIEW )
-Indexes=SCI-EXPANDED, SSCI, A&HCI, CPCI-S, CPCI-SSH, BKCI-S, BKCI-SSH, ESCI, CCR-EXPANDED, IC Timespan=All years
+`AUTHOR: Last Name, First Initital OR Last Name, First Name`
+`Refined by: ORGANIZATIONS-ENHANCED: ( Confirmed Organizations from Bio ) AND DOCUMENT TYPES: ( ARTICLE OR PROCEEDINGS PAPER OR REVIEW )`
+`Indexes=SCI-EXPANDED, SSCI, A&HCI, CPCI-S, CPCI-SSH, BKCI-S, BKCI-SSH, ESCI, CCR-EXPANDED, IC Timespan=All years`
 
 Export the spreadsheet as simple text file with no header, with one WOSID per line.  You do not have to worry about duplicate citations, the script will only import new citations.  You do not need a header.  The format of the file **should have carriage returns and line feeds** to separate new lines.  Use a text editor that is capable of saving files in this way (i.e. both CR and LF).
 
