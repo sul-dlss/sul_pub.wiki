@@ -7,7 +7,7 @@ ScienceWire document types are listed in:
 ## CAP UI document types
 
 New document types and their UI fields:
-  - https://github.com/sul-dlss/sul-pub/files/155389/Manually_Entered_Records_revised_17Feb2016_TN_v2.xlsx
+  - https://github.com/sul-dlss/sul_pub/files/155389/Manually_Entered_Records_revised_17Feb2016_TN_v2.xlsx
   - In summary: some new document types in the CAP UI will be:
     - Working Paper
     - Case Study
@@ -15,39 +15,39 @@ New document types and their UI fields:
     - Other
 
 Here is a word document Grace Baysinger created that shows the kind of ways people create "working papers", "tech reports", "research papers", etc.  You will see that Grace bounced all over the place capturing examples of what fields folks use for these kinds of papers.  It is a bit of an overwhelming doc!  I put this here so you can see the kinds of papers folks will be adding in. Also, folks asked for these examples in order to look at what the label should be for "placeOfPublication".  As you can see, it's a "catchall field" and not the same as institution.
-  - [Report_citation_format_revised_6Jan2016.docx](https://github.com/sul-dlss/sul-pub/files/178727/Report_citation_format_revised_6Jan2016.docx)
+  - [Report_citation_format_revised_6Jan2016.docx](https://github.com/sul-dlss/sul_pub/files/178727/Report_citation_format_revised_6Jan2016.docx)
 
 
-## sul-pub code
+## sul_pub code
 
 Relevant code searches related to document types:
-  - https://github.com/sul-dlss/sul-pub/blob/master/config/application.yml
-  - https://github.com/sul-dlss/sul-pub/search?utf8=%E2%9C%93&q=sw_doc_types_to_skip
-  - https://github.com/sul-dlss/sul-pub/search?utf8=%E2%9C%93&q=sw_doc_type_mappings
+  - https://github.com/sul-dlss/sul_pub/blob/master/config/application.yml
+  - https://github.com/sul-dlss/sul_pub/search?utf8=%E2%9C%93&q=sw_doc_types_to_skip
+  - https://github.com/sul-dlss/sul_pub/search?utf8=%E2%9C%93&q=sw_doc_type_mappings
   - https://github.com/sul-dlss/sul-pub/search?utf8=%E2%9C%93&q=sul_doc_types
 
 #### `db/schema.rb`
 
 Reviewing the `db/schema.rb`:
   - [Publication](https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L114) has a `publication_type` field.
-    - The `Publication` model has a [`before_save`](https://github.com/sul-dlss/sul-pub/blob/master/app/models/publication.rb#L22) method that extracts a `publication_type` field from an optional `pub_hash[:type]` field in the submitted source data.
+    - The `Publication` model has a [`before_save`](https://github.com/sul-dlss/sul_pub/blob/master/app/models/publication.rb#L22) method that extracts a `publication_type` field from an optional `pub_hash[:type]` field in the submitted source data.
   - There are no doc types in:
-    - [BatchUploadedSourceRecords](https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L44)
-    - [Contributions](https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L67)
-    - [PublicationIdentifiers](https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L83)
-    - [PubmedSourceRecords](https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L125)
-    - [SciencewireSourceRecords](https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L137)
-    - [UserSubmittedSourceRecords](https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L151)
+    - [BatchUploadedSourceRecords](https://github.com/sul-dlss/sul_pub/blob/master/db/schema.rb#L44)
+    - [Contributions](https://github.com/sul-dlss/sul_pub/blob/master/db/schema.rb#L67)
+    - [PublicationIdentifiers](https://github.com/sul-dlss/sul_pub/blob/master/db/schema.rb#L83)
+    - [PubmedSourceRecords](https://github.com/sul-dlss/sul_pub/blob/master/db/schema.rb#L125)
+    - [SciencewireSourceRecords](https://github.com/sul-dlss/sul_pub/blob/master/db/schema.rb#L137)
+    - [UserSubmittedSourceRecords](https://github.com/sul-dlss/sul_pub/blob/master/db/schema.rb#L151)
 
 #### `pub_hash[:type]`
 
-So long as a document type is provided or assigned in `pub_hash[:type]`, it will be assigned to `Publication.publication_type` (a String field supporting 255 chars).  This field is not yet indexed (see https://github.com/sul-dlss/sul-pub/blob/master/db/schema.rb#L117-L123, as of Mar, 2016).
+So long as a document type is provided or assigned in `pub_hash[:type]`, it will be assigned to `Publication.publication_type` (a String field supporting 255 chars).  This field is not yet indexed (see https://github.com/sul-dlss/sul_pub/blob/master/db/schema.rb#L117-L123, as of Mar, 2016).
 
 The `pub_hash[:type]` field is also used in the `PubHash` citation code, e.g.
-  - https://github.com/sul-dlss/sul-pub/blob/master/app/models/pub_hash.rb#L101
-  - https://github.com/sul-dlss/sul-pub/blob/master/app/models/pub_hash.rb#L118
-  - https://github.com/sul-dlss/sul-pub/blob/master/app/models/pub_hash.rb#L129
-  - https://github.com/sul-dlss/sul-pub/blob/master/app/models/pub_hash.rb#L160
+  - https://github.com/sul-dlss/sul_pub/blob/master/app/models/pub_hash.rb#L101
+  - https://github.com/sul-dlss/sul_pub/blob/master/app/models/pub_hash.rb#L118
+  - https://github.com/sul-dlss/sul_pub/blob/master/app/models/pub_hash.rb#L129
+  - https://github.com/sul-dlss/sul_pub/blob/master/app/models/pub_hash.rb#L160
 
 #### `ScienceWireSourceRecord`
 
@@ -70,7 +70,7 @@ The `SciencewireSourceRecord.lookup_sw_doc_type` is not used anywhere according 
 #### `PubmedSourceRecord`
 
 All of the PubMed records are assigned the `article` doc-type by
-  - https://github.com/sul-dlss/sul-pub/blob/master/app/models/pubmed_source_record.rb#L124
+  - https://github.com/sul-dlss/sul_pub/blob/master/app/models/pubmed_source_record.rb#L124
 
 #### `UserSubmittedSourceRecord`
 
