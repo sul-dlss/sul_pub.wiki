@@ -3,12 +3,12 @@ Web Services Throttling limits:
 The following limits are placed on WoS Web Services APIs by default in order to maintain consistently working APIs for all customers.
 Throttling Limits:
 1. Session ends after 4 hours of inactivity
-2. Sessions per 5 minutes = 20
-* 20 authentication requests in 5 minutes
+2. Sessions per 5 minutes = 30
+* 30 authentication requests in 5 minutes
 * Solution if error occurs – Reuse session (SID) for multiple query requests
-3. Requests per second = 20
-* 20 simultaneous requests can be sent per second
-* Solution if error occurs – Limit simultaneous requests to 20 per second
+3. Requests per second = 25
+* 25 simultaneous requests can be sent per second
+* Solution if error occurs – Limit simultaneous requests to 25 per second
 4. Queries per session limit = 2,500
 * 2,500 queries can be requested in one (1) session
 * Solution if error occurs– Periodically close the session (send close session request) before reaching 2,500 queries.  Then send the authenticate request to open a new session (SID)
