@@ -1,3 +1,5 @@
+# WARNING: THIS PAGE HAS NOT BEEN UPDATED FOR THE WOS API BUT MAY STILL CONTAIN USEFUL INFORMATION
+
 # Normalize Institution Names
 
 When searching the `PublicationQuery::TextSearch` data, which could have `Affiliation` in the `AggretateText` data, is there a controlled vocabulary that can be used to better match institution names?
