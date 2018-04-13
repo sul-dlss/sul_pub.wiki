@@ -1,7 +1,7 @@
 The Rails runner scripties are run like so:
 
 ```
-cd sul-pub/current
+cd sul_pub/current
 bundle exec rails runner script/file.rb
 ```
 
