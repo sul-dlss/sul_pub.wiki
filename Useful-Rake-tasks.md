@@ -1,9 +1,0 @@
-## CAP
-
-* `rake cap:poll[1]` is the nightly processes to update and harvest authors
-* `rake cap:poll_data_for_cap_profile_id[12345] will print out the profile data from CAP for the given `cap_profile_id`
-* `rake cap:poll_for_cap_profile_id[12345] will update and harvest the given `cap_profile_id`
-
-## PubMed
-
-* `rake pubmed:publication[12345]` will print out the return data from PubMed for the given `pmid`
