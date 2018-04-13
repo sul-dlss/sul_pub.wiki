@@ -5,7 +5,7 @@ Nightly, we query the CAP API to update authorship records and subsequently run 
 1. `rake wos:harvest_authors_update`: 
 Every other week, we run ScienceWire harvesting for all authors in the database.
 
-The actual schedule for these processes is defined by the "whenever" gem -- see https://github.com/sul-dlss/sul_pub/blob/master/config/schedule.rb. Only deploys with a role of `harvester` will run these processes -- see https://github.com/sul-dlss/sul_pub/blob/master/config/deploy/production.rb#L1
+The actual schedule for these processes is defined by the "whenever" gem -- see https://github.com/sul-dlss/sul_pub/blob/master/config/schedule.rb. Only deploys with a role of `harvester` will run these processes.
 
 To determine if they are working is somewhat difficult to assess. You can see whether the processes are being fired by cron by looking at the `log/cron.log` -- generally this file is empty but you can look at its timestamp. 
 
