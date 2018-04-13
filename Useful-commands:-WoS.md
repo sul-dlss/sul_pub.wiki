@@ -22,6 +22,14 @@ author=Author.find_by_sunetid(sunetid);
 WebOfScience.harvester.process_author(author) # with options?
 ```
 
+### Harvest a subset of authors
+
+Edit the top of script to set a limit, how far back to harvest and to adjust the author query.  Defaults to 1000, 12 weeks back and most recently updated authors.
+
+```
+bundle exec rails runner -e production script/batch_wos_harvest.rb
+```
+
 ### See the UIDs that would have resulted from a harvest (but don't process)
 
 ```ruby
@@ -83,6 +91,8 @@ records = WebOfScienceSourceRecord.where.not(pmid: nil)
   .map { |src| src.record };
 ```
 
+### Updating the pub hash
+
 - update pub_hash for WoS provenance record
 ```ruby
 uid='WOS:000425499800006'  # WOS:000393359400001
@@ -100,7 +110,7 @@ processor.send(:pubmed_additions,processor.send(:records))
 ```
 - update pub_hash for a PMID provenance record
 ```ruby
-pmid='25277988'
+pmid='29632959'
 pub = Publication.find_by_pmid(pmid)
 pmsr = PubmedSourceRecord.find_by_pmid(pub.pmid)
 pub.pub_hash = pmsr.source_as_hash 
@@ -113,6 +123,17 @@ pub.save
 pmid='25277988'
 pub = Publication.find_by_pmid(pmid)
 pub.send(:add_any_pubmed_data_to_hash)
+pub.save
+```
+
+- update entire pub_hash for older Sciencewire provenance record
+
+```ruby
+swid='62534957'
+pub = Publication.find_by_sciencewire_id(swid)
+sw_source_record = SciencewireSourceRecord.find_by_sciencewire_id(pub.sciencewire_id)
+pub.build_from_sciencewire_hash(sw_source_record.source_as_hash)
+pub.pubhash_needs_update = true
 pub.save
 ```
 
