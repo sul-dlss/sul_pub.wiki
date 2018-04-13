@@ -2,15 +2,7 @@
 
 For testing the harvesting scripts on remote hosts, it can help to use the [GNU Screen](https://www.gnu.org/software/screen/) utility.  These are long running processes and GNU Screen will allow them to run after your connection to the remote host is dropped.
 
-## Running the ScienceWire Harvester manually
-```
-# Use a `screen` session for long running processes.
-# When run on a STAGE or QA system, use RAILS_ENV=production.
-$ cd sul-pub/current
-$ RAILS_ENV=production bundle exec rake sw:fortnightly_harvest
-# In a separate `screen` window, tail the log:
-$ tail -n100 -f log/sw_harvest.log # value from `Settings.SCIENCEWIRE.NIGHTLY_HARVEST_LOG`
-```
+See the common commands page for how to do [individual harvests](https://github.com/sul-dlss/sul_pub/wiki/Useful-commands:-WoS).  See the config/schedule.rb file to see the automated cron jobs scheduled (which includes how to do a regular harvest).
 
 ## Running the CAP Authorship Harvester manually
 ```
