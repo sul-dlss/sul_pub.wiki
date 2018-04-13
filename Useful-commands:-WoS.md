@@ -83,7 +83,7 @@ records = WebOfScienceSourceRecord.where.not(pmid: nil)
   .map { |src| src.record };
 ```
 
-- update pub_hash mappings for WoS data
+- update pub_hash for WoS provenance record
 ```ruby
 uid='WOS:000425499800006'  # WOS:000393359400001
 record = WebOfScienceSourceRecord.find_by_uid(uid)
