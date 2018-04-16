@@ -36,6 +36,7 @@ bundle exec rails runner -e production script/batch_wos_harvest.rb
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
 uids = WebOfScience::QueryAuthor.new(author).uids
+uids_year = WebOfScience::QueryAuthor.new(a,{symbolicTimeSpan: '52week'}).uids # with optional timespan, e.g. go back 1 year
 ```
 ### Fetch a WoS record by UID
 
