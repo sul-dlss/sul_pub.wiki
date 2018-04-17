@@ -30,7 +30,9 @@ Edit the top of script to set a limit, how far back to harvest and to adjust the
 bundle exec rails runner -e production script/batch_wos_harvest.rb
 ```
 
-### See the UIDs that would have resulted from a harvest (but don't process)
+### See the WOS UIDs that would have resulted from a harvest (but don't process)
+
+Note there is no de-duplication against results already on a user's profile.  This is just the result for a WoS query for that author.
 
 ```ruby
 sunetid='petucket'
