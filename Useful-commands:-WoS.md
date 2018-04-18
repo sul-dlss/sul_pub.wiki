@@ -62,6 +62,19 @@ doi = '10.1118/1.598623'
 results = WebOfScience.queries.search_by_doi(doi).next_batch.to_a;
 results.each { |rec| rec.print }
 ```
+### Fetch a WoS record by PMID
+
+```ruby
+pmid='29273806'
+result = WebOfScience.queries.retrieve_by_pmid([pmid]).next_batch;
+```
+
+### Fetch a Pubmed Central Record by PMID
+
+```ruby
+pmid='29273806'
+pm_xml = PubmedClient.new.fetch_records_for_pmid_list(pmid);
+```
 
 ### Search for WoS records by name
 
