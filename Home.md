@@ -1,4 +1,4 @@
 Welcome to the sul-pub wiki!
 
-The service is based on Thomson Reuters ScienceWire product.  Their product support for the USA is noted at:
-  - http://ip-science.thomsonreuters.com/support/hours/#us
+The service is based primarily on Thomson Reuters Web of Science product.  Their product support for the USA is noted at:
+  - https://clarivate.com/contact-us/support/#us
