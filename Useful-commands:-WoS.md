@@ -58,7 +58,8 @@ results.each { |rec| rec.print }
 
 ```ruby
 pmid='29273806'
-result = WebOfScience.queries.retrieve_by_pmid([pmid]).next_batch;
+results = WebOfScience.queries.retrieve_by_pmid([pmid]).next_batch.to_a;
+results.each { |rec| rec.print }
 ```
 
 ### Fetch a Pubmed Central Record by PMID
