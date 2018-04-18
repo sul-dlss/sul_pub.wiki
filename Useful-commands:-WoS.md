@@ -29,8 +29,18 @@ Note there is no de-duplication against results already on a user's profile.  Th
 ```ruby
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
-uids = WebOfScience::QueryAuthor.new(author).uids
-uids_year = WebOfScience::QueryAuthor.new(a,{symbolicTimeSpan: '52week'}).uids # with optional timespan, e.g. go back 1 year
+author_query = WebOfScience::QueryAuthor.new(author)
+uids = author_query.uids
+
+# interrogate what the query will look like
+author_query.send(:names) # the names to be used for a search
+author_query.send(:institutions) # the institutions to be used for a search
+
+
+# with optional timespan, e.g. go back 1 year
+author_query = WebOfScience::QueryAuthor.new(a,{symbolicTimeSpan: '52week'})
+uids_year  = author_query.uids
+
 ```
 ### Fetch a WoS record by UID
 
