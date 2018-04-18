@@ -79,13 +79,6 @@ pmid='29273806'
 pm_xml = PubmedClient.new.fetch_records_for_pmid_list(pmid);
 ```
 
-### Search for WoS records by name
-
-```ruby
-name='Mangiafico, Peter'
-results = WebOfScience.queries.search_by_name(name);
-puts results.count
-```
 ### Search for a WoS record by title using WoS API and show the first record
 
 ```ruby
