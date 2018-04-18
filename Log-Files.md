@@ -5,7 +5,9 @@ There are many log files in `sul-pub/current/log`. Except for the runner logs, t
 * `cap.log` contain logging for the `CapAuthorsPoller` and `CapHttpClient` classes.
 * `production.log` is the Rails logger. This is a catch-all log and includes logging from our Rails API.
 * `pubmed.log` contain logging for the `PubmedHarvester` and `PubmedClient` classes.
-* `sciencewire.log` contain logging for the `ScienceWireHarvester` and `ScienceWireClient` classes.
+* `sciencewire.log` contain logging for the `ScienceWireHarvester` and `ScienceWireClient` classes (now deprecated and not in use).
+* `web_of_science.log` contains logging for the Web of Science harvester and classes.
+* `wos_harvest.log` contains general logging for the `sw:wos_harvest` rake task
 
 ### Other logs
 
@@ -31,7 +33,6 @@ The following logs either pre-date the 2.x release, or are for Rails runner scri
 * `sw_harvest.log` contains general logging for the `sw:fortnightly_harvest` rake task.
 * `sw_harvest_p_NNN.log` contains general logging for the `sw:parallel_harvest` rake task.
 * `sw_nightly_harvest.log` contains general logging for the `ScienceWireHarvester` class, *as used by* the `sw:faculty_harvest`, `sw:cap_profile_harvest`, and `sw:cap_profile_harvest_alt_names` rake tasks as well as the background harvesting jobs (via the API and DelayedJob).
-* `wos_harvest.log` contains general logging for the `sw:wos_harvest` rake task
 * `title_report.log` has general logging for the `title_report` runner script which generates various report CSV data based on input CSV data
 * `update_mesh_headings.log` has general logging for the `update_mesh_headings` runner script which updates the `pub_hash[:mesh_headings]` data from PubMed.
 * The following logs were associated with a one-time "CAP cutover":
