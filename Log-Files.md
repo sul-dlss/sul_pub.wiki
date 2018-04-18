@@ -1,6 +1,6 @@
 There are many log files in `sul-pub/current/log`. Except for the runner logs, these logfiles are not "task-oriented". Below is a brief description of them:
 
-### Useful logs for 2.x release
+### Useful logs for 3.x release
 
 * `cap.log` contain logging for the `CapAuthorsPoller` and `CapHttpClient` classes.
 * `production.log` is the Rails logger. This is a catch-all log and includes logging from our Rails API.
