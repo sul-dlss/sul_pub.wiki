@@ -38,7 +38,7 @@ author_query.send(:institutions) # the institutions to be used for a search
 
 
 # with optional timespan, e.g. go back 1 year
-author_query = WebOfScience::QueryAuthor.new(a,{symbolicTimeSpan: '52week'})
+author_query = WebOfScience::QueryAuthor.new(author,{symbolicTimeSpan: '52week'})
 uids_year  = author_query.uids
 
 ```
