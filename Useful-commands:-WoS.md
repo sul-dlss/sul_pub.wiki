@@ -11,7 +11,8 @@ author.author_identities # gives the users alternate names data
 ```ruby
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
-WebOfScience.harvester.process_author(author) # with options?
+options = {symbolicTimeSpan: '52week'} # if you want to change the default lookup harvesting time
+WebOfScience.harvester.process_author(author,options)
 ```
 
 ### Harvest a subset of authors
