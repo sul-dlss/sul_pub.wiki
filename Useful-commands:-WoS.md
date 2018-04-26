@@ -31,7 +31,7 @@ Note there is no de-duplication against results already on a user's profile.  Th
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
 author_query = WebOfScience::QueryAuthor.new(author)
-uids = author_query.uids
+uids = author_query.uids;
 
 # interrogate what the query will look like
 author_query.send(:names) # the names to be used for a search, including all unique variants from alternate identities
