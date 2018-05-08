@@ -38,10 +38,15 @@ author_query.send(:names) # the names to be used for a search, including all uni
 author_query.send(:institutions) # the institutions to be used for a search from the users alternate identities
 author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
 
-
 # with optional timespan, e.g. go back 1 year
 author_query = WebOfScience::QueryAuthor.new(author,{symbolicTimeSpan: '52week'})
 uids_year  = author_query.uids
+
+# an arbitrary name
+author=Author.new(preferred_first_name:'Donald',preferred_last_name:'Duck')
+author_query = WebOfScience::QueryAuthor.new(author)
+author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
+uids = author_query.uids;
 
 ```
 ### Fetch a WoS record by UID
