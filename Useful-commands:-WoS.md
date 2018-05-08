@@ -50,6 +50,7 @@ uids_year  = author_query.uids
 uid = 'WOS:000087898000028'
 results = WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a;
 results.each { |rec| rec.print }
+puts results.first.titles["item"]
 ```
 or from terminal
 
