@@ -47,7 +47,6 @@ author=Author.new(preferred_first_name:'Donald',preferred_last_name:'Duck')
 author_query = WebOfScience::QueryAuthor.new(author)
 author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
 uids = author_query.uids;
-
 ```
 ### Fetch a WoS record by UID
 
@@ -92,7 +91,7 @@ pm_xml = PubmedClient.new.fetch_records_for_pmid_list(pmid);
 Send an arbitrary query to WoS and fetch the results.  See the [WoS API documentation](https://github.com/sul-dlss/sul_pub/wiki/Clarivate-APIs) for query syntax.
 
 ```ruby
-query = 'AU="Arvin, Ann" AND AD="Stanford"' # name search specific to Stanford
+query = 'OG=("Stanford" AND "University of Nebraska")' # publications involving both Stanford and University of Nebraska
 retriever = WebOfScience.queries.user_query(query);
 results = retriever.next_batch.to_a;
 puts retriever.records_found # shows total number of results returned
@@ -101,6 +100,23 @@ results.each {|result| puts result.pub_hash[:title]}; # print all of the titles
 results = retriever.next_batch.to_a if retriever.next_batch? # get the next batch if available
 ```
 
+e.g. more specific with symbolic timespan option
+```ruby
+query = 'AD=("Stanford" AND "Nebraska")' # publications involving both Stanford and University of Nebraska
+timespan = '52week'
+params = {:queryParameters=>
+  {:databaseId=>"WOK",:userQuery=>query,:queryLanguage=>"en",:symbolicTimeSpan=>timespan,
+  :"order!"=>[:databaseId, :userQuery, :symbolicTimeSpan, :queryLanguage]},
+  :retrieveParameters=>{:firstRecord=>1,:count=>100,
+  :viewField=>[{:collectionName=>"WOS", :fieldName=>[""]},
+  {:collectionName=>"MEDLINE", :fieldName=>[""]}],:option=>[{:key=>"RecordIDs", :value=>"On"}]}}
+retriever = WebOfScience.queries.search(params);
+results = retriever.next_batch.to_a;
+puts retriever.records_found # shows total number of results returned
+puts retriever.records_retrieved # show total number returned in the given batch
+results.each {|result| puts result.pub_hash[:title]}; # print all of the titles
+results = retriever.next_batch.to_a if retriever.next_batch? # get the next batch if available
+```
 e.g. Search for a WoS record by title using WoS API and show the first record as a pub hash
 
 ```ruby
