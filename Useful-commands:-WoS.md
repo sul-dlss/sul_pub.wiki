@@ -91,7 +91,7 @@ pm_xml = PubmedClient.new.fetch_records_for_pmid_list(pmid);
 Send an arbitrary query to WoS and fetch the results.  See the [WoS API documentation](https://github.com/sul-dlss/sul_pub/wiki/Clarivate-APIs) for query syntax.
 
 ```ruby
-query = 'OG=("Stanford" AND "University of Nebraska")' # publications involving both Stanford and University of Nebraska
+query = 'AD=("Stanford" AND "Nebraska")' # publications involving both Stanford and University of Nebraska
 retriever = WebOfScience.queries.user_query(query);
 results = retriever.next_batch.to_a;
 puts retriever.records_found # shows total number of results returned
@@ -100,7 +100,7 @@ results.each {|result| puts result.pub_hash[:title]}; # print all of the titles
 results = retriever.next_batch.to_a if retriever.next_batch? # get the next batch if available
 ```
 
-e.g. more specific with symbolic timespan option
+e.g. set a really specific query with additional options from the WoS API, such as symbolicTimeSpan
 ```ruby
 query = 'AD=("Stanford" AND "Nebraska")' # publications involving both Stanford and University of Nebraska
 timespan = '52week'
