@@ -93,7 +93,12 @@ Send an arbitrary query to WoS and fetch the results.  See the [WoS API document
 
 ```ruby
 query = 'AU="Arvin, Ann" AND AD="Stanford"' # name search specific to Stanford
-results = WebOfScience.queries.user_query(query).next_batch.to_a;
+retriever = WebOfScience.queries.user_query(query);
+results = retriever.next_batch.to_a;
+puts retriever.records_found # shows total number of results returned
+puts retriever.records_retrieved # show total number returned in the given batch
+results.each {|result| puts result.pub_hash[:title]}; # print all of the titles
+results = retriever.next_batch.to_a if retriever.next_batch? # get the next batch if available
 ```
 
 e.g. Search for a WoS record by title using WoS API and show the first record as a pub hash
