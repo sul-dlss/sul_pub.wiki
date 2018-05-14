@@ -87,13 +87,21 @@ pmid='29273806'
 pm_xml = PubmedClient.new.fetch_records_for_pmid_list(pmid);
 ```
 
-### Search for a WoS record by title using WoS API and show the first record
+### Arbitrary WoS Search
+
+Send an arbitrary query to WoS and fetch the results.  See the [WoS API documentation](https://github.com/sul-dlss/sul_pub/wiki/Clarivate-APIs) for query syntax.
+
+```ruby
+query = 'AU="Arvin, Ann" AND AD="Stanford"' # name search specific to Stanford
+results = WebOfScience.queries.user_query(query).next_batch.to_a;
+```
+
+e.g. Search for a WoS record by title using WoS API and show the first record as a pub hash
 
 ```ruby
 title = "ESTIMATION OF THE AVERAGE WARFARIN MAINTENANCE DOSE IN SAUDI POPULATION"
-WebOfScience.queries.user_query("TI=\"#{title}\"").next_batch.to_a.first.pub_hash
+puts WebOfScience.queries.user_query("TI=\"#{title}\"").next_batch.to_a.first.pub_hash
 ```
-
 ### `WebOfScienceSourceRecord` data
 
 - find all the MEDLINE records
