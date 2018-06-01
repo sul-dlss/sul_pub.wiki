@@ -7,7 +7,7 @@ author.author_identities # gives the users alternate names data
 ```
 ### Harvest all authors
 
-```ruby
+```
 bundle exec rake wos:harvest_authors_update # lookback window = the default update timeframe specified in Settings.WOS.regular_harvest_timeframe
 bundle exec rake wos:harvest_authors_update["1year"] # lookback window = specified by WOS symbolicTimeSpan parameter
 ```
