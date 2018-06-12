@@ -8,8 +8,9 @@ author.author_identities # gives the users alternate names data
 ### Harvest all authors
 
 ```
-bundle exec RAILS_ENV=production rake wos:harvest_authors_update # lookback window = the default update timeframe specified in Settings.WOS.regular_harvest_timeframe
-bundle exec RAILS_ENV=production rake wos:harvest_authors_update["26week"] # lookback window = specified by WOS symbolicTimeSpan parameter
+RAILS_ENV=production bundle exec rake wos:harvest_authors # no lookback window = harvest all authors for all available times
+RAILS_ENV=production bundle exec rake wos:harvest_authors_update # lookback window = the default update timeframe specified in Settings.WOS.regular_harvest_timeframe
+RAILS_ENV=production bundle exec rake wos:harvest_authors_update["26week"] # lookback window = specified by WOS symbolicTimeSpan parameter
 ```
 ### Harvest the records for a single author
 
