@@ -205,20 +205,19 @@ Use case: a single author has two author rows with publications associated with 
 
 ```RAILS_ENV=production bundle exec rake cleanup:merge_profiles[123,456] # will merge all publications from cap_profile_id 456 into 123, without duplication```
 
-### Find authors with many new publications associated with them
+### Find and count authors with new publications associated with them
 
 ```ruby
 timeframe  = Time.parse('June 11, 2018') # date to go back to look for lots of publications
-cutoff_pubs = 300 # look for users with more than this many new publications
 authors = Contribution.where('created_at > ?',timeframe).where(status:'new').uniq.pluck(:author_id);
 author_info = []
 authors.each do |author_id|
   author = Author.find(author_id)
-  new_pubs = author.contributions.where(status:'new').size
+  new_pubs_since_timeframe = author.contributions.where(status:'new').where('created_at > ?',timeframe).size
+  new_pubs_total = author.contributions.where(status:'new').size
   if new_pubs > cutoff_pubs
-     num_authors_with_same_initial = Author.where(last_name: author.last_name, active_in_cap: true, cap_import_enabled: true).where('preferred_first_name like ?',"#{author.first_name[0]}%").count - 1
-     author_info << {cap_profile_id: author.cap_profile_id,name:"#{author.first_name} #{author.last_name}",new_pubs:new_pubs,num_authors_with_same_initial:num_authors_with_same_initial}
+     author_info << {cap_profile_id: author.cap_profile_id,name:"#{author.first_name} #{author.last_name}",new_pubs_since_timeframe:new_pubs_since_timeframe,new_pubs_total:new_pubs_total}
   end
 end;
-author_info.each { |author| puts "#{author[:cap_profile_id]},#{author[:name]},#{author[:new_pubs]},#{author[:num_authors_with_same_initial]}"};
+author_info.each { |author| puts "#{author[:cap_profile_id]},#{author[:name]},#{author[:new_pubs_since_timeframe]},#{author[:new_pubs_total]}"};
 ```
