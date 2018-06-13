@@ -204,3 +204,21 @@ pub.save
 Use case: a single author has two author rows with publications associated with each.  You want to merge one author into the author, carrying any existing publications but not duplicating them. This happens when two profiles are created initially because CAP was not able to match the physician information to the faculty information until after two profiles were created.  They "merged" them on the CAP side, but the publications were not merged on the SUL-PUB side.  This manifests itself as unexpected behavior (missing pubs, etc.). The rake task takes in two cap_profile_ids and will merge all of the publications *from* DUPE_CAP_PROFILED_ID's profile *into* PRIMARY_CAP_PROFILE_ID's profile.  It will then deactivate DUPE_CAP_PROFILED_ID's profile (which should now have no publications associated with it) to prevent harvesting into it.
 
 ```RAILS_ENV=production bundle exec rake cleanup:merge_profiles[123,456] # will merge all publications from cap_profile_id 456 into 123, without duplication```
+
+### Find authors with many new publications associated with them
+
+```ruby
+timeframe  = Time.parse('June 11, 2018') # date to go back to look for lots of publications
+cutoff_pubs = 300 # look for users with more than this many new publications
+authors = Contribution.where('created_at > ?',timeframe).where(status:'new').uniq.pluck(:author_id);
+author_info = []
+authors.each do |author_id|
+  author = Author.find(author_id)
+  new_pubs = author.contributions.where(status:'new').size
+  if new_pubs > cutoff_pubs
+     num_authors_with_same_initial = Author.where(last_name: author.last_name, active_in_cap: true, cap_import_enabled: true).where('preferred_first_name like ?',"#{author.first_name[0]}%").count - 1
+     author_info << {cap_profile_id: author.cap_profile_id,name:"#{author.first_name} #{author.last_name}",new_pubs:new_pubs,num_authors_with_same_initial:num_authors_with_same_initial}
+  end
+end;
+author_info.each { |author| puts "#{author[:cap_profile_id]},#{author[:name]},#{author[:new_pubs]},#{author[:num_authors_with_same_initial]}"};
+```
