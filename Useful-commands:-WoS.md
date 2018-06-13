@@ -28,6 +28,13 @@ Edit the top of script to set a limit, how far back to harvest and to adjust the
 ```
 bundle exec rails runner -e production script/batch_wos_harvest.rb
 ```
+### See how many publications and contributions were created in a certain time period
+
+```ruby
+start_time = Time.zone.now - 1.day
+Publication.where('created_at >= ?', start_time).count
+Contribution.where('created_at >= ?', start_time).count
+```
 
 ### See the WOS UIDs that would have resulted from a harvest (but don't process)
 
