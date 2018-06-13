@@ -215,9 +215,7 @@ authors.each do |author_id|
   author = Author.find(author_id)
   new_pubs_since_timeframe = author.contributions.where(status:'new').where('created_at > ?',timeframe).size
   new_pubs_total = author.contributions.where(status:'new').size
-  if new_pubs > cutoff_pubs
-     author_info << {cap_profile_id: author.cap_profile_id,name:"#{author.first_name} #{author.last_name}",new_pubs_since_timeframe:new_pubs_since_timeframe,new_pubs_total:new_pubs_total}
-  end
+  author_info << {cap_profile_id: author.cap_profile_id,name:"#{author.first_name} #{author.last_name}",new_pubs_since_timeframe:new_pubs_since_timeframe,new_pubs_total:new_pubs_total}
 end;
 author_info.each { |author| puts "#{author[:cap_profile_id]},#{author[:name]},#{author[:new_pubs_since_timeframe]},#{author[:new_pubs_total]}"};
 ```
