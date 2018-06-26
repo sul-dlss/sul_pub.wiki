@@ -23,6 +23,7 @@ http://ipscience-help.thomsonreuters.com/wosWebServicesExpanded/WebServicesExpan
 
 Documentation for the REST based API:
 https://developer.clarivate.com/swagger-ui/?url=/apis/wos/swagger
+https://developer.clarivate.com/apis
 
 
 # Web of Sciences Expanded API Notes
