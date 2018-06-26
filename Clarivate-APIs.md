@@ -5,8 +5,8 @@
 This API is intended to operate at the publication level when you know the publications you are looking for.
 
 Examples:
-* I know the WoSID, can you tell me if it has a DOI or PMID?  
-* I know the WoSID, can you tell me how many times this paper has been cited? (edited)
+* I know the WoSUID, can you tell me if it has a DOI or PMID?  
+* I know the WoSUID, can you tell me how many times this paper has been cited? (edited)
 
 Documentation: 
 http://ipscience-help.thomsonreuters.com/LAMRService/WebServicesOverviewGroup/overview.html
