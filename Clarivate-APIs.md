@@ -18,8 +18,11 @@ This API is intended to search for publications by other criteria
 Examples:
 * I want to know which publications have been authored by Russ Altman, the response will include the WosIDs and most of the metadata for those records. LinksAMR could then be used to do updates to those known publications.
 
-Documentation:
+Documentation for the older SOAP based API:
 http://ipscience-help.thomsonreuters.com/wosWebServicesExpanded/WebServicesExpandedOverviewGroup/Introduction.html
+
+Documentation for the REST based API:
+https://developer.clarivate.com/swagger-ui/?url=/apis/wos/swagger
 
 
 # Web of Sciences Expanded API Notes
