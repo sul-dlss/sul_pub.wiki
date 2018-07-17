@@ -163,7 +163,7 @@ pub = Publication.find_by(wos_uid: uid)
 authors = pub.authors
 wos_record = WebOfScience::Record.new(record: record.source_data,encoded_record: false)
 pub.pub_hash = wos_record.pub_hash
-pub.pub_hash_needs_update = true
+pub.pubhash_needs_update = true
 pub.save! # update the pub_hash with wos_record data
 
 # add in any supplementary pubmed data if needed
