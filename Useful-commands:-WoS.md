@@ -17,7 +17,9 @@ RAILS_ENV=production bundle exec rake wos:harvest_authors_update["26week"] # loo
 ```ruby
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
+options = {} # accept defaults
 options = {symbolicTimeSpan: '52week'} # if you want to change the default lookup harvesting time
+options = {symbolicTimeSpan: nil} # harvest for all time
 WebOfScience.harvester.process_author(author,options)
 ```
 
