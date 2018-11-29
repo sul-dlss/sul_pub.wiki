@@ -52,8 +52,14 @@ author_query.send(:institutions) # the institutions to be used for a search from
 author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
 
 # with optional timespan, e.g. go back 1 year
-author_query = WebOfScience::QueryAuthor.new(author,{symbolicTimeSpan: '52week'})
+author_query = WebOfScience::QueryAuthor.new(author,{symbolicTimeSpan: '52week'}) # could also do things like 10year here
 uids_year  = author_query.uids
+
+# the authors current UIDs
+uids_current = author.publications.map(&:wos_uid);
+
+# just the new publications between the UIDs harvested above and their current list of UIDs
+uids_year - uids_current
 
 # an arbitrary name
 author=Author.new(preferred_first_name:'Donald',preferred_last_name:'Duck')
