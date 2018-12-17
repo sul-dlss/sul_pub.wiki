@@ -1,4 +1,4 @@
-We have 5 VMs in deployment. 
+We have 4 VMs in deployment. 
 
 * the username is `pub`
 * they run in `RAILS_ENV=production` mode
