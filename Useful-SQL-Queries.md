@@ -1,6 +1,6 @@
 Dump identifiers to a CSV file (e.g. DOIs)
 
-```SQL
+```
 mysql -e "select identifier_value from publication_identifiers where identifier_type='doi' and certainty = 'confirmed'" -u pub -p sul-pub > 'stanford-dois.csv'
 ```
 
