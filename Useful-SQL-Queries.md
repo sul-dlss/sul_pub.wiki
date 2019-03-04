@@ -1,7 +1,13 @@
-Dump identifiers to a CSV file (e.g. DOIs)
+Dump identifiers for approved publications to a CSV file:
 
+DOIs:
 ```
-mysql -e "select identifier_value from publication_identifiers where identifier_type='doi' and certainty = 'confirmed'" -u pub -p sul-pub > 'stanford-dois.csv'
+mysql -e "select identifier_value from publication_identifiers pi inner join contributions c on pi.publication_id = c.publication_id where pi.identifier_type='doi' and pi.certainty='confirmed' and c.status='approved'" -u pub -p sul-pub > 'stanford-dois.csv'
+```
+
+Total approved publications:
+```SQL
+select count(distinct(publication_id)) from contributions where status='approved';
 ```
 
 Recent contributions for publications with a WoS UID and a PubMed ID:
