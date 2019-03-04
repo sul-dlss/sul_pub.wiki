@@ -1,49 +1,27 @@
-Recent contributions for publications with a Science Wire ID and a PubMed ID:
+Dump identifiers to a CSV file (e.g. DOIs)
+
+```SQL
+mysql -e "select identifier_value from publication_identifiers where identifier_type='doi' and certainty = 'confirmed'" -u pub -p sul-pub > 'stanford-dois.csv'
+```
+
+Recent contributions for publications with a WoS UID and a PubMed ID:
 ```SQL
 select * from contributions, publications
 where publications.pmid is not null and
-      publications.sciencewire_id is not null and
+      publications.wos_uid is not null and
       contributions.publication_id = publications.id
 order by publications.created_at desc, contributions.author_id asc
 limit 30
 ```
 
-Recent contributions for publications with a Science Wire ID and no PubMed ID:
+Recent contributions for publications with a WosUID and no PubMed ID:
 ```SQL
 select * from contributions, publications
 where publications.pmid is null and
-      publications.sciencewire_id is not null and
+      publications.wos_uid is not null and
       contributions.publication_id = publications.id
 order by publications.created_at desc, contributions.author_id asc
 limit 30
-```
-
-### Stats on the seed qualification for smart search
-
-Checking against a prod-db dump, using:
-```SQL
-select *, count(*) as count
-from contributions
-where status = 'approved'
-group by author_id
-order by count desc
-```
-There are authors with approx:
-```
-1,300 >= 50 approved contributions (seed publications)
-1,500 >= 40 approved contributions (seed publications)
-1,800 >= 30 approved contributions (seed publications)
-2,300 >= 20 approved contributions (seed publications)
-3,700 >= 10 contributions
-```
-We have a total of approx `50,300` authors in sul-pub now.  So, a seed list requirement of `>= 50` contributions is working for a small minority of authors in sul-pub.
-
-PS. there are about `29,000` authors without any contributions, based on results from
-```SQL
-SELECT count(*)
-FROM authors LEFT JOIN contributions
-ON authors.id=contributions.author_id
-WHERE contributions.author_id is NULL
 ```
 
 ### Authors with many alternate identities
