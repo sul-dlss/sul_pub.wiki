@@ -5,14 +5,14 @@ sunetid='peter12345'
 author=Author.find_by_sunetid(sunetid)
 author.author_identities # gives the users alternate names data
 ```
-### Harvest all authors
+### Harvest all authors using WoS harvester
 
 ```
 RAILS_ENV=production bundle exec rake wos:harvest_authors # no lookback window = harvest all authors for all available times
 RAILS_ENV=production bundle exec rake wos:harvest_authors_update # lookback window = the default update timeframe specified in Settings.WOS.regular_harvest_timeframe
 RAILS_ENV=production bundle exec rake wos:harvest_authors_update["26week"] # lookback window = specified by WOS symbolicTimeSpan parameter
 ```
-### Harvest the records for a single author
+### Harvest the WoS records for a single author
 
 ```ruby
 sunetid='petucket'
@@ -26,13 +26,34 @@ new_pub_count = author.publications.count;
 new_pub_count - pub_count # see the number of new publications harvested
 ```
 
-### Harvest a subset of authors
+### Harvest a subset of authors using WoS
 
 Edit the top of script to set a limit, how far back to harvest and to adjust the author query.  Defaults to 1000, 12 weeks back and most recently updated authors.
 
 ```
 bundle exec rails runner -e production script/batch_wos_harvest.rb
 ```
+
+### CAP/Profiles API related rake tasks
+
+Run the update of all profiles users biographical data from the last day (automated nightly in a cron job):
+
+`bundle exec rake cap:poll[1]` 
+
+Print out the profile data from CAP for the given `cap_profile_id`:
+
+`bundle exec rake cap:poll_data_for_cap_profile_id[12345]`
+
+Update and harvest the given `cap_profile_id`:
+
+`bundle exec rake cap:poll_for_cap_profile_id[12345]`
+
+## PubMed related rake tasks
+
+Print out the return data from PubMed for the given `pmid`:
+
+`bundle exec rake pubmed:publication[12345]` 
+
 ### See how many publications and contributions were created in a certain time period
 
 ```ruby
@@ -230,4 +251,12 @@ authors.each do |author_id|
   author_info << {cap_profile_id: author.cap_profile_id,name:"#{author.first_name} #{author.last_name}",new_pubs_since_timeframe:new_pubs_since_timeframe,new_pubs_total:new_pubs_total}
 end;
 author_info.each { |author| puts "#{author[:cap_profile_id]},#{author[:name]},#{author[:new_pubs_since_timeframe]},#{author[:new_pubs_total]}"};
+```
+
+## Rails runner scripties
+
+Look in the `scripts` sub-folder for various utility scripts.  Run with
+```
+cd sul_pub/current
+bundle exec rails runner script/[FILENAME.rb]
 ```
