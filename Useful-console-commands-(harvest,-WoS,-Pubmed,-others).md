@@ -36,9 +36,9 @@ pub_count = author.publications.count;
 options = {} # accept defaults
 options = {symbolicTimeSpan: '52week', relDate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is for 1 year
 options = {symbolicTimeSpan: nil, relDate: nil} # harvest for all time
-WebOfScience.harvester.process_author(author, options) # for WoS only
-Pubmed.harvester.process_author(author, options) # for Pubmed only
-AllSources::Harvester.new.process_author(author, options) # for all available sources
+WebOfScience.harvester.process_author(author, options); # for WoS only
+Pubmed.harvester.process_author(author, options); # for Pubmed only
+AllSources::Harvester.new.process_author(author, options); # for all available sources
 new_pub_count = author.publications.count;
 new_pub_count - pub_count # see the number of new publications harvested
 ```
