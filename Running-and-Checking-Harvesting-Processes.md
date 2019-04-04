@@ -2,7 +2,7 @@
 
 For testing the harvesting scripts on remote hosts, it can help to use the [GNU Screen](https://www.gnu.org/software/screen/) utility.  These are long running processes and GNU Screen will allow them to run after your connection to the remote host is dropped.
 
-See the common commands page for how to do [individual harvests](https://github.com/sul-dlss/sul_pub/wiki/Useful-commands:-WoS).  See the config/schedule.rb file to see the automated cron jobs scheduled (which includes how to do a regular harvest).
+See the common commands page for how to do [individual harvests](https://github.com/sul-dlss/sul_pub/wiki/Useful-console-commands-(harvest,-WoS,-Pubmed,-others)).  See the config/schedule.rb file to see the automated cron jobs scheduled (which includes how to do a regular harvest).
 
 ## Running the CAP Authorship Harvester manually
 ```
