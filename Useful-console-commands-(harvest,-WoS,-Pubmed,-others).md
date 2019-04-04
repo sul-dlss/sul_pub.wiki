@@ -12,8 +12,8 @@ author.author_identities # gives the users alternate names data
 **All sources:**
 
 ```
-RAILS_ENV=production bundle exec rake harvester:all_authors # no lookback window = harvest all authors for all available times
-RAILS_ENV=production bundle exec rake harvester:all_authors_update # lookback window = the default update timeframe specified in the settings.yml file for pubmed and WoS
+RAILS_ENV=production bundle exec rake harvest:all_authors # no lookback window = harvest all authors for all available times
+RAILS_ENV=production bundle exec rake harvest:all_authors_update # lookback window = the default update timeframe specified in the settings.yml file for pubmed and WoS
 ```
 **Just Pubmed:**
 ```
