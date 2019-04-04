@@ -1,40 +1,57 @@
-### Find cap profile id given a sunet ID
+## Find cap profile id given a sunet ID
 
 ```ruby
 sunetid='peter12345'
 author=Author.find_by_sunetid(sunetid)
 author.author_identities # gives the users alternate names data
 ```
-### Harvest all authors using WoS harvester
+## Harvesting
 
+### All Authors
+
+**All sources:**
+
+```
+RAILS_ENV=production bundle exec rake harvester:all_authors # no lookback window = harvest all authors for all available times
+RAILS_ENV=production bundle exec rake harvester:all_authors_update # lookback window = the default update timeframe specified in the settings.yml file for pubmed and WoS
+```
+**Just Pubmed:**
+```
+RAILS_ENV=production bundle exec rake pubmed:harvest_authors # no lookback window = harvest all authors for all available times
+RAILS_ENV=production bundle exec rake pubmed:harvest_authors_update # lookback window = the default update timeframe specified in Settings.PUBMED.regular_harvest_timeframe
+RAILS_ENV=production bundle exec rake pubmed:harvest_authors_update["52"] # lookback window = specified by Pubmed relDate parameter
+```
+**Just WOS:**
 ```
 RAILS_ENV=production bundle exec rake wos:harvest_authors # no lookback window = harvest all authors for all available times
 RAILS_ENV=production bundle exec rake wos:harvest_authors_update # lookback window = the default update timeframe specified in Settings.WOS.regular_harvest_timeframe
 RAILS_ENV=production bundle exec rake wos:harvest_authors_update["26week"] # lookback window = specified by WOS symbolicTimeSpan parameter
 ```
-### Harvest the WoS records for a single author
+### Single Author
 
 ```ruby
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
 pub_count = author.publications.count;
 options = {} # accept defaults
-options = {symbolicTimeSpan: '52week'} # if you want to change the default lookup harvesting time
-options = {symbolicTimeSpan: nil} # harvest for all time
-WebOfScience.harvester.process_author(author,options)
+options = {symbolicTimeSpan: '52week', relDate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is for 1 year
+options = {symbolicTimeSpan: nil, relDate: nil} # harvest for all time
+WebOfScience.harvester.process_author(author, options) # for WoS only
+Pubmed.harvester.process_author(author, options) # for Pubmed only
+AllSources.harvester.process_author(author, options) # for all available sources
 new_pub_count = author.publications.count;
 new_pub_count - pub_count # see the number of new publications harvested
 ```
 
-### Harvest a subset of authors using WoS
+### Batch author harvesting (some, but not all)
 
-Edit the top of script to set a limit, how far back to harvest and to adjust the author query.  Defaults to 1000, 12 weeks back and most recently updated authors.
+Edit the top of script to set a limit, how far back to harvest and to adjust the author query.  Defaults to 1000 authors, 12 weeks back and most recently updated authors.  You can also modify this script to use the `Pubmed` harvester or the `AllSources` harvester if needed.
 
 ```
 bundle exec rails runner -e production script/batch_wos_harvest.rb
 ```
 
-### CAP/Profiles API related rake tasks
+## CAP/Profiles API related rake tasks and nightly updates
 
 Run the update of all profiles users biographical data from the last day (automated nightly in a cron job):
 
@@ -48,13 +65,7 @@ Update and harvest the given `cap_profile_id`:
 
 `bundle exec rake cap:poll_for_cap_profile_id[12345]`
 
-## PubMed related rake tasks
-
-Print out the return data from PubMed for the given `pmid`:
-
-`bundle exec rake pubmed:publication[12345]` 
-
-### See how many publications and contributions were created in a certain time period
+## See how many publications and contributions were created in a certain time period
 
 ```ruby
 start_time = Time.zone.now - 1.day
@@ -62,7 +73,7 @@ Publication.where('created_at >= ?', start_time).count
 Contribution.where('created_at >= ?', start_time).count
 ```
 
-### See the WOS UIDs that would have resulted from a harvest (but don't process)
+## See the WOS UIDs that would have resulted from a WoS harvest (but don't process)
 
 Note there is no de-duplication against results already on a user's profile.  This is just the result for a WoS query for that author.
 
@@ -94,6 +105,20 @@ author_query = WebOfScience::QueryAuthor.new(author)
 author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
 uids = author_query.uids;
 ```
+## Search for publications by ID
+
+### Fetch a PubMed record by PMID
+
+Print out the return data from PubMed for the given `pmid`:
+
+```ruby
+pmid='29273806'
+pm_xml = Pubmed.client.new.fetch_records_for_pmid_list(pmid);
+```
+or from terminal:
+
+`RAILS_ENV=production bundle exec rake pubmed:publication[12345]` 
+
 ### Fetch a WoS record by UID
 
 ```ruby
@@ -102,7 +127,7 @@ results = WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a;
 results.each { |rec| rec.print }
 puts results.first.titles["item"]
 ```
-or from terminal
+or from terminal:
 
 ```
 RAILS_ENV=production bundle exec rake wos:publication['WOS:000087898000028']
@@ -110,7 +135,7 @@ RAILS_ENV=production bundle exec rake wos:publication['WOS:000087898000028']
 
 ### Fetch a WoS record by DOI
 
-The WOS-API does a partial string match on the DOI, it can return many results.
+The WoS API does a partial string match on the DOI, it can return many results.
 
 ```ruby
 doi = '10.1118/1.598623'
@@ -123,13 +148,6 @@ results.each { |rec| rec.print }
 pmid='29273806'
 results = WebOfScience.queries.retrieve_by_pmid([pmid]).next_batch.to_a;
 results.each { |rec| rec.print }
-```
-
-### Fetch a Pubmed Central Record by PMID
-
-```ruby
-pmid='29273806'
-pm_xml = PubmedClient.new.fetch_records_for_pmid_list(pmid);
 ```
 
 ### Arbitrary WoS Search
@@ -171,7 +189,7 @@ puts WebOfScience.queries.user_query("TI=\"#{title}\"").next_batch.to_a.first.pu
 ```
 ### `WebOfScienceSourceRecord` data
 
-- find all the MEDLINE records
+find all the MEDLINE records
 ```ruby
 records = WebOfScienceSourceRecord.where(database: 'MEDLINE').map {|src| src.record };
 record = medline_records.sample;
@@ -188,7 +206,7 @@ records = WebOfScienceSourceRecord.where.not(pmid: nil)
 
 ### Updating the pub hash
 
-- update pub_hash for WoS provenance record
+update pub_hash for WoS provenance record
 ```ruby
 uid='WOS:000425499800006'  # WOS:000393359400001
 record = WebOfScienceSourceRecord.find_by_uid(uid)
@@ -203,7 +221,7 @@ pub.save! # update the pub_hash with wos_record data
 processor = WebOfScience::ProcessRecords.new(authors.first,WebOfScience::Records.new(records:record.source_data))
 processor.send(:pubmed_additions,processor.send(:records))
 ```
-- update pub_hash for a PMID provenance record
+update pub_hash for a PMID provenance record
 ```ruby
 pmid='29632959'
 pub = Publication.find_by_pmid(pmid)
@@ -212,8 +230,7 @@ pub.pub_hash = pmsr.source_as_hash
 pub.pubhash_needs_update = true
 pub.save
 ```
-
-- update pubmed addition data for an older sciencewire record (useful if pmcid is missing for some reason)
+update pubmed addition data for an older sciencewire record (useful if pmcid is missing for some reason)
 ```ruby
 pmid='25277988'
 pub = Publication.find_by_pmid(pmid)
@@ -221,7 +238,7 @@ pub.send(:add_any_pubmed_data_to_hash)
 pub.save
 ```
 
-- update entire pub_hash for older Sciencewire provenance record
+update entire pub_hash for older Sciencewire provenance record
 
 ```ruby
 swid='62534957'
