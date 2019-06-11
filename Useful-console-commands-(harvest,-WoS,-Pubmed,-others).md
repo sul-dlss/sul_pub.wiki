@@ -150,6 +150,17 @@ results = WebOfScience.queries.retrieve_by_pmid([pmid]).next_batch.to_a;
 results.each { |rec| rec.print }
 ```
 
+### Pubmed Query
+
+See the pubmed query that would be sent for a harvest
+
+```
+sunetid='petucket'
+author=Author.find_by_sunetid(sunetid);
+query = Pubmed::QueryAuthor.new(author, {});nil
+query.send(:term)
+```
+
 ### Arbitrary WoS Search
 
 Send an arbitrary query to WoS and fetch the results.  See the [WoS API documentation](https://github.com/sul-dlss/sul_pub/wiki/Clarivate-APIs) for query syntax.
