@@ -158,7 +158,11 @@ See the pubmed query that would be sent for a harvest
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
 query = Pubmed::QueryAuthor.new(author, {});nil
-query.send(:term)
+query.send(:term) # see the query
+
+# fetch the pmids
+pmids_from_query = query.pmids
+
 ```
 
 ### Arbitrary WoS Search
