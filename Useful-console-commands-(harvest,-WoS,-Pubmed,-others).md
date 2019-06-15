@@ -113,7 +113,7 @@ Print out the return data from PubMed for the given `pmid`:
 
 ```ruby
 pmid='29273806'
-pm_xml = Pubmed.client.new.fetch_records_for_pmid_list(pmid);
+pm_xml = Pubmed.client.fetch_records_for_pmid_list(pmid);
 ```
 or from terminal:
 
