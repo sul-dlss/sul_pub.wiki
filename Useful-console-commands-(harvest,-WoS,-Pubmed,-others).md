@@ -289,6 +289,18 @@ end;
 author_info.each { |author| puts "#{author[:cap_profile_id]},#{author[:name]},#{author[:new_pubs_since_timeframe]},#{author[:new_pubs_total]}"};
 ```
 
+## Using Clarivate WoS Links Client 
+
+The WoS Links Client provides additional information, such as the times cited and identifiers. 
+
+To return DOI, PMID and times cited given a WoS ID:
+```
+results = WebOfScience.links_client.links(%w(WOS:A1976BW18000001),fields: %w(timesCited doi pmid))
+=> {"WOS:A1976BW18000001"=>{"timesCited"=>"17", "doi"=>"10.5860/crl_37_03_205"}}
+```
+
+The full list of available fields you can request is in the code: https://github.com/sul-dlss/sul_pub/blob/master/lib/clarivate/links_client.rb#L8
+
 ## Rails runner scripties
 
 Look in the `scripts` sub-folder for various utility scripts.  Run with
