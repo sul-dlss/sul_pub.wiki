@@ -295,10 +295,11 @@ author_info.each { |author| puts "#{author[:cap_profile_id]},#{author[:name]},#{
 
 The WoS Links Client provides additional information, such as the times cited and identifiers. 
 
-To return DOI, PMID and times cited given a WoS ID:
+To return DOI, PMID and times cited given WoS IDs.  If you are starting with DOIs, you can first look up the WoS UID given a query above.
 ```
-results = WebOfScience.links_client.links(%w(WOS:A1976BW18000001),fields: %w(timesCited doi pmid))
-=> {"WOS:A1976BW18000001"=>{"timesCited"=>"17", "doi"=>"10.5860/crl_37_03_205"}}
+wos_uids = ["WOS:000081515000015"]
+results = WebOfScience.links_client.links(wos_uids,fields: %w(timesCited doi pmid))
+=> {"WOS:000081515000015"=>{"timesCited"=>"86", "pmid"=>"10435530", "doi"=>"10.1118/1.598623"}}
 ```
 
 The full list of available fields you can request is in the code: https://github.com/sul-dlss/sul_pub/blob/master/lib/clarivate/links_client.rb#L8
