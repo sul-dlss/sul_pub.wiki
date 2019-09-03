@@ -141,6 +141,8 @@ The WoS API does a partial string match on the DOI, it can return many results.
 doi = '10.1118/1.598623'
 results = WebOfScience.queries.search_by_doi(doi).next_batch.to_a;
 results.each { |rec| rec.print }
+results[0].uid
+=> "WOS:000081515000015"
 ```
 ### Fetch a WoS record by PMID
 
