@@ -318,6 +318,13 @@ If an instance of an author has lots of publications, possibly from a bad harves
 author in the 'new' state with a rake task.  Be careful, this is destructive.  Note that it targets a specific provenance, so you
 can be more targeted.  If you wan to remove more than one, just run it more than once:
 
+``` 
+Use case: a researchers has many many new publications due to name ambiguities, because a harvest
+    was run using last name, first initial and this user was determined to have many publications that
+    do not actually belong to them.  This task will remove any publications associated with their profile
+    in the 'new' state between the dates specified, and then remove the publications
+    too if they are no longer connected to any one else's profile and match the specified provenance.
+    Should be rare in usage and then followed up with another harvest for this profile.
 ```
 # for cap_profile_id = 202714 for all publications between Jan 1 2010 and Oct 1 2019
 RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','sciencewire']
