@@ -326,6 +326,7 @@ Use case: a researchers has many many new publications due to name ambiguities, 
     too if they are no longer connected to any one else's profile and match the specified provenance.
     Should be rare in usage and then followed up with another harvest for this profile.
 ```
+```
 # for cap_profile_id = 202714 for all publications between Jan 1 2010 and Oct 1 2019
 RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','sciencewire']
 RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','wos']
