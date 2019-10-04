@@ -312,6 +312,19 @@ All data via a Rake Task:
 RAILS_ENV=production bundle exec rake wos:links['WOS:000081515000015']
 ```
 
+## Author Publication Cleanup
+
+If an instance of an author has lots of publications, possibly from a bad harvest, you can remove any and all publications for that
+author in the 'new' state with a rake task.  Be careful, this is destructive.  Note that it targets a specific provenance, so you
+can be more targeted.  If you wan to remove more than one, just run it more than once:
+
+```
+# for cap_profile_id = 202714 for all publications between Jan 1 2010 and Oct 1 2019
+RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','sciencewire']
+RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','wos']
+RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','pubmed']
+```
+
 ## Rails runner scripties
 
 Look in the `scripts` sub-folder for various utility scripts.  Run with
