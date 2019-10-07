@@ -73,6 +73,15 @@ Publication.where('created_at >= ?', start_time).count
 Contribution.where('created_at >= ?', start_time).count
 ```
 
+## Query Inspection Sanity Test
+
+If you'd like to see the exact query that will be sent to both the WoS and Pubmed harvesters for a given author to be sure it looks reasonable:
+
+```ruby
+cap_profile_id = '203382'
+author=Author.find_by_cap_profile_id(203382);puts "AUTHOR: #{author.cap_first_name} #{author.cap_last_name}";author_query = WebOfScience::QueryAuthor.new(author);puts "WOS: #{author_query.send(:author_query)[:queryParameters][:userQuery]}";pm_query = Pubmed::QueryAuthor.new(author, {});puts "WOS: #{pm_query.send(:term)}";nil
+```
+
 ## See the WOS UIDs that would have resulted from a WoS harvest (but don't process)
 
 Note there is no de-duplication against results already on a user's profile.  This is just the result for a WoS query for that author.
