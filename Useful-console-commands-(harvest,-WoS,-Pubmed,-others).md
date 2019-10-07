@@ -348,13 +348,14 @@ Users can update their personal information, alternate identities and other sett
 The cron job runs a rake task with a parameter of "1", which specifies to look back only one day:
 
 ```
-bundle exec rake cap:poll[1]
+RAILS_ENV=production bundle exec rake cap:poll[1]
 ```
 
 If needed for some reason, you can manually run that rake task for a longer period of time (e.g. if the task has failed for a while and needs to catch up).  You can also run a separate rake task for a specific individual by passing in a specific cap_profile_id.  This could be useful if you need an immediate update of someone's updated information so can re-run a harvest for them:
 
 ```
-bundle exec rake cap:poll_for_cap_profile_id[12345]
+RAILS_ENV=production bundle exec rake cap:poll_data_for_cap_profile_id[12345] # just print the data for debugging
+RAILS_ENV=production bundle exec rake cap:poll_for_cap_profile_id[12345] # actually update our database
 ```
 
 ## Rails runner scripties
