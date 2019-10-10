@@ -29,23 +29,34 @@ RAILS_ENV=production bundle exec rake wos:harvest_authors_update["26week"] # loo
 ```
 ### Single Author
 
+On the rails console:
+
 ```ruby
-sunetid='petucket'
-author=Author.find_by_sunetid(sunetid);
+cap_profile_id=123
+author=Author.find_by_cap_profile_id(cap_profile_id);
 pub_count = author.publications.count;
-options = {} # accept defaults
-options = {symbolicTimeSpan: '52week', relDate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is for 1 year
-options = {symbolicTimeSpan: nil, relDate: nil} # harvest for all time
+
+# set up your options, you really only need one of the below
+options = {} # accept defaults as defined in config/settings.yml
+options = {symbolicTimeSpan: '52week', relDate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is an examplefor 1 year (symbolicTimeSpan is for WoS, relDate is for Pubmed)
+options = {symbolicTimeSpan: nil, relDate: nil} # if you want to harvest for all time
+
+# to harvest just one source
 WebOfScience.harvester.process_author(author, options); # for WoS only
 Pubmed.harvester.process_author(author, options); # for Pubmed only
-AllSources.harvester.process_author(author, options); # for all available sources
+
+ # to harvest all available sources (e.g. will do the two above automatically)
+AllSources.harvester.process_author(author, options);
+
 new_pub_count = author.publications.count;
 new_pub_count - pub_count # see the number of new publications harvested
 ```
 
+Keep in mind you may get new publications added to a profile without actually creating new publication records, rather you will get new "contribution" records.  In other words, you are associating an existing publication row with this author (via the contribution model).
+
 ### Batch author harvesting (some, but not all)
 
-Edit the top of script to set a limit, how far back to harvest and to adjust the author query.  Defaults to 1000 authors, 12 weeks back and most recently updated authors.  You can also modify this script to use the `Pubmed` harvester or the `AllSources` harvester if needed.
+Edit the top of the script to set a limit, how far back to harvest and to adjust the author query.  Defaults to 1000 authors, 12 weeks back and most recently updated authors.  You can also modify this script to use the `Pubmed` harvester or the `AllSources` harvester if needed.  This should be fairly rare in practice.
 
 ```
 bundle exec rails runner -e production script/batch_wos_harvest.rb
@@ -76,6 +87,15 @@ Publication.where('created_at >= ?', start_time).count
 Contribution.where('created_at >= ?', start_time).count
 ```
 
+## Examining a specific author's publications to see if they make sense
+
+```ruby
+cap_profile_id=1234 
+status = 'new' # only find new publications (could also be 'approved' or 'denied')
+# print out the citations
+Publication.joins(:contributions).where("contributions.status = ? and contributions.cap_profile_id=?", status, cap_profile_id).each {|p| puts "#{p.pub_hash[:apa_citation]}\r\n\n"};nil
+```
+
 ## Query Inspection Sanity Test
 
 If you'd like to see the exact query that will be sent to both the WoS and Pubmed harvesters for a given author to be sure it looks reasonable:
@@ -99,7 +119,6 @@ uids = author_query.uids; # fetch the ids
 author_query.send(:names) # the names to be used for a search, including all unique variants from alternate identities
 author_query.send(:institutions) # the institutions to be used for a search from the users alternate identities
 author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
-
 
 # with optional timespan, e.g. go back 1 year
 author_query = WebOfScience::QueryAuthor.new(author,{symbolicTimeSpan: '52week'}) # could also do things like 10year here
