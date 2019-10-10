@@ -92,8 +92,9 @@ Contribution.where('created_at >= ?', start_time).count
 ```ruby
 cap_profile_id=1234 
 status = 'new' # only find new publications (could also be 'approved' or 'denied')
+author=Author.find_by_cap_profile_id(cap_profile_id);
 # print out the citations
-Publication.joins(:contributions).where("contributions.status = ? and contributions.cap_profile_id=?", status, cap_profile_id).each {|p| puts "#{p.pub_hash[:apa_citation]}\r\n\n"};nil
+author.contributions.where("status = ?", status).order(:created_at).each {|c| puts "#{c.created_at} : #{c.publication.pub_hash[:apa_citation]}\r\n\n"};nil
 ```
 
 ## Query Inspection Sanity Test
@@ -102,7 +103,7 @@ If you'd like to see the exact query that will be sent to both the WoS and Pubme
 
 ```ruby
 cap_profile_id = '203382'
- author=Author.find_by_cap_profile_id(cap_profile_id);puts "CAP_PROFILE_ID: #{author.cap_profile_id}";puts "NUM PUBS: #{author.contributions.count}";puts "PRIMARY AUTHOR NAME: #{author.cap_first_name} #{author.cap_last_name}";author_query = WebOfScience::QueryAuthor.new(author);puts "ALL NAMES: #{author_query.send(:names).join(";")}";puts "INSTITUTIONS: #{author_query.send(:institutions).join(";")}";puts "WOS: #{author_query.send(:author_query)[:queryParameters][:userQuery]}";pm_query = Pubmed::QueryAuthor.new(author, {});puts "Pubmed: #{pm_query.send(:term)}";nil
+author=Author.find_by_cap_profile_id(cap_profile_id);puts "CAP_PROFILE_ID: #{author.cap_profile_id}";puts "NUM PUBS: #{author.contributions.count}";puts "PRIMARY AUTHOR NAME: #{author.cap_first_name} #{author.cap_last_name}";author_query = WebOfScience::QueryAuthor.new(author);puts "ALL NAMES: #{author_query.send(:names).join(";")}";puts "INSTITUTIONS: #{author_query.send(:institutions).join(";")}";puts "WOS: #{author_query.send(:author_query)[:queryParameters][:userQuery]}";pm_query = Pubmed::QueryAuthor.new(author, {});puts "Pubmed: #{pm_query.send(:term)}";nil
 ```
 
 ## See the WOS UIDs that would have resulted from a WoS harvest (but don't process)
@@ -110,8 +111,8 @@ cap_profile_id = '203382'
 Note there is no de-duplication against results already on a user's profile.  This is just the result for a WoS query for that author.
 
 ```ruby
-sunetid='petucket'
-author=Author.find_by_sunetid(sunetid);
+cap_profile_id=1234
+author=Author.find_by_cap_profile_id(cap_profile_id);
 author_query = WebOfScience::QueryAuthor.new(author)
 uids = author_query.uids; # fetch the ids
 
