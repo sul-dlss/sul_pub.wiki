@@ -2,8 +2,8 @@ We run 2 automated processes on the production and cap-qa machines.  See the con
 
 1. `rake cap:poll[1]`: 
 Nightly, we query the CAP API to update authorship records and subsequently run Web of Science harvesting on those changed authors.
-1. `rake wos:harvest_authors_update`: 
-Every few days, we run harvesting for all authors in the database.
+1. `rake harvest:all_authors_update`: 
+Every few days, we run harvesting for all authors in the database across all sources.
 
 The actual schedule for these processes is defined by the "whenever" gem -- see https://github.com/sul-dlss/sul_pub/blob/master/config/schedule.rb. Only deploys with a role of `harvester` will run these processes.
 
