@@ -106,7 +106,7 @@ cap_profile_id = '203382'
 author=Author.find_by_cap_profile_id(cap_profile_id);puts "CAP_PROFILE_ID: #{author.cap_profile_id}";puts "NUM PUBS: #{author.contributions.count}";puts "PRIMARY AUTHOR NAME: #{author.cap_first_name} #{author.cap_last_name}";author_query = WebOfScience::QueryAuthor.new(author);puts "ALL NAMES: #{author_query.send(:names).join(";")}";puts "INSTITUTIONS: #{author_query.send(:institutions).join(";")}";puts "WOS: #{author_query.send(:author_query)[:queryParameters][:userQuery]}";pm_query = Pubmed::QueryAuthor.new(author, {});puts "Pubmed: #{pm_query.send(:term)}";nil
 ```
 
-## See the WOS UIDs that would have resulted from a WoS harvest (but don't process)
+## Manually query WoS for a given author and look at results (but don't process/harvest)
 
 Note there is no de-duplication against results already on a user's profile.  This is just the result for a WoS query for that author.
 
@@ -117,7 +117,10 @@ author_query = WebOfScience::QueryAuthor.new(author)
 uids = author_query.uids; # fetch the ids
 
 # look at the publications
-uids.each {|uid| puts "#{WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a.first.pub_hash[:apa_citation]}\n\r"};nil
+uids.each do |uid| 
+	result = WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a.first
+	puts "#{uid} : #{result.pub_hash[:apa_citation]}\n\r"
+end;nil
 
 # interrogate what the query will look like
 author_query.send(:names) # the names to be used for a search, including all unique variants from alternate identities
