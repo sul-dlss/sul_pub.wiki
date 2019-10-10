@@ -1,5 +1,7 @@
 This page enumerates common support tasks that you may encounter, and suggests paths forward, often using commands on the "[Useful commands](https://github.com/sul-dlss/sul_pub/wiki/Useful-console-commands-(harvest,-WoS,-Pubmed,-others))" page.
 
+There is a SUL-PUB [Service Level Agreement](https://docs.google.com/document/d/1M2hW5EovLUeSCuKqPDvsHMAi0F0j3EB5kEqhqzyg6jo/edit?usp=sharing)(SLA)
+ 
 Support communication channels are via email at sul-cap-support@lists.stanford.edu (routed to infrastructure team and select managers) as well as the #sul-cap-collab channel.
 
 ## Manually Import Publications For An Author
