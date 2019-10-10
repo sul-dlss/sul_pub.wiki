@@ -116,6 +116,9 @@ author=Author.find_by_cap_profile_id(cap_profile_id);
 author_query = WebOfScience::QueryAuthor.new(author)
 uids = author_query.uids; # fetch the ids
 
+# look at the publications
+uids.each {|uid| puts "#{WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a.first.pub_hash[:apa_citation]}\n\r"};nil
+
 # interrogate what the query will look like
 author_query.send(:names) # the names to be used for a search, including all unique variants from alternate identities
 author_query.send(:institutions) # the institutions to be used for a search from the users alternate identities
