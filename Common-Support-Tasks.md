@@ -1,5 +1,7 @@
 This page enumerates common support tasks that you may encounter, and suggests paths forward, often using commands on the "[Useful commands](https://github.com/sul-dlss/sul_pub/wiki/Useful-console-commands-(harvest,-WoS,-Pubmed,-others))" page.
 
+Support communication channels are via email at sul-cap-support@lists.stanford.edu (routed to infrastructure team and select managers) as well as the #sul-cap-collab channel.
+
 ## Manually Import Publications For An Author
 
 This request comes in typically via a HelpSU ticket to the Profiles project manager, and then gets routed to the sul-pub team.  Basically, the queries we send for harvesting do not always get all of an authors publications, either because of name ambiguity problems or previous institutions, or both.  Steps to take:
@@ -20,3 +22,20 @@ The alternative is for the user to "deny" the publications in the Profiles UI, w
 
 3. Follow up with the profiles team about what you did so they can delete from their end.
 
+## Merge Duplicate Authors
+
+This request also comes in typically via a HelpSU ticket to the Profiles project manager, and then gets routed to the sul-pub team.   The use case is an author who has two database rows in the system with two different IDs and those need to be merged into a single author record.  You need to know the "primary" record and the "duped" record, since you will be merging one into the other and want to be sure you end up with all of the publications associated with the record author record.
+
+Steps to take:
+
+1. Confirm the author and confirm that the identifiers you are given make sense by looking at the author, e.g. if you are given a primary author cap_profile_id='1234' and a duped author cap_profile_id='4567', do a sanity check to make sure both look the same:
+
+On the rails console:
+```ruby
+Author.find_by_cap_profile_id(1234)
+Author.find_by_cap_profile_id(4567)
+```
+
+2. Merge the profiles using the [rake task outlined here](https://github.com/sul-dlss/sul_pub/wiki/Useful-console-commands-(harvest,-WoS,-Pubmed,-others)#merge-duplicate-author-contributions-from-one-record-into-another).
+
+3. Communicate results back to the Profiles team.
