@@ -5,7 +5,6 @@ There are many log files in `sul-pub/current/log`. Except for the runner logs, t
 * `cap.log` contain logging for the `CapAuthorsPoller` and `CapHttpClient` classes.
 * `production.log` is the Rails logger. This is a catch-all log and includes logging from our Rails API.
 * `pubmed.log` contain logging for the `PubmedHarvester` and `PubmedClient` classes.
-* `sciencewire.log` contain logging for the `ScienceWireHarvester` and `ScienceWireClient` classes (now deprecated and not in use).
 * `web_of_science.log` contains logging for the Web of Science harvester and classes.
 * `wos_harvest.log` contains general logging for the `sw:wos_harvest` rake task
 
