@@ -214,6 +214,9 @@ puts retriever.records_found # shows total number of results returned
 puts retriever.records_retrieved # show total number returned in the given batch
 results.each {|result| puts result.pub_hash[:title]}; # print all of the titles
 results = retriever.next_batch.to_a if retriever.next_batch? # get the next batch if available
+
+# look at the citations
+results.each {|result| puts "#{result.pub_hash[:apa_citation]}\n\r"};nil
 ```
 
 e.g. set a really specific query with additional options from the WoS API, such as symbolicTimeSpan
