@@ -39,3 +39,7 @@ Author.find_by_cap_profile_id(4567)
 2. Merge the profiles using the [rake task outlined here](https://github.com/sul-dlss/sul_pub/wiki/Useful-console-commands-(harvest,-WoS,-Pubmed,-others)#merge-duplicate-author-contributions-from-one-record-into-another).
 
 3. Communicate results back to the Profiles team.
+
+## The Clarivate API Goes Down
+
+If the Clarivate API goes down, you may get a support request.  You will need to contact Clarivate support. This process is well outlined in [DevOpsDocs](https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul_pub/operations-concerns.md#clarivate-support-and-what-to-do-if-wos-apis-are-alertingdown)
