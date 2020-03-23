@@ -143,6 +143,21 @@ author_query = WebOfScience::QueryAuthor.new(author)
 author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
 uids = author_query.uids;
 ```
+
+### Arbitrary name query inspection
+
+```
+author=Author.new(preferred_first_name:'Donald',preferred_last_name:'Duck')
+
+# WoS
+author_query = WebOfScience::QueryAuthor.new(author)
+author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
+
+# Pubmed
+author_query = Pubmed::QueryAuthor.new(author)
+author_query.send(:term)
+```
+
 ## Search for publications by ID
 
 ### Fetch a PubMed record by PMID
