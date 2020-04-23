@@ -1,9 +1,8 @@
-We have 4 VMs in deployment. 
+We have 6 VMs in deployment (two are temporary for Profiles testing purposes). 
 
 * the username is `pub`
 * they run in `RAILS_ENV=production` mode
 * they each have MySQL database instance running locally
-
 
 ## Machines
 
