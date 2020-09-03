@@ -1,7 +1,7 @@
 ## Manual Searching
 
 The link to manually run Web of Science queries in a web browser (need to be VPNed/on campus for it to work):
-- http://webofknowledge.com/?DestApp=WOS&editions=SCI
+- https://login.laneproxy.stanford.edu/login?url=http://webofknowledge.com/WOS
 
 Select all of the citation indexes under more settings, except for:
   - `Book Citation Index` and
