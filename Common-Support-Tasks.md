@@ -45,3 +45,7 @@ Author.find_by_cap_profile_id(4567)
 ## The Clarivate API Goes Down
 
 If the Clarivate API goes down, you may get a support request.  You will need to contact Clarivate support. This process is well outlined in [DevOpsDocs](https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul_pub/operations-concerns.md#clarivate-support-and-what-to-do-if-wos-apis-are-alertingdown)
+
+## The Pubmed API Goes Down
+
+You may need to contact NIH.  This process is well outlined in [DevOpsDocs](https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul_pub/operations-concerns.md#pubmed-client
