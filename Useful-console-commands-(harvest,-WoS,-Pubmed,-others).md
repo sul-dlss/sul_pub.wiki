@@ -406,11 +406,18 @@ idea because it doesn't change the source record and the pub hash can be easily 
 ```ruby
 cap_profile_id=123
 author=Author.find_by_cap_profile_id(cap_profile_id);
-pub = author.publications.find_by(title:'Some title here') # or find the correct pub
-pub.pub_hash[:title] = 'Fix the title'
+pub = author.publications.find_by(title:'SOME TITLE HERE') # or find the correct pub
+pub.pub_hash[:title] = 'Some Title Here' # properly case the title or fix as needed
+pub.pub_hash[:author].each do |author|   # properly case the authors or fix as needed
+  author[:display_name] = author[:display_name].titlecase
+  author[:first_name] = author[:first_name].titlecase
+  author[:last_name] = author[:last_name].titlecase
+  author[:full_name] = author[:full_name].titlecase
+  author[:name] = author[:name].titlecase
+end
 #pub.pub_hash[:other_fields] = '' # any other updates to the pub hash
-pub.update_formatted_citations
-pub.save
+pub.update_formatted_citations # update the citation
+pub.save # save the pub
 ```
 
 ## Rails runner scripties
