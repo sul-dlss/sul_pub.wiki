@@ -399,9 +399,27 @@ RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'J
 ```
 ## Handcraft fix publication data
 
-This should be rare because it is manually updating and fixing typos or other issues in someone's publication data.  This is generally a bad
-idea because it doesn't change the source record and the pub hash can be easily overwritten again if it is rebuilt fromt the source record
-(though this is not supported for WOS records)
+Sometimes we get bad data from the source (e.g. Web of Science) and this results in typos or all caps in places that the user notices.
+
+We are requested to (1) suggest a data correction to the source and (2) fix locally so the user can see an immediate impact.
+
+To date, all bad data reported to us has come from Web of Science.  To suggest a correction, you must first find the publication for the author in question and locate its 'wos_uid':
+
+```ruby
+cap_profile_id=123
+author=Author.find_by_cap_profile_id(cap_profile_id);
+pub = author.publications.find_by(title:'SOME TITLE HERE') # or find the correct pub any other way
+pub.wos_uid
+```
+
+- Visit the WoS search UI (will need to login via SUNET): http://apps.webofknowledge.com.laneproxy.stanford.edu/WOS_GeneralSearch_input.do?product=WOS&search_mode=GeneralSearch
+- Select the search field (suggest "Accession Number" and using the `wos_uid` from the publication)
+- Find the publication in the search results and select it to get the full publication record
+- Scroll down and look on the buttom of the right-hand navigation for the "Suggest a correction" link.  This allows you to fill in a form enter the suggested correction.
+
+You can then fix the local publication row in our database.  Note that this should be rare because it is manually updating and fixing typos or other issues in someone's publication data.  This is generally a bad idea because it doesn't change the source record (e.g. at WoS) and the pub_hash can later be easily overwritten again if it is rebuilt from the source record (though this is not supported for WOS records anyway).
+
+To manually update the local publication record:
 
 ```ruby
 cap_profile_id=123
