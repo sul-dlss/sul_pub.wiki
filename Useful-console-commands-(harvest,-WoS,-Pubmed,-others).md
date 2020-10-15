@@ -397,6 +397,21 @@ RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'J
 RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','wos']
 RAILS_ENV=production bundle exec rake cleanup:remove_new_contributions[202714,'Jan 1 2010','Oct 1 2019','pubmed']
 ```
+## Handcraft fix publication data
+
+This should be rare because it is manually updating and fixing typos or other issues in someone's publication data.  This is generally a bad
+idea because it doesn't change the source record and the pub hash can be easily overwritten again if it is rebuilt fromt the source record
+(though this is not supported for WOS records)
+
+```ruby
+cap_profile_id=123
+author=Author.find_by_cap_profile_id(cap_profile_id);
+pub = author.publications.find_by(title:'Some title here') # or find the correct pub
+pub.pub_hash[:title] = 'Fix the title'
+#pub.pub_hash[:other_fields] = '' # any other updates to the pub hash
+pub.update_formatted_citations
+pub.save
+```
 
 ## Rails runner scripties
 
