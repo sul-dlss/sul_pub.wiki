@@ -49,3 +49,14 @@ If the Clarivate API goes down, you may get a support request.  You will need to
 ## The Pubmed API Goes Down
 
 You may need to contact NIH.  This process is well outlined in [DevOpsDocs](https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul_pub/operations-concerns.md#pubmed-client)
+
+## Custom Report for SMCI
+
+As documented here: #1201
+
+This is a custom report for SMCI.  Full documentation is at the top of the 'lib/smci_report.rb' class.  Run with:
+
+```
+RAILS_ENV=production bundle exec rake sul:smci_export['tmp/authors.csv','tmp/results.csv','1/1/2000','10year'] # for a specific lookback window
+RAILS_ENV=production bundle exec rake sul:smci_export['tmp/authors.csv','tmp/results.csv',,] # for all time
+```
