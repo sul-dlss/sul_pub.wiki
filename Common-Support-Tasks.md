@@ -52,7 +52,7 @@ You may need to contact NIH.  This process is well outlined in [DevOpsDocs](http
 
 ## Custom Report for SMCI
 
-As documented here: #1201
+As documented here: https://github.com/sul-dlss/sul_pub/issues/1201
 
 This is a custom report for SMCI.  Full documentation is at the top of the 'lib/smci_report.rb' class.  Run with:
 
