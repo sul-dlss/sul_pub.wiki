@@ -85,6 +85,7 @@ ssh pub@sul-pub-prod
 screen -list   # list existing screens
 screen # start a new screen
 
+cd sul-pub/current
 RAILS_ENV=production bundle exec rake sul:smci_export['tmp/authors.csv','tmp/results.csv','1/1/2000','10year'] # for a specific lookback window
 RAILS_ENV=production bundle exec rake sul:smci_export['tmp/authors.csv','tmp/results.csv',,] # for all time
 
