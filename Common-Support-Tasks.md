@@ -91,6 +91,12 @@ exit # to kill the screen when done processing
 # tail the log file to see the output when running or view when done
 tail -99f log/smci_export.log
 
+# count the results
+wc tmp/results.csv
+
+# see the results
+less tmp/results.csv
+
 # you will probably want to sftp the output file back to your laptop when it is done running
 sftp pub@sul-pub-prod
 cd sul-pub/current/tmp
