@@ -118,6 +118,6 @@ sunetid,cap_profile_id,first_name,middle_name,last_name,institutions
 altmann,
 sunetuser,
 ,49353
-,,bill,a,clinton,"stanford,princeton"
+,,bill,a,clinton,
 ,,Condoleezza,,Rice,"stanford,harvard"
 ```
