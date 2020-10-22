@@ -54,9 +54,40 @@ You may need to contact NIH.  This process is well outlined in [DevOpsDocs](http
 
 As documented here: https://github.com/sul-dlss/sul_pub/issues/1201
 
-This is a custom report for SMCI.  Full documentation is at the top of the 'lib/smci_report.rb' class.  Run with:
+This is a custom report for SMCI.  Full documentation is at the top of the 'lib/smci_report.rb' class. 
+Note that "lookback" windows refer to how for back from today you want to get publications for.  There are two
+groups of publications fetched:
+
+- users who are in profiles
+- users who are not in profiles
+
+For users in profiles, you specify a date in DD/MM/YYYY format and all approved publications harvested after that date are returned.
+For users not in profiles, you use a "lookback" window that must be a valid value as specified in the WoS API.  Allowed values are described
+here the "Symbolic Time Span" values described at the bottom of this page: https://github.com/sul-dlss/sul_pub/wiki/Clarivate-APIs
+Note that are not specific dates, but rather periods in time to look back to.
+
+Other caveats:
+
+- for users who are in profiles, this is solely determined by a sunetid or cap_profile_id passed into the input csv file ... even if these
+users happen to have their harvesting flag or their profile disabled, so its possible you will get 0 publications returned for these users
+- for users who are not in profiles, the search performed against WOS is a simple name search, so there will be false positives for common names
+
+Note that you will probably want to run this using screen since it may take a while:
 
 ```
+ssh pub@sul-pub-prod
+
+screen -list   # list existing screens
+screen # start a new screen
+
 RAILS_ENV=production bundle exec rake sul:smci_export['tmp/authors.csv','tmp/results.csv','1/1/2000','10year'] # for a specific lookback window
 RAILS_ENV=production bundle exec rake sul:smci_export['tmp/authors.csv','tmp/results.csv',,] # for all time
+
+# when process is running, ctrl-a ctrl-d to close that screen
+
+screen -r # to re-attach later
+exit # to kill the screen when done processing
+
 ```
+
+Here is a sample input CSV file:
