@@ -75,6 +75,11 @@ users happen to have their harvesting flag or their profile disabled, so its pos
 Note that you will probably want to run this using screen since it may take a while:
 
 ```
+# you will probably want to sftp the inpit csv file from your laptop to the server
+sftp pub@sul-pub-prod
+cd sul-pub/current/tmp
+put authors.csv
+
 ssh pub@sul-pub-prod
 
 screen -list   # list existing screens
