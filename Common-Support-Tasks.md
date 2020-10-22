@@ -98,4 +98,15 @@ get results.csv
 
 ```
 
-Here is a sample input CSV file:
+Here is a sample input CSV file with five users.  The first three are Stanford authors, two with a sunet and the third with a cap_profile_id specified.  Either works, with sunet taking precedence if both supplied.  The next two are non-Stanford authors, and leave sunet and cap_profile_id blank, but include names and
+optionally institutions as a comma delimited list.  If no institutions are provided, Stanford is used by default.
+
+
+```
+sunetid,cap_profile_id,first_name,middle_name,last_name,institutions
+altman,
+sunetuser,
+,92885
+,,bill,a,clinton,"stanford,princeton"
+,,donald,,duck,
+```
