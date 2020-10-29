@@ -9,7 +9,7 @@ Examples:
 * I know the WoSUID, can you tell me how many times this paper has been cited? (edited)
 
 Documentation: 
-https://help.incites.clarivate.com
+https://help.incites.clarivate.com/LAMRService/WebServicesOverviewGroup/overview.html
 
 ## The Web Services Expanded API 
 
