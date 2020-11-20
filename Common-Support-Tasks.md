@@ -111,11 +111,13 @@ get results.csv
 ```
 
 Here is a sample input CSV file with five users.  The first three are Stanford authors, two with a sunetid and the third with a cap_profile_id specified.  Either works, with sunet taking precedence if both supplied.  The next two are non-Stanford authors, and leave sunetid and cap_profile_id blank, but include names and
-optionally institutions as a comma delimited list.  If no institutions are provided, Stanford is used by default.
+optionally institutions as a comma delimited list.  If no institutions are provided, Stanford is used by default.  You can also supply an ORCID instead of a name for non-Profiles users, which will use the ORCID search against WoS.  Finally, you can include an optional symbolicTimeSpan per user for non-Profiles users.
+
+For running just for Profiles users, add the full header row but leave the rest of the columns blank.
 
 
 ```
-sunetid,cap_profile_id,first_name,middle_name,last_name,institutions
+sunetid,cap_profile_id,first_name,middle_name,last_name,institutions,orcid,time_span
 altmann,
 sunetuser,
 ,49353
