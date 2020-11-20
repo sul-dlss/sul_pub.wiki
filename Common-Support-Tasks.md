@@ -71,6 +71,7 @@ Other caveats:
 - for users who are in profiles, this is solely determined by a sunetid or cap_profile_id passed into the input csv file ... even if these
 users happen to have their harvesting flag or their profile disabled, so its possible you will get 0 publications returned for these users
 - for users who are not in profiles, the search performed against WOS is a simple name search, so there will be false positives for common names
+- the output file is in UTF-8 format, if you open in Excel or a program that doesn't correctly use UTF-8, you will see bad character substitutions (such as smart quotes getting turned into odd characters)
 
 Note that you will probably want to run this using screen since it may take a while:
 
