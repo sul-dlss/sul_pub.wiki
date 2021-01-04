@@ -300,7 +300,7 @@ pub.pubhash_needs_update = true
 pub.save! # update the pub_hash with wos_record data
 
 # add in any supplementary pubmed data if needed
-processor = WebOfScience::ProcessRecords.new(authors.first,WebOfScience::Records.new(records:record.source_data))
+processor = WebOfScience::ProcessRecords.new(authors.first,WebOfScience::Records.new(records:wos_record.source_data))
 processor.send(:pubmed_additions,processor.send(:records))
 ```
 update pub_hash for a PMID provenance record
