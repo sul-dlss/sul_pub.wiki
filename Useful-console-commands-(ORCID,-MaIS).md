@@ -82,3 +82,20 @@ A single user:
 RAILS_ENV=production bundle exec rake orcid:harvest_author['petucket']
 ```
 
+## Examining our local database
+
+We store orcids in our local database, but not auth tokens, which are always pulled from the MaIS API as needed.
+We also store "put codes" in the contribution table for any publications we have already sent to ORCID so we know not to send them again.
+You can use see this in our database:
+
+```
+sunetid='petucket';
+author = Author.find_by(sunetid: sunetid); 
+author.orcidid
+=> "https://sandbox.orcid.org/0000-0002-2230-4756"
+Contribution.where(author_id: author.id).where.not(orcid_put_code: nil).count # shows the number of publications that have been sent to ORCID
+=> 0
+Contribution.where(author_id: author.id).where(orcid_put_code: nil).count # shows the number of publications that have NOT been sent to ORCID
+=> 6
+```
+
