@@ -71,7 +71,7 @@ RAILS_ENV=production bundle exec rake orcid:add_author_works['<SUNETID>']
 Delete works at ORCID for a single user and reset their put codes in our database.  This should rarely be done, only for debugging, testing, etc:
 
 ```
-RAILS_ENV=production bin/rake orcid:delete_author_works['<SUNETID>']
+RAILS_ENV=production bundle exec rake orcid:delete_author_works['<SUNETID>']
 ```
 
 ## Rake tasks for pulling works from ORCID and adding to Profiles
