@@ -29,7 +29,12 @@ scopes = {read: users.size, write: 0}
 users.each {|user| scopes[:write] += 1 if user.update?};
 scopes
 => {:read=>915, :write=>203}
+
+# this doesn't give you scopes, but does let you know who has authorized orcid and has a public profile with harvest enabled, it assumes we have been regularly running the rake task in cron to discover new users from MaIS:
+users = Author.where.not(orcidid: nil).where(cap_visibility:'public',cap_import_enabled:true).size
+
 ```
+
 
 ## Fetch a single user from MaIS
 
@@ -128,6 +133,5 @@ CSV.open(outputfile, "w") do |csv|
   csv << ["sunet","email","date"]
   public_sunets.each {|s| csv << [s,"#{s}@stanford.edu",Time.now] }
 end
-
 ```
 
