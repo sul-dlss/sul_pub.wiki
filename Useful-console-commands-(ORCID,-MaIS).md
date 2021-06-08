@@ -9,6 +9,8 @@ Orcid.workjing?
 
 ## Fetch all users from MaIS who have integrated with SUNET
 
+This lets you determine how many stanford users have connected with ORCID, scopes that have been authorized, along with tokens.
+
 ```
 users = Mais.client.fetch_orcid_users;
 users.size
@@ -23,4 +25,60 @@ scopes
 => {:read=>915, :write=>203}
 ```
 
+## Fetch a single user from MaIS
+
+This lets you fetch a single stanford users that has connected with ORCID, scopes that have been authorized, along with tokens.
+It returns nil for a user who has not done this.
+
+```
+user = Mais.client.fetch_orcid_user(sunetid:'petucket');
+```
+
+## Rake task for users who have integrated with ORCID
+
+To see users who have integrated:
+
+```
+RAILS_ENV=production bundle exec rake mais:fetch
+```
+
+To update our local database with ORCID ids for these users (this is a scheduled task):
+
+```
+RAILS_ENV=production bundle exec rake mais:update_authors
+```
+
+## Fetch all the works from an ORCID profile for a given ORCID ID
+
+```
+Orcid.client.fetch_works('https://sandbox.orcid.org/0000-0002-7262-6251')
+```
+
+## Rake task for pushing works to ORCID from Profiles
+
+All users who have integrated (this is a scheduled task):
+
+```
+RAILS_ENV=production bundle exec rake orcid:add_all_works
+```
+
+A single user:
+
+```
+RAILS_ENV=production bundle exec rake orcid:add_author_works['petucket']
+```
+
+## Rake tasks for pulling works from ORCID and adding to Profiles
+
+All users who have integrated:
+
+```
+RAILS_ENV=production bundle exec rake orcid:harvest_authors
+```
+
+A single user:
+
+```
+RAILS_ENV=production bundle exec rake orcid:harvest_author['petucket']
+```
 
