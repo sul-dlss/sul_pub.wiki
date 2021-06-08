@@ -3,7 +3,7 @@
 ```
 Mais.working?
 => true
-Orcid.workjing?
+Orcid.working?
 => true
 ```
 
