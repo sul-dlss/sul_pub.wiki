@@ -1,7 +1,8 @@
 ## Authorization endpoints for users to connect their Sunet with ORCID
 
-https://authorize.stanford.edu      # prod
-https://authorize-uat.stanford.edu  # uat
+* Production: https://authorize.stanford.edu      
+
+* UAT https://authorize-uat.stanford.edu  
 
 ## See if services are running
 
