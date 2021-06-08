@@ -111,3 +111,23 @@ Contribution.where(author_id: author.id).where(orcid_put_code: nil).count # show
 => 6
 ```
 
+## Export sunets for users who have authorized write scope
+
+This exports all sunets for users who have authorized write scope and who have public profiles and harvest enabled.  Useful for communicating to users who are likely to have publications pushed.
+
+```
+require 'csv'
+outputfile = 'tmp/public_sunets.csv'
+users = Mais.client.fetch_orcid_users;
+sunets = users.map {|user| user.sunetid if user.scope.include? "/activities/update"}.compact.uniq;
+public_sunets = sunets.map do |sunet|
+   author = Author.find_by(sunetid: sunet)
+   sunet if author && author.cap_import_enabled && author.cap_visibility='public'
+end.compact;
+CSV.open(outputfile, "w") do |csv|
+  csv << ["sunet","email","date"]
+  public_sunets.each {|s| csv << [s,"#{s}@stanford.edu",Time.now] }
+end
+
+```
+
