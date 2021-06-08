@@ -26,7 +26,7 @@ sunets = users.map {|user| user.sunetid}
 
 # determine how many have authorized write vs read; assumes that a connection implies read scope
 scopes = {read: users.size, write: 0}
-users.each {|user| scopes[:write] += 1 if user.scope.include? "/activities/update"};
+users.each {|user| scopes[:write] += 1 if user.update?};
 scopes
 => {:read=>915, :write=>203}
 ```
@@ -119,7 +119,7 @@ This exports all sunets for users who have authorized write scope and who have p
 require 'csv'
 outputfile = 'tmp/public_sunets.csv'
 users = Mais.client.fetch_orcid_users;
-sunets = users.map {|user| user.sunetid if user.scope.include? "/activities/update"}.compact.uniq;
+sunets = users.map {|user| user.sunetid if user.update?}.compact.uniq;
 public_sunets = sunets.map do |sunet|
    author = Author.find_by(sunetid: sunet)
    sunet if author && author.cap_import_enabled && author.cap_visibility='public'
