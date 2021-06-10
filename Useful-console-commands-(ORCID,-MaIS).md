@@ -125,13 +125,22 @@ require 'csv'
 outputfile = 'tmp/public_sunets.csv'
 users = Mais.client.fetch_orcid_users;
 sunets = users.map {|user| user.sunetid if user.update?}.compact.uniq;
-public_sunets = sunets.map do |sunet|
+users = {}
+sunets.map do |sunet|
    author = Author.find_by(sunetid: sunet)
-   sunet if author && author.cap_import_enabled && author.cap_visibility='public'
-end.compact;
+   users[sunet] = author.orcidid if author && author.cap_import_enabled && author.cap_visibility='public'
+end;
+
 CSV.open(outputfile, "w") do |csv|
-  csv << ["sunet","email","date"]
-  public_sunets.each {|s| csv << [s,"#{s}@stanford.edu",Time.now] }
+  csv << ["sunet","email","date"]  
+  users.each do |sunetid, orcidid|
+    if orcidid
+       number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
+    else
+       number_of_orcid_pubs = 0
+    end
+    csv << [sunetid,"#{sunetid}@stanford.edu",orcidid,number_of_orcid_pubs,Time.now]
+  end
 end
 ```
 
