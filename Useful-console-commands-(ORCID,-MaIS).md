@@ -123,13 +123,13 @@ This exports all sunets for users who have authorized write scope and who have p
 ```
 require 'csv'
 outputfile = 'tmp/public_sunets.csv'
-users = Mais.client.fetch_orcid_users.map {|user| {sunetid: user.sunetid, orcidid: user.orcidid}}.compact.uniq;
+sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid if user.update?}.compact.uniq;
 
 CSV.open(outputfile, "w") do |csv|
   csv << ["sunet","email","name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
-  users.each do |user|
-    orcidid=user[:orcidid]
-    sunetid=user[:sunetid]
+  sunets.each do |sunetid|
+    mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
+    orcidid=mais_user.orcidid
     number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
     author = Author.find_by(sunetid: sunetid)
     if author && author.cap_import_enabled && author.cap_visibility='public'
