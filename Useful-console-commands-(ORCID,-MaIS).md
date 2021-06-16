@@ -123,22 +123,18 @@ This exports all sunets for users who have authorized write scope and who have p
 ```
 require 'csv'
 outputfile = 'tmp/public_sunets.csv'
-users = Mais.client.fetch_orcid_users;
-sunets = users.map {|user| user.sunetid if user.update?}.compact.uniq;
-users = {}
-sunets.map do |sunetid|
+mais_sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid if user.update?}.compact.uniq;
+users = mais_sunets.map do |sunetid|
    author = Author.find_by(sunetid: sunetid)
-   users[sunetid] = author.orcidid if author && author.cap_import_enabled && author.cap_visibility='public'
-end;
+   sunetid if author && author.cap_import_enabled && author.cap_visibility='public'
+end.compact;
 
 CSV.open(outputfile, "w") do |csv|
   csv << ["sunet","email","name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
-  users.each do |sunetid, orcidid|
-    if orcidid
-       number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
-    else
-       number_of_orcid_pubs = 0
-    end
+  users.each do |sunetid|
+    mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
+    orcidid=mais_user.orcidid
+    number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
     author = Author.find_by(sunetid: sunetid)
     name = "#{author.first_name} #{author.last_name}"
     number_of_profile_pubs=author.contributions.where(status:'approved',visibility:'public').size
@@ -146,4 +142,3 @@ CSV.open(outputfile, "w") do |csv|
   end
 end;
 ```
-
