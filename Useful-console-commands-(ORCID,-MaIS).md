@@ -132,15 +132,17 @@ sunets.map do |sunetid|
 end;
 
 CSV.open(outputfile, "w") do |csv|
-  csv << ["sunet","email","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
+  csv << ["sunet","email","name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
   users.each do |sunetid, orcidid|
     if orcidid
        number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
     else
        number_of_orcid_pubs = 0
     end
-    number_of_profile_pubs=Author.find_by(sunetid: sunetid).contributions.where(status:'approved',visibility:'public').size
-    csv << [sunetid,"#{sunetid}@stanford.edu",orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
+    author = Author.find_by(sunetid: sunetid)
+    name = "#{author.first_name} #{author.last_name}"
+    number_of_profile_pubs=author.contributions.where(status:'approved',visibility:'public').size
+    csv << [sunetid,"#{sunetid}@stanford.edu",name,author.cap_profile_id,orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
   end
 end;
 ```
