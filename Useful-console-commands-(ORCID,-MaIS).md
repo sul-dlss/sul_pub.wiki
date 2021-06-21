@@ -18,15 +18,15 @@ Orcid.working?
 This lets you determine how many stanford users have connected with ORCID, scopes that have been authorized, along with tokens.
 
 ```
-users = Mais.client.fetch_orcid_users;
-users.size
-=> 11
-sunets = users.map {|user| user.sunetid}
-# an array of sunets
+orcid_users = Mais.client.fetch_orcid_users;
+# note that the `fetch_orcid_users` command will returned some duplicated sunets, because it returns a history
+# of all changes for that sunet, with the last entry being the current scope (i.e. if they change scope, they will be returned twice)
+sunets = orcid_users.map {|user| user.sunetid}.uniq;
 
 # determine how many have authorized write vs read; assumes that a connection implies read scope
-scopes = {read: users.size, write: 0}
-users.each {|user| scopes[:write] += 1 if user.update?};
+# note that the `fetch_orcid_user` for a single user will return the latest scope for that user (no dupes)
+scopes = {read: sunets.size, write: 0}
+sunets.each { |sunetid| scopes[:write] += 1 if Mais::Client.new.fetch_orcid_user(sunetid:sunetid).update? };
 scopes
 => {:read=>915, :write=>203}
 
