@@ -140,3 +140,24 @@ CSV.open(outputfile, "w") do |csv|
   end
 end;
 ```
+
+## How many publications were added with the ORCID push
+
+Look at the log file, though note that the number of ORCID users is a total count of anyone with a linked SUNET, and will include people with read only scope. You can filter to get just user counts with write scope by using the queries shown above.
+
+```
+ssh pub@sul-pub-prod
+cd pub/current
+grep "Orcid::AddWorks Updated" log/orcid_add_works.log
+I, [2021-06-21T11:51:58.540977 #4706]  INFO -- : Orcid::AddWorks Updated 8098 contributor records from 989 ORCID users.
+I, [2021-06-22T06:01:16.395736 #2481]  INFO -- : Orcid::AddWorks Updated 5 contributor records from 991 ORCID users.
+```
+
+Or you can also count the contributions with non-nil put codes between specific dates, though keep in mind that if a contribution is updated in some other way (i.e. it had its status or visibility changed), this will increase the number:
+
+```
+date1=Time.parse('June 22 2021')
+date2=Time.parse('June 23 2021')
+Contribution.where.not(orcid_put_code:nil).where('updated_at >= ? and updated_at <= ?',date1,date2).count
+=> 7
+```
