@@ -126,3 +126,9 @@ sunetuser,
 ,,bill,a,clinton,
 ,,Condoleezza,,Rice,"stanford,harvard"
 ```
+
+## HB Alert for a bad ORCID Token
+
+You may see this HB alert: https://app.honeybadger.io/projects/50046/faults/80045843
+
+We suspect this occurs when a user has removed Stanford as a trusted organization on their ORCID profile but did not edit their permissions in our integration at authorize.stanford.edu.  So when we try to use the token we get from the MaIS API, it is refused by ORCID.  There isn't much we can do about this.  See https://docs.google.com/document/d/1ZfNmfBzPTYm7aJpwrWAx6nXHvVvt1AfkOmSceOxCoXo/edit#heading=h.pdmvl8v0tpqr
