@@ -13,29 +13,6 @@ Orcid.working?
 => true
 ```
 
-## Fetch all users from MaIS who have integrated with SUNET
-
-This lets you determine how many stanford users have connected with ORCID, scopes that have been authorized, along with tokens.
-
-```
-orcid_users = Mais.client.fetch_orcid_users;
-# note that the `fetch_orcid_users` command will returned some duplicated sunets, because it returns a history
-# of all changes for that sunet, with the last entry being the current scope (i.e. if they change scope, they will be returned twice)
-sunets = orcid_users.map {|user| user.sunetid}.uniq;
-
-# determine how many have authorized write vs read; assumes that a connection implies read scope
-# note that the `fetch_orcid_user` for a single user will return the latest scope for that user (no dupes)
-scopes = {read: sunets.size, write: 0}
-sunets.each { |sunetid| scopes[:write] += 1 if Mais::Client.new.fetch_orcid_user(sunetid:sunetid).update? };
-scopes
-=> {:read=>915, :write=>203}
-
-# this doesn't give you scopes, but does let you know who has authorized orcid and has a public profile with harvest enabled, it assumes we have been regularly running the rake task in cron to discover new users from MaIS:
-users = Author.where.not(orcidid: nil).where(cap_visibility:'public',cap_import_enabled:true).size
-
-```
-
-
 ## Fetch a single user from MaIS
 
 This lets you fetch a single stanford users that has connected with ORCID, scopes that have been authorized, along with tokens.
@@ -114,6 +91,28 @@ Contribution.where(author_id: author.id).where.not(orcid_put_code: nil).count # 
 => 0
 Contribution.where(author_id: author.id).where(orcid_put_code: nil).count # shows the number of publications that have NOT been sent to ORCID
 => 6
+```
+
+
+## Fetch all users from MaIS who have integrated with SUNET
+
+This lets you determine how many stanford users have connected with ORCID, scopes that have been authorized, along with tokens.
+
+```
+orcid_users = Mais.client.fetch_orcid_users;
+# note that the `fetch_orcid_users` command will returned some duplicated sunets, because it returns a history
+# of all changes for that sunet, with the last entry being the current scope (i.e. if they change scope, they will be returned twice)
+sunets = orcid_users.map {|user| user.sunetid}.uniq;
+
+# determine how many have authorized write vs read; assumes that a connection implies read scope
+# note that the `fetch_orcid_user` for a single user will return the latest scope for that user (no dupes)
+scopes = {read: sunets.size, write: 0}
+sunets.each { |sunetid| scopes[:write] += 1 if Mais::Client.new.fetch_orcid_user(sunetid:sunetid).update? };
+scopes
+=> {:read=>915, :write=>203}
+
+# this doesn't give you scopes, but does let you know who has authorized orcid and has a public profile with harvest enabled, it assumes we have been regularly running the rake task in cron to discover new users from MaIS:
+users = Author.where.not(orcidid: nil).where(cap_visibility:'public',cap_import_enabled:true).size
 ```
 
 ## Export sunets for users who have authorized write scope
