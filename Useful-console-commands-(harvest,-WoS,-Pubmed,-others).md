@@ -103,7 +103,7 @@ If you'd like to see the exact query that will be sent to both the WoS and Pubme
 
 ```ruby
 cap_profile_id = '203382'
-author=Author.find_by_cap_profile_id(cap_profile_id);puts "CAP_PROFILE_ID: #{author.cap_profile_id}";puts "NUM PUBS: #{author.contributions.count}";puts "PRIMARY AUTHOR NAME: #{author.cap_first_name} #{author.cap_last_name}";author_query = WebOfScience::QueryAuthor.new(author);puts "ALL NAMES: #{author_query.send(:names).join(";")}";puts "INSTITUTIONS: #{author_query.send(:institutions).join(";")}";puts "WOS: #{author_query.send(:author_query)[:queryParameters][:userQuery]}";pm_query = Pubmed::QueryAuthor.new(author, {});puts "Pubmed: #{pm_query.send(:term)}";nil
+author=Author.find_by_cap_profile_id(cap_profile_id);puts "CAP_PROFILE_ID: #{author.cap_profile_id}";puts "NUM PUBS: #{author.contributions.count}";puts "PRIMARY AUTHOR NAME: #{author.cap_first_name} #{author.cap_last_name}";author_query = WebOfScience::QueryAuthor.new(author);puts "ALL NAMES: #{author_query.name_query.send(:names).join(";")}";puts "INSTITUTIONS: #{author_query.name_query.send(:institutions).join(";")}";puts "WOS: #{author_query.name_query.send(:author_query)[:queryParameters][:userQuery]}";pm_query = Pubmed::QueryAuthor.new(author, {});puts "Pubmed: #{pm_query.send(:term)}";nil
 ```
 
 ## Manually query WoS for a given author and look at results (but don't process/harvest)
