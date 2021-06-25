@@ -115,6 +115,9 @@ cap_profile_id=1234
 author=Author.find_by_cap_profile_id(cap_profile_id);
 author_query = WebOfScience::QueryAuthor.new(author)
 uids = author_query.uids; # fetch the ids
+names_uids = author_query.name_query.uids # only UIDs from name search
+orcid_uids = author_query.orcid_query.uids # only UIDs from ORCID search (only for users with an orcid, else you get an error)
+
 
 # look at the publications
 uids.each do |uid| 
@@ -139,7 +142,7 @@ uids_year - uids_current
 # an arbitrary name
 author=Author.new(preferred_first_name:'Donald',preferred_last_name:'Duck')
 author_query = WebOfScience::QueryAuthor.new(author)
-author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
+author_query.name_query.send(:name_query) # the name query that will be sent to WoS, taking into account alternate names and institutions
 uids = author_query.uids;
 ```
 
@@ -150,7 +153,8 @@ author=Author.new(preferred_first_name:'Donald',preferred_last_name:'Duck')
 
 # WoS
 author_query = WebOfScience::QueryAuthor.new(author)
-author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
+author_query.name_query.send(:name_query) # the name query that will be sent to WoS, taking into account alternate names and institutions
+author_query.orcid_query.send(:orcid_query) # the orcid query that will be sent to WoS (only makes sense if the user has an orcid, else returns an error)
 
 # Pubmed
 author_query = Pubmed::QueryAuthor.new(author)
