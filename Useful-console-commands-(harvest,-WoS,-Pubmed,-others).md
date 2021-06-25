@@ -123,9 +123,8 @@ uids.each do |uid|
 end;nil
 
 # interrogate what the query will look like
-author_query.send(:names) # the names to be used for a search, including all unique variants from alternate identities
-author_query.send(:institutions) # the institutions to be used for a search from the users alternate identities
-author_query.send(:author_query) # the query that will be sent to WoS, taking into account alternate names and institutions
+author_query.name_query.send(:name_query) # the name query that will be sent to WoS, taking into account alternate names and institutions
+author_query.orcid_query.send(:orcid_query) # the orcid query that will be sent to WoS (only makes sense if the user has an orcid, else returns an error)
 
 # with optional timespan, e.g. go back 1 year
 author_query = WebOfScience::QueryAuthor.new(author,{symbolicTimeSpan: '52week'}) # could also do things like 10year here
