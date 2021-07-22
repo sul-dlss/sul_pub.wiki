@@ -159,4 +159,8 @@ date1=Time.parse('June 22 2021')
 date2=Time.parse('June 23 2021')
 Contribution.where.not(orcid_put_code:nil).where('updated_at >= ? and updated_at <= ?',date1,date2).count
 => 7
+
+# or all of them
+Contribution.where.not(orcid_put_code: nil).size
+=> 12769
 ```
