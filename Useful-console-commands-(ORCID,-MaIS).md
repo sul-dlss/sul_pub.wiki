@@ -115,6 +115,27 @@ scopes
 users = Author.where.not(orcidid: nil).where(cap_visibility:'public',cap_import_enabled:true).size
 ```
 
+## Run a generalized query against ORCID
+
+You can run a query against ORCID and get ORCIDiDs back as a result.
+
+```
+orcid_client = Orcid::Client.new
+response = orcid_client.search('ringgold-org-id:6429)OR(orgname="Stanford%20University")OR("grid.168010.e")OR(email=*.stanford.edu)')
+response['result'].each do |result|
+  puts result['orcid-identifier']['uri']
+end
+```
+
+## Lookup a person's name using their ORCID
+
+```
+orcid_client = Orcid::Client.new
+orcidid = 'https://sandbox.orcid.org/0000-0002-7262-6251'
+name = orcid_client.fetch_name(orcidid).join(' ')
+puts name
+```
+
 ## Export sunets for users who have authorized write scope
 
 This exports all sunets for users who have authorized write scope and who have public profiles and harvest enabled.  Useful for communicating to users who are likely to have publications pushed.
