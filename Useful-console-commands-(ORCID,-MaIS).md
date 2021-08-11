@@ -115,13 +115,14 @@ scopes
 users = Author.where.not(orcidid: nil).where(cap_visibility:'public',cap_import_enabled:true).size
 ```
 
-## Run a generalized query against ORCID
+## Run a generalized query against ORCID API
 
 You can run a query against ORCID and get ORCIDiDs back as a result.
 
 ```
 orcid_client = Orcid::Client.new
 response = orcid_client.search('ringgold-org-id:6429)OR(orgname="Stanford%20University")OR("grid.168010.e")OR(email=*.stanford.edu)')
+puts response['num-found']
 response['result'].each do |result|
   puts result['orcid-identifier']['uri']
 end
@@ -134,6 +135,14 @@ orcid_client = Orcid::Client.new
 orcidid = 'https://sandbox.orcid.org/0000-0002-7262-6251'
 name = orcid_client.fetch_name(orcidid).join(' ')
 puts name
+```
+
+## Export ORCIDIds and Names For An ORCID API Query
+
+This runs a query against the ORCID API and exports the results as a CSV file (name and ORCIDID):
+
+```
+RAILS_ENV=production bundle exec rake sul:orcid_query['(ringgold-org-id:6429)OR(orgname="Stanford%20University")OR("grid.168010.e")OR(email=*.stanford.edu)','tmp/results.csv']
 ```
 
 ## Export sunets for users who have authorized write scope
