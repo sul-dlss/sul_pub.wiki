@@ -6,7 +6,23 @@
 
 ## See if services are running
 
+Note that production hits the production ORCID and MAIS services, and QA/UAT will hit the sandbox versions of each.  This will cause the data returned to be different, so beware.
+
+Using the Rails console you can see which one is being hit:
+
 ```
+# production API URLs
+Settings.ORCID.BASE_URL
+=> "https://api.orcid.org"
+Settings.MAIS.BASE_URL
+=> "https://aswsweb.stanford.edu"
+
+# sandbox API URLs
+Settings.ORCID.BASE_URL
+=> "https://api.sandbox.orcid.org"
+Settings.MAIS.BASE_URL
+=> "https://aswsuat.stanford.edu"
+
 Mais.working?
 => true
 Orcid.working?
@@ -132,7 +148,7 @@ end
 
 ```
 orcid_client = Orcid::Client.new
-orcidid = 'https://sandbox.orcid.org/0000-0002-7262-6251'
+orcidid = 'https://orcid.org/0000-0003-1527-0030'
 name = orcid_client.fetch_name(orcidid).join(' ')
 puts name
 ```
