@@ -137,7 +137,7 @@ You can run a query against ORCID and get ORCIDiDs back as a result.
 
 ```
 orcid_client = Orcid::Client.new
-response = orcid_client.search('ringgold-org-id:6429)OR(orgname="Stanford%20University")OR("grid.168010.e")OR(email=*.stanford.edu)')
+response = orcid_client.search('(ringgold-org-id:6429)OR(orgname="Stanford%20University")OR("grid.168010.e")OR(email=*.stanford.edu)')
 puts response['num-found']
 response['result'].each do |result|
   puts result['orcid-identifier']['uri']
