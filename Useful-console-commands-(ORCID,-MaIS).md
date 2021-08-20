@@ -54,6 +54,8 @@ RAILS_ENV=production bundle exec rake mais:update_authors
 
 ## Fetch all the works from an ORCID profile for a given ORCID ID
 
+(note this is a sandbox ORCIDID)
+
 ```
 Orcid.client.fetch_works('https://sandbox.orcid.org/0000-0002-7262-6251')
 ```
@@ -102,7 +104,7 @@ You can use see this in our database:
 sunetid='petucket';
 author = Author.find_by(sunetid: sunetid); 
 author.orcidid
-=> "https://sandbox.orcid.org/0000-0002-2230-4756"
+=> "https://orcid.org/0000-0002-2230-4756"
 Contribution.where(author_id: author.id).where.not(orcid_put_code: nil).count # shows the number of publications that have been sent to ORCID
 => 0
 Contribution.where(author_id: author.id).where(orcid_put_code: nil).count # shows the number of publications that have NOT been sent to ORCID
@@ -146,6 +148,8 @@ end
 
 ## Lookup a person's name using their ORCID
 
+(note this is a production ORCIDID)
+
 ```
 orcid_client = Orcid::Client.new
 orcidid = 'https://orcid.org/0000-0003-1527-0030'
@@ -156,6 +160,7 @@ puts name
 ## Export ORCIDIds and Names For An ORCID API Query
 
 This runs a query against the ORCID API and exports the results as a CSV file (name and ORCIDID):
+(note: if you are running on localhost rails console, leave off the `RAILS_ENV=production`)
 
 ```
 RAILS_ENV=production bundle exec rake sul:orcid_query['(ringgold-org-id:6429)OR(orgname="Stanford%20University")OR("grid.168010.e")OR(email=*.stanford.edu)','tmp/results.csv']
