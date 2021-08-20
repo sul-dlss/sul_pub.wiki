@@ -133,6 +133,31 @@ scopes
 users = Author.where.not(orcidid: nil).where(cap_visibility:'public',cap_import_enabled:true).size
 ```
 
+## Export sunets for users who have authorized write scope
+
+This exports all sunets for users who have authorized write scope and who have public profiles and harvest enabled.  Useful for communicating to users who are likely to have publications pushed.
+
+```
+require 'csv'
+outputfile = 'tmp/public_sunets.csv'
+sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid if user.update?}.compact.uniq;
+
+CSV.open(outputfile, "w") do |csv|
+  csv << ["sunet","email","name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
+  sunets.each do |sunetid|
+    mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
+    orcidid=mais_user.orcidid
+    number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
+    author = Author.find_by(sunetid: sunetid)
+    if author && author.cap_import_enabled && author.cap_visibility='public'
+       name = "#{author.first_name} #{author.last_name}"
+       number_of_profile_pubs=author.contributions.where(status:'approved',visibility:'public').size
+       csv << [sunetid,"#{sunetid}@stanford.edu",name,author.cap_profile_id,orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
+    end
+  end
+end;
+```
+
 ## Run a generalized query against ORCID API
 
 You can run a query against ORCID and get ORCIDiDs back as a result.
@@ -166,32 +191,7 @@ This runs a query against the ORCID API and exports the results as a CSV file (n
 RAILS_ENV=production bundle exec rake sul:orcid_query['(ringgold-org-id:6429)OR(orgname="Stanford%20University")OR("grid.168010.e")OR(email=*.stanford.edu)','tmp/results.csv']
 ```
 
-## Export sunets for users who have authorized write scope
-
-This exports all sunets for users who have authorized write scope and who have public profiles and harvest enabled.  Useful for communicating to users who are likely to have publications pushed.
-
-```
-require 'csv'
-outputfile = 'tmp/public_sunets.csv'
-sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid if user.update?}.compact.uniq;
-
-CSV.open(outputfile, "w") do |csv|
-  csv << ["sunet","email","name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
-  sunets.each do |sunetid|
-    mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
-    orcidid=mais_user.orcidid
-    number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
-    author = Author.find_by(sunetid: sunetid)
-    if author && author.cap_import_enabled && author.cap_visibility='public'
-       name = "#{author.first_name} #{author.last_name}"
-       number_of_profile_pubs=author.contributions.where(status:'approved',visibility:'public').size
-       csv << [sunetid,"#{sunetid}@stanford.edu",name,author.cap_profile_id,orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
-    end
-  end
-end;
-```
-
-## How many publications were added with the ORCID push
+## How many publications were added with the ORCID push from Profiles
 
 Look at the log file, though note that the number of ORCID users is a total count of anyone with a linked SUNET, and will include people with read only scope. You can filter to get just user counts with write scope by using the queries shown above.
 
