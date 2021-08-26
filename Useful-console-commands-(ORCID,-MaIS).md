@@ -182,6 +182,16 @@ name = orcid_client.fetch_name(orcidid).join(' ')
 puts name
 ```
 
+## Export Stanford Integrations Users along with Stanford Users from ORCID API
+
+This will query the sul_pub database for all people with an ORCIDID (i.e. that have gone through the Stanford integration and were returned via the MaIS API during our regular ORCID pushes).  It also query for potential Stanford people with ORCIDIDs via the ORCID API.  It then gets the difference between these two sets (which represents potential Stanford people with ORCIDs that are not known to sul-pub).  Finally, it outputs all of the Stanford integration users, followed by the difference set.  For Stanford users, we also return their SUNetID, cap_profile_id, ORCID API scope, and the number of publications we have pushed to ORCID.  For ORCID API returned users, we lookup their name via the ORCID API and return an ORCIDID and name.
+
+Note that the difference set is likely going to be bigger than the total API users minus the Stanford integration users, because the ORCID API is probably not going to return a perfect superset of all people of Stanford (i.e. we will have some integration users we know about that are not being returned via the ORCID API because they do not have Stanford listed in their ORCID profile or their visibility settings for their metadata is not allowing them to be found).
+
+```
+RAILS_ENV=production bundle exec rake sul:stanford_orcid_users['tmp/results.csv']
+```
+
 ## Export ORCIDIds and Names For An ORCID API Query
 
 This runs a query against the ORCID API and exports the results as a CSV file (name and ORCIDID):
