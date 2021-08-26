@@ -29,6 +29,12 @@ Orcid.working?
 => true
 ```
 
+## Fetch all users from MaIS
+
+```
+response = Mais.client.fetch_orcid_users;
+```
+
 ## Fetch a single user from MaIS
 
 This lets you fetch a single stanford users that has connected with ORCID, scopes that have been authorized, along with tokens.
