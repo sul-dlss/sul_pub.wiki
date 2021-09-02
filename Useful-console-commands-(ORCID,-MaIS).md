@@ -29,12 +29,6 @@ Orcid.working?
 => true
 ```
 
-## Fetch all users from MaIS
-
-```
-response = Mais.client.fetch_orcid_users;
-```
-
 ## Fetch a single user from MaIS
 
 This lets you fetch a single stanford users that has connected with ORCID, scopes that have been authorized, along with tokens.
@@ -44,13 +38,20 @@ It returns nil for a user who has not done this.
 user = Mais.client.fetch_orcid_user(sunetid:'<SUNETID>');
 ```
 
-## Rake task for users who have integrated with ORCID
+## Fetch all users who have integrated with ORCID
 
-To see users who have integrated:
+As a rake task, to see users who have integrated:
 
 ```
 RAILS_ENV=production bundle exec rake mais:fetch
 ```
+
+From the rails console: 
+
+```
+response = Mais.client.fetch_orcid_users;
+```
+
 
 To update our local database with ORCID ids for these users (this is a scheduled task):
 
