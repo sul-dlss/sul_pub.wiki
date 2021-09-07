@@ -40,6 +40,8 @@ user = Mais.client.fetch_orcid_user(sunetid:'<SUNETID>');
 
 ## Fetch all users who have integrated with ORCID
 
+Note that the MaIS API will return all users who have integrated, and includes a history of users who have changed their scope or removed the link between their SUNET and ORCID.  This means who may see the same user in the response more than once, and you need to use the last entry as the most current.  However, these entries also "time out" over time, so if a given user has not changed their scope or link in some period of time (uncertain, but ~1-2 months), their previous history entry will be dropped from their response and you will see the user once with their current scope and with a timestamp of the last time it was changed.
+
 As a rake task, to see users who have integrated:
 
 ```
