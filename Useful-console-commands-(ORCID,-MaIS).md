@@ -142,7 +142,7 @@ scopes
 users = Author.where.not(orcidid: nil).where(cap_visibility:'public',cap_import_enabled:true).size
 ```
 
-## Export sunets for users who have authorized write scope
+## Export metadata for all users who have authorized write scope
 
 This exports all sunets for users who have authorized write scope and who have public profiles and harvest enabled.  Useful for communicating to users who are likely to have publications pushed.
 
@@ -152,21 +152,41 @@ outputfile = 'tmp/public_sunets.csv'
 sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid if user.update?}.compact.uniq;
 
 CSV.open(outputfile, "w") do |csv|
-  csv << ["sunet","email","name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
+  csv << ["sunet","email","last_name","first_name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
   sunets.each do |sunetid|
     mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
     orcidid=mais_user.orcidid
     number_of_orcid_pubs = Orcid.client.fetch_works(orcidid)[:group].size 
     author = Author.find_by(sunetid: sunetid)
     if author && author.cap_import_enabled && author.cap_visibility='public'
-       name = "#{author.first_name} #{author.last_name}"
        number_of_profile_pubs=author.contributions.where(status:'approved',visibility:'public').size
-       csv << [sunetid,"#{sunetid}@stanford.edu",name,author.cap_profile_id,orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
+       csv << [sunetid,"#{sunetid}@stanford.edu",author.last_name,author.first_name,author.cap_profile_id,orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
     end
   end
 end;
 ```
 
+## Export metadata for all ORCID integration users
+
+This exports all sunets for users who have gone through the integration.  Useful to get metadata about all of these users
+
+```
+require 'csv'
+outputfile = 'tmp/integration_users.csv'
+sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid}.uniq;
+
+CSV.open(outputfile, "w") do |csv|
+  csv << ["sunet","email","last_name","first_name","cap_profile_id","orcidid","date"]  
+  sunets.each do |sunetid|
+    mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
+    orcidid=mais_user.orcidid
+    author = Author.find_by(sunetid: sunetid)
+    if author
+       csv << [sunetid,"#{sunetid}@stanford.edu",author.last_name,author.first_name,author.cap_profile_id,orcidid,Time.now]
+    end
+  end
+end;
+```
 ## Run a generalized query against ORCID API
 
 You can run a query against ORCID and get ORCIDiDs back as a result.
