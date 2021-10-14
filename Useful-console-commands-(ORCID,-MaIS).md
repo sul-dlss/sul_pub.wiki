@@ -152,7 +152,7 @@ outputfile = 'tmp/public_sunets.csv'
 sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid if user.update?}.compact.uniq;
 
 CSV.open(outputfile, "w") do |csv|
-  csv << ["sunet","email","last_name","first_name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
+  csv << ["sunet","email","full_name","last_name","first_name","cap_profile_id","orcidid","num_orcid_pubs","num_profile_pubs","date"]  
   sunets.each do |sunetid|
     mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
     orcidid=mais_user.orcidid
@@ -160,7 +160,8 @@ CSV.open(outputfile, "w") do |csv|
     author = Author.find_by(sunetid: sunetid)
     if author && author.cap_import_enabled && author.cap_visibility='public'
        number_of_profile_pubs=author.contributions.where(status:'approved',visibility:'public').size
-       csv << [sunetid,"#{sunetid}@stanford.edu",author.last_name,author.first_name,author.cap_profile_id,orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
+       full_name = "#{author.first_name} #{author.last_name}"
+       csv << [sunetid,"#{sunetid}@stanford.edu",full_name,author.last_name,author.first_name,author.cap_profile_id,orcidid,number_of_orcid_pubs,number_of_profile_pubs,Time.now]
     end
   end
 end;
@@ -176,13 +177,14 @@ outputfile = 'tmp/integration_users.csv'
 sunets = Mais.client.fetch_orcid_users.map {|user| user.sunetid}.uniq;
 
 CSV.open(outputfile, "w") do |csv|
-  csv << ["sunet","email","last_name","first_name","cap_profile_id","orcidid","date"]  
+  csv << ["sunet","email","full_name","last_name","first_name","cap_profile_id","orcidid","date"]  
   sunets.each do |sunetid|
     mais_user = Mais::Client.new.fetch_orcid_user(sunetid:sunetid)
     orcidid=mais_user.orcidid
     author = Author.find_by(sunetid: sunetid)
     if author
-       csv << [sunetid,"#{sunetid}@stanford.edu",author.last_name,author.first_name,author.cap_profile_id,orcidid,Time.now]
+       full_name = "#{author.first_name} #{author.last_name}"
+       csv << [sunetid,"#{sunetid}@stanford.edu",full_name,author.last_name,author.first_name,author.cap_profile_id,orcidid,Time.now]
     end
   end
 end;
