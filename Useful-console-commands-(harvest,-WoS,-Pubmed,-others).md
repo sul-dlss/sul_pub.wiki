@@ -436,6 +436,7 @@ pub.pub_hash[:author].each do |author|   # properly case the authors or fix as n
   author[:full_name] = author[:full_name].titlecase
   author[:name] = author[:name].titlecase
 end
+pub.pub_hash[:journal][:name] = pub.pub_hash[:journal][:name].titleize # any other updates to the pub hash
 #pub.pub_hash[:other_fields] = '' # any other updates to the pub hash
 pub.update_formatted_citations # update the citation
 pub.save # save the pub
