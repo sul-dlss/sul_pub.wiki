@@ -439,6 +439,13 @@ end
 #pub.pub_hash[:other_fields] = '' # any other updates to the pub hash
 pub.update_formatted_citations # update the citation
 pub.save # save the pub
+
+rec = WebOfScience::Record.new(record: pub.web_of_science_source_record.source_data) # to work with the record and see how it maps
+WebOfScience::MapPubHash.new(rec) # the whole pub hash mapped
+WebOfScience::MapCitation.new(rec) # part of the record
+rec.pub_info # see parts of the record
+WebOfScience::MapCitation.new(rec).send(:extract_pages,rec.pub_info["page"]) # extract pages
+
 ```
 
 ## Rails runner scripties
