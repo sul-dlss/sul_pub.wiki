@@ -30,4 +30,66 @@ PATCH /authorship.json
 {"cap_profile_id":"cap_profile_id","featured":[true|false],"status":"[approved|denied]","visibility":"[public|private]","sul_pub_id":"sul_pub_id"}
 ```
 
+### Return Publications
 
+Retrieve publications:
+
+```
+GET /publications.json                                       
+```
+
+Available query string parameters:
+
+* `capProfileId=X` - the cap_profile_id of the author to restrict publications to
+* `page=X` - the page number of results to return (defaults to 1)
+* `per=X` - the number of results per page to return (defaults to 1000)
+* `capActive=true` - restrict to only active CAP authors
+* `changedSince=YYYY-MM-DD` - restrict to only publications created/updated since that date
+
+For example:
+
+```
+GET /publications.json?capProfileId=1&changedSince=2018-01-01 # publications on cap_profile_id 1 since Jan 1, 2018
+```
+
+Returns an array of publication BibJSON (see below).
+
+### Return a single specific publication
+
+`GET /publications/:sul_pub_id`
+
+Returns publication BibJSON (see below).
+
+### Create a new manual publication by posting BibJSON
+
+`POST /publications`
+
+### Update a publication metadata by putting BibJSON 
+
+`PUT /publications/:sul_pub_id`
+
+### Mark a publication as deleted
+
+NOTE: There is not a current use case for this.
+
+`DELETE /publications/:sul_pub_id`
+
+### Look up publications by Title, DOI or PMID
+
+Used to search for publications, either currently in sul-pub or at the Web of Science or Pubmed Central.
+Pass in a title, a DOI or a PMID.  Returns an array of BibJSON.
+
+Search by title:
+```
+GET /publications/sourcelookup.json?title=TITLE
+```
+
+Search by DOI:
+```
+GET /publications/sourcelookup.json?doi=DOI
+```
+
+Search by PMID:
+```
+GET /publications/sourcelookup.json?pmid=PMID
+```
