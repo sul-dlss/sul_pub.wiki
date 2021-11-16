@@ -181,10 +181,10 @@ Response is code 201 for success, 400 or 406 for bad parameters or 500 for error
 
 ### Update an authorship record, i.e. an association between an existing publication and an existing author. 
 
-The PATCH request option allows partial (or full) attribute updates on an existing contribution (association between a publication and an author). It will not create any new authors, publication or contributions. You send a PATCH request with JSON data. It requires a `sul_pub_id` (primary key on our publication table) to identify an *existing* publication (it does not accept a 'pmid' or 'sw_id').  It accepts `sul_author_id` (primary key on our author table) or `cap_profile_id` to identify an *existing* author.  If it can find an *existing* contribution for the given author and publication, it will update any of the contribution attributes: `featured`, `status`, or `visibility`.  Any or all of these can be included in the JSON payload.  Any attributes that are not given should not be changed. It thus allows partial updating for an existing contribution record. Example JSON shown below with allowed values for the attributes.
+The PUT or PATCH request option allows partial (or full) attribute updates on an existing contribution (association between a publication and an author). It will not create any new authors, publication or contributions. You send a PATCH request with JSON data. It requires a `sul_pub_id` (primary key on our publication table) to identify an *existing* publication (it does not accept a 'pmid' or 'sw_id').  It accepts `sul_author_id` (primary key on our author table) or `cap_profile_id` to identify an *existing* author.  If it can find an *existing* contribution for the given author and publication, it will update any of the contribution attributes: `featured`, `status`, or `visibility`.  Any or all of these can be included in the JSON payload.  Any attributes that are not given should not be changed. It thus allows partial updating for an existing contribution record. Example JSON shown below with allowed values for the attributes.
 
 ```
-PATCH /authorship.json
+PUT OR PATCH /authorship.json
 ```
 
 Request data:
@@ -196,10 +196,16 @@ Response is code 202 for success, 400 or 406 for bad parameters, or 500 for erro
 
 ### Return Publications
 
-Retrieve publications:
+Retrieve publications, either as JSON or CSV.  The format of the response is determined by the extension of the URL.
 
+JSON:
 ```
 GET /publications.json                                       
+```
+
+CSV:
+```
+GET /publications.csv
 ```
 
 Available query string parameters:
@@ -216,32 +222,102 @@ For example:
 GET /publications.json?capProfileId=1&changedSince=2018-01-01 # publications on cap_profile_id 1 since Jan 1, 2018
 ```
 
-Returns an array of publication BibJSON (see top of page).
+Returns a JSON data structure that includes a `metadata` element shown below and a `records` element which is an array of publication BibJSON (with the schema shown at the top of the page).  The metadata elements includes:
+
+* `_created` - current date
+* `description` - unused
+* `format` - BibJSON
+* `license` - unused
+* `page` - the current page of results
+* `per_page` - the number returned per page
+* `query` - the query sent
+* `records` - total number of results on this page (not total for the query)
+
+If there is more than one pages of results (i.e if `records == per_page`), you will need to keep paging until you get a `records == 0`.
+
+```
+{
+  "metadata": {
+    "_created": "2021-11-16T16:20:31Z",
+    "description": null,
+    "format": "BibJSON",
+    "license": "some licence",
+    "page": 1,
+    "per_page": 1000,
+    "query": "/publications.json?changedSince=2021-01-01T00:00:00Z&capProfileId=45761",
+    "records": "104"
+  },
+  "records": [
+    {
+      Publication 1 BibJSON
+    },
+    {
+     Publication 2 BibJSON
+    }
+   ]
+}
+```
 
 ### Return a single specific publication
 
 `GET /publications/:sul_pub_id`
 
-Returns publication BibJSON (see top of page).
+Returns a single publication BibJSON element for the given `sul_pub_id`, with code 200.  There is no `metadata` element.
+Returns a 404 for publication not found, or 500 for error.
 
 ### Create a new manual publication by posting BibJSON
 
 `POST /publications`
 
-### Update a publication metadata by putting BibJSON (see top of page)
+Request should be a valid BibJSON record, for example:
 
-`PUT /publications/:sul_pub_id`
+Note that you must include the `authorship` block, which connects this publication to a valid author via the `cap_profile_id` or `sul_author_id`.  Publications can be identified using `sul_pub_id` (primary key on our publications table), `pmid`, `sw_id`, or `wos_uid`.  At least one author identifier and one publication identifier are required.
+
+```
+{ "type":"book",
+  "title":"some title",
+  "year":"1938",
+  "issn":"32242424",
+  "pages":"34-56",
+  "author":[
+     {"name":"Jackson Joe"}
+           ],
+   "authorship":
+      [
+        {"cap_profile_id":1,
+         "sul_author_id": 1, 
+         "status":"approved",
+         "visibility":"[public|private]",
+         "featured":[true|false],
+         "additionalProperties": {}
+         }
+      ]
+}
+```
+
+Response is code 201 for success, 400 or 406 for bad parameters or 500 for error.
+
+### Update a manual publication by putting BibJSON.
+
+This updates an existing manual publication - not if you try to update a `sul_pub_id` for a publication whose provenance is not `CAP` (i.e. it was harvested, not manually created), you get a 403 forbidden response.  You must pass in the `sul_pub_id` for the publication in the request URL.
+
+`PUT OR PATCH /publications/:sul_pub_id`
+
+The request data is exactly the same as for creating a new manual publication, just pass in any data to be updated.
+
+Response is 202 for success, 403 for not allowed, 404 for publication not found, 406 for bad data, 410 for publication deleted, or 500 for error.
 
 ### Mark a publication as deleted
 
-NOTE: There is not a current use case for this.
+NOTE: There is not a current use case for this.  The publication will be marked as deleted, but the data remains in the database.
 
 `DELETE /publications/:sul_pub_id`
 
+Response is 200 for success, 404 for publication not found, 410 for publication already deleted.
+
 ### Look up publications by Title, DOI or PMID
 
-Used to search for publications, either currently in sul-pub or at the Web of Science or Pubmed Central.
-Pass in a title, a DOI or a PMID.  Returns an array of BibJSON (see top of page).
+Used to search for publications, either currently in sul-pub or at the Web of Science or Pubmed Central. Pass in a title, a DOI or a PMID as a the search parameter in the URL of the request using the appropriated query string parameter.  It returns JSON with a `metadata` element and a `records` array of BibJSON, exactly the same format as the `Return Publications` endpoint described above.  Note that this may return some publications which already exist on Profiles or publications which do not yet exist on Profiles (but are found in the Web of Science or Pubmed).  In the case of existing Profile publications, the `authorship` block in the BibJSON will be returned, else it will be blank (as there is no established Profiles authorships in these cases)
 
 Search by title:
 ```
