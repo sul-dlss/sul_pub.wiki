@@ -1,5 +1,9 @@
 (until openapi spec available - see #1413)
 
+## BibJSON Schema
+
+The "pub_hash" data structure is the BibJSON response for a publication.  It's schema is shown here: https://github.com/sul-dlss/sul_pub/blob/main/pub_hash_schema.yml
+
 ## Available Endpoints
 
 ### Force an immediate harvest of a given author
@@ -52,19 +56,19 @@ For example:
 GET /publications.json?capProfileId=1&changedSince=2018-01-01 # publications on cap_profile_id 1 since Jan 1, 2018
 ```
 
-Returns an array of publication BibJSON (see below).
+Returns an array of publication BibJSON (see top of page).
 
 ### Return a single specific publication
 
 `GET /publications/:sul_pub_id`
 
-Returns publication BibJSON (see below).
+Returns publication BibJSON (see top of page).
 
 ### Create a new manual publication by posting BibJSON
 
 `POST /publications`
 
-### Update a publication metadata by putting BibJSON 
+### Update a publication metadata by putting BibJSON (see top of page)
 
 `PUT /publications/:sul_pub_id`
 
@@ -77,7 +81,7 @@ NOTE: There is not a current use case for this.
 ### Look up publications by Title, DOI or PMID
 
 Used to search for publications, either currently in sul-pub or at the Web of Science or Pubmed Central.
-Pass in a title, a DOI or a PMID.  Returns an array of BibJSON.
+Pass in a title, a DOI or a PMID.  Returns an array of BibJSON (see top of page).
 
 Search by title:
 ```
