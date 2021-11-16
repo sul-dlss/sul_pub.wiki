@@ -1,5 +1,7 @@
 Note: This documentation can be used until an official OpenAPI spec is available (see #1413)
 
+The available endpoints shown below are appended to the base URL of the API being called (which depends on the environment, e.g. prod vs UAT).  Authorization for all endpoints is via private API passed in the header with each request.  You will get a 401 unauthorized if you leave off the API key or a 403 forbidden if it is not correct for the environment you are using.
+
 ## BibJSON Schema
 
 The "pub_hash" data structure for a single publication is BibJSON, with the schema shown here: https://github.com/sul-dlss/sul_pub/blob/main/pub_hash_schema.yml
