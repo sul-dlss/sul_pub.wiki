@@ -4,7 +4,7 @@ Note: This documentation can be used until an official OpenAPI spec is available
 
 The "pub_hash" data structure for a single publication is BibJSON, with the schema shown here: https://github.com/sul-dlss/sul_pub/blob/main/pub_hash_schema.yml
 
-Here is an example single publication response matching the schema above:
+Here is an example single publication response matching the schema above.  See the schema above for a description of the available fields.
 
 ```
 {
