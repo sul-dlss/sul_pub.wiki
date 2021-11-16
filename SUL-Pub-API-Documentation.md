@@ -4,6 +4,12 @@
 
 The "pub_hash" data structure is the BibJSON response for a publication.  It's schema is shown here: https://github.com/sul-dlss/sul_pub/blob/main/pub_hash_schema.yml
 
+## Older API documentation
+
+https://github.com/sul-dlss/sul_pub/tree/prefer-pubmed/app/views/pages
+https://github.com/sul-dlss/sul_pub/tree/prefer-pubmed/app/views/pages/schemas
+https://github.com/sul-dlss/sul_pub/tree/prefer-pubmed/app/views/pages/api_samples
+
 ## Available Endpoints
 
 ### Force an immediate harvest of a given author
