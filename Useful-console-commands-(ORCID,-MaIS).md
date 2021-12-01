@@ -122,18 +122,23 @@ Contribution.where(author_id: author.id, status: 'approved', visibility: 'public
 => 4
 ```
 
+## Why are publications not being pushed to ORCID?
+
 Check to see why a particular publication may not be getting pushed even though the author has authorized write scope, has a public profile and the publication is approved and public:
 
 ```
+sunetid='petucket';
+author = Author.find_by(sunetid: sunetid); 
 contribs_to_push = Contribution.where(author_id: author.id, status: 'approved', visibility: 'public', orcid_put_code: nil);
 
 pub = contribs_to_push[0].publication;
 work = Orcid::PubMapper.map(pub.pub_hash)
 ==> Orcid::PubMapper::PubMapperError: A self identifier is required # complaining about an identifier not available
 
-# Examine the provenance of this publications:
+# Examine the provenance and the mapping for each of them:
 contribs_to_push.each do |contrib|
   puts "#{contrib.publication_id} : #{contrib.publication.pub_hash[:provenance]}"
+  begin work = Orcid::PubMapper.map(contrib.publication.pub_hash);rescue StandardError => e;puts e.message;end
 end;nil
 ```
 
