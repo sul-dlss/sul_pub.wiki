@@ -140,6 +140,18 @@ contribs_to_push.each do |contrib|
   puts "#{contrib.publication_id} : #{contrib.publication.pub_hash[:provenance]}"
   begin work = Orcid::PubMapper.map(contrib.publication.pub_hash);rescue StandardError => e;puts e.message;end
 end;nil
+
+# look at a specific publication identifier mapping:
+Orcid::PubIdentifierMapper.map(pub.pub_hash)
+id_mapper = Orcid::PubIdentifierMapper.new(pub.pub_hash);
+puts pub_hash[:identifier]
+id_mapper.send(:map_identifiers,pub.pub_hash[:identifier], 'self') # use ids from pub_hash
+Orcid::IdentifierTypeMapper.to_orcid_id_type('wosuid') # this identifier would be good
+=> "wosuid"
+Orcid::IdentifierTypeMapper.to_orcid_id_type('WoSItemID') # this identifier type is not found
+=> nil
+
+# if none are found in the pub hash, then the publication will not be pushed
 ```
 
 ## Fetch all users from MaIS who have integrated with SUNET
