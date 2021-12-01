@@ -138,7 +138,7 @@ work = Orcid::PubMapper.map(pub.pub_hash)
 # Examine the provenance and the mapping for each of them:
 contribs_to_push.each do |contrib|
   puts "#{contrib.publication_id} : #{contrib.publication.pub_hash[:provenance]}"
-  begin work = Orcid::PubMapper.map(contrib.publication.pub_hash);rescue StandardError => e;puts e.message;end
+  begin puts Orcid::PubMapper.map(contrib.publication.pub_hash);rescue StandardError => e;puts e.message;end
 end;nil
 
 # look at a specific publication identifier mapping:
