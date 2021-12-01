@@ -118,8 +118,24 @@ Contribution.where(author_id: author.id).where.not(orcid_put_code: nil).count # 
 => 0
 Contribution.where(author_id: author.id).where(orcid_put_code: nil).count # shows the number of publications that have NOT been sent to ORCID
 => 6
+Contribution.where(author_id: author.id, status: 'approved', visibility: 'public', orcid_put_code: nil).count # shows the number of publications that can be potentially be sent to ORCID 
+=> 4
 ```
 
+Check to see why a particular publication may not be getting pushed even though the author has authorized write scope, has a public profile and the publication is approved and public:
+
+```
+contribs_to_push = Contribution.where(author_id: author.id, status: 'approved', visibility: 'public', orcid_put_code: nil);
+
+pub = contribs_to_push[0].publication;
+work = Orcid::PubMapper.map(pub.pub_hash)
+==> Orcid::PubMapper::PubMapperError: A self identifier is required # complaining about an identifier not available
+
+# Examine the provenance of this publications:
+contribs_to_push.each do |contrib|
+  puts "#{contrib.publication_id} : #{contrib.publication.pub_hash[:provenance]}"
+end;nil
+```
 
 ## Fetch all users from MaIS who have integrated with SUNET
 
