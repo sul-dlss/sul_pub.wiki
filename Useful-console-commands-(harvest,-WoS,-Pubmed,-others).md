@@ -459,12 +459,16 @@ bundle exec rails runner script/[FILENAME.rb]
 
 ## Stats on Authors and Publications
 
-Fetch the numbers of active authors, numbers of authors added in the last month or in previous months
+Fetch the numbers of active authors, numbers of authors added in the last month or in previous months:
 ```
 Author.where('created_at > ?',1.month.ago).count
 => 417
+Author.where('created_at > ?',1.month.ago).where(active_in_cap: true, cap_import_enabled: true).count
+=> 141
 Contribution.where('created_at > ?',1.month.ago).count
 => 5838
+Contribution.select(:author_id).where('created_at > ?',1.month.ago).distinct.count
+=> 3022
 Contribution.where('created_at > ?',1.month.ago).where(status: 'approved').count
 => 2032
 Contribution.where('created_at > ?',1.month.ago).where(status: 'denied').count
@@ -472,6 +476,12 @@ Contribution.where('created_at > ?',1.month.ago).where(status: 'denied').count
 Contribution.where('created_at > ?',1.month.ago).where(status: 'new').count
 => 3177
 
+Author.where('created_at > ? and created_at < ?',6.months.ago, 5.months.ago).count
+=> 778
+Author.where('created_at > ? and created_at < ?',6.months.ago, 5.months.ago).where(active_in_cap: true, cap_import_enabled: true).count
+=> 405
 Contribution.where('created_at > ? and created_at < ?',6.months.ago, 5.months.ago).count
 => 7483
+Contribution.select(:author_id).where('created_at > ? and created_at < ?',6.months.ago,5.months.ago).distinct.count
+=> 3631 
 ```
