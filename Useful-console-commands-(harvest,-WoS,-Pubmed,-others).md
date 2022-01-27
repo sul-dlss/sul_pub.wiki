@@ -461,17 +461,17 @@ bundle exec rails runner script/[FILENAME.rb]
 
 Fetch the numbers of active authors, numbers of authors added in the last month or in previous months
 ```
-Author.where('created_at > ?',Date.today - 1.month).count
+Author.where('created_at > ?',1.month.ago).count
 => 417
-Contribution.where('created_at > ?',Date.today - 1.month).count
+Contribution.where('created_at > ?',1.month.ago).count
 => 5838
-Contribution.where('created_at > ?',Date.today - 1.month).where(status: 'approved').count
+Contribution.where('created_at > ?',1.month.ago).where(status: 'approved').count
 => 2032
-Contribution.where('created_at > ?',Date.today - 1.month).where(status: 'denied').count
+Contribution.where('created_at > ?',1.month.ago).where(status: 'denied').count
 => 629
-Contribution.where('created_at > ?',Date.today - 1.month).where(status: 'new').count
+Contribution.where('created_at > ?',1.month.ago).where(status: 'new').count
 => 3177
 
-Contribution.where('created_at > ? and created_at < ?',Date.today - 6.months, Date.today - 5.months).count
+Contribution.where('created_at > ? and created_at < ?',6.months.ago, 5.months.ago).count
 => 7483
 ```
