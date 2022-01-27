@@ -456,3 +456,22 @@ Look in the `scripts` sub-folder for various utility scripts.  Run with
 cd sul_pub/current
 bundle exec rails runner script/[FILENAME.rb]
 ```
+
+## Stats on Authors and Publications
+
+Fetch the numbers of active authors, numbers of authors added in the last month or in previous months
+```
+Author.where('created_at > ?',Date.today - 1.month).count
+=> 417
+Contribution.where('created_at > ?',Date.today - 1.month).count
+=> 5838
+Contribution.where('created_at > ?',Date.today - 1.month).where(status: 'approved').count
+=> 2032
+Contribution.where('created_at > ?',Date.today - 1.month).where(status: 'denied').count
+=> 629
+Contribution.where('created_at > ?',Date.today - 1.month).where(status: 'new').count
+=> 3177
+
+Contribution.where('created_at > ? and created_at < ?',Date.today - 6.months, Date.today - 5.months).count
+=> 7483
+```
