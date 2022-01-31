@@ -1,4 +1,4 @@
-Note: This documentation can be used until an official OpenAPI spec is available (see #1413)
+Note: This documentation can be used until an official OpenAPI spec is available (see https://github.com/sul-dlss/sul_pub/issues/1413)
 
 The available endpoints shown below are appended to the base URL of the API being called (which depends on the environment, e.g. prod vs UAT).  Authorization for all endpoints is via private API passed in the header with each request.  You will get a 401 unauthorized if you leave off the API key or a 403 forbidden if it is not correct for the environment you are using.  The API is also Stanford only and restricted to the campus network.
 
