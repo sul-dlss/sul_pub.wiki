@@ -482,7 +482,7 @@ RAILS_ENV=production bundle exec rake sul:publication_import_stats['1/1/2022','1
 ```
 
 Or manually to fetch the numbers of active authors, numbers of authors added in the last month or in previous months:
-```
+```ruby
 Author.where('created_at > ?',1.month.ago).count
 => 417
 Author.where('created_at > ?',1.month.ago).where(active_in_cap: true, cap_import_enabled: true).count
