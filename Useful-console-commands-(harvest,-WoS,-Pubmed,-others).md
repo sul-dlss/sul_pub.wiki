@@ -315,6 +315,16 @@ pub.pub_hash = pmsr.source_as_hash
 pub.pubhash_needs_update = true
 pub.save
 ```
+
+OR
+
+```
+pmid='29632959'
+pub = Publication.find_by_pmid(pmid)
+pub.rebuild_pub_hash
+pub.save
+```
+
 update pubmed addition data for an older sciencewire record (useful if pmcid is missing for some reason)
 ```ruby
 pmid='25277988'
@@ -334,6 +344,14 @@ pub.pubhash_needs_update = true
 pub.save
 ```
 
+OR
+
+```
+pmid='29632959'
+pub = Publication.find_by_pmid(pmid)
+pub.rebuild_pub_hash
+pub.save
+```
 ### Merge duplicate author contributions from one record into another
 
 Use case: a single author has two author rows with publications associated with each.  You want to merge one author into the author, carrying any existing publications but not duplicating them. This happens when two profiles are created initially because CAP was not able to match the physician information to the faculty information until after two profiles were created.  They "merged" them on the CAP side, but the publications were not merged on the SUL-PUB side.  This manifests itself as unexpected behavior (missing pubs, etc.). The rake task takes in two cap_profile_ids and will merge all of the publications *from* DUPE_CAP_PROFILED_ID's profile *into* PRIMARY_CAP_PROFILE_ID's profile.  It will then deactivate DUPE_CAP_PROFILED_ID's profile (which should now have no publications associated with it) to prevent harvesting into it.  NOTE: There is no warning or confirmation, so be sure you have the IDs correct and in the correct order in the parameter list BEFORE you run the rake task.  I suggest you confirm in the rails console before hand.
