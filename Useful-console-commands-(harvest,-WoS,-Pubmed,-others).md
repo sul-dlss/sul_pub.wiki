@@ -498,3 +498,32 @@ Contribution.where('created_at > ?',1.month.ago).where(status: 'denied').count
 Contribution.where('created_at > ?',1.month.ago).where(status: 'new').count
 => 3177
 ```
+
+## Provenance Publication Stats
+
+Provenance is stored in the pub_hash (`publication.pub_hash[:provenance]`, but not at the publication model level, making it hard to query.  You can try using identifiers though, which are stored at the publication model level and are indexed.
+
+Likely Pubmed provenance (publications with a PMID but not a sciencewire or WOS_UID):
+
+```ruby
+Publication.where(sciencewire_id: nil, wos_uid: nil).where('pmid IS NOT ?', nil).size
+```
+
+Likely WOS provenance (publications with a WOS_UID):
+
+```ruby
+Publication.where('wos_uid IS NOT ?', nil).size
+```
+
+Likely Sciencewire provenance (publications with a sciencewire_id):
+
+```ruby
+Publication.where('sciencewire_id IS NOT ?', nil).size
+```
+
+CAP and Batch provenance likely have all as nil:
+
+```ruby
+Publication.where(sciencewire_id: nil, wos_uid: nil, pmid: nil).size
+```
+
