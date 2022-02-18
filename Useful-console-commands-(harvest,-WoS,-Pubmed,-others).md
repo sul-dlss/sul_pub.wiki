@@ -318,7 +318,7 @@ pub.save
 
 OR
 
-```
+```ruby
 pmid='29632959'
 pub = Publication.find_by_pmid(pmid)
 pub.rebuild_pub_hash
@@ -346,7 +346,7 @@ pub.save
 
 OR
 
-```
+```ruby
 pmid='29632959'
 pub = Publication.find_by_pmid(pmid)
 pub.rebuild_pub_hash
