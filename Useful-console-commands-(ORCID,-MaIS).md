@@ -156,7 +156,11 @@ Orcid::IdentifierTypeMapper.to_orcid_id_type('WoSItemID') # this identifier type
 
 ## Fetch all users from MaIS who have integrated with SUNET
 
-This lets you determine how many stanford users have connected with ORCID, scopes that have been authorized, along with tokens.
+The commands below let you determine how many stanford users have connected with ORCID, scopes that have been authorized, along with tokens.  They are also wrapped up with an easy to run rake task:
+
+```
+RAILS_ENV=production bundle exec rake sul:orcid_integration_stats
+```
 
 ```
 orcid_users = Mais.client.fetch_orcid_users;
