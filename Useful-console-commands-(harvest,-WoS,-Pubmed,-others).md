@@ -1,3 +1,9 @@
+Starting rails console:
+
+```
+bundle exec rails c -e production
+```
+
 ## Find cap profile id given a sunet ID
 
 ```ruby
