@@ -1,4 +1,4 @@
-Starting rails console:
+Starting rails console on a server:
 
 ```
 bundle exec rails c -e production
