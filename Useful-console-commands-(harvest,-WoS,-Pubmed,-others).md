@@ -533,3 +533,11 @@ CAP and Batch provenance likely have all as nil:
 Publication.where(sciencewire_id: nil, wos_uid: nil, pmid: nil).size
 ```
 
+## Dimensions Analysis Report
+
+Exports authors and their publications.  Specify the number of authors and the minimum number of publications each author must have to be exported.  The authors are selected randomly.  Their publications are exported to separate sub-folders by author. Defaults are 100 authors, minimum of 5 publications, and output file = 'tmp/random_authors.csv'.  Note that since only WoS publications are output, you may get less publications output than the min specified.
+
+```
+RAILS_ENV=production bundle exec rake sul:author_publications_report[100,5,'tmp/random_authors.csv']
+```
+
