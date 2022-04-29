@@ -18,11 +18,7 @@ One of the external APIs we depend on may have been down temporarily.  Look at t
 
 We sent a bad query to one of our external clients (e.g. Pubmed or Web of Science), most certainly because we have bad author data.  If you scroll down and look at the exception details in HB, you will see the author that caused the problem.  Common examples are that the author has no first name (or has their first and last name incorrectly appended into the last name field).  This bad data comes from Profiles, and there is nothing we can do about it.  Safe to ignore unless we are contacted by the Profiles project manager, in which case you should look at the author and see what the problem may be.  Also, should investigate if it occurs very frequently to be sure there is no bug in our code.
 
-
-
-
-
-## Ignored Expcetions
+## Ignored Excepetions
 
 Note that some honeybadger exception errors may end up in an ignored/resolved area so you may need to go there to see errors when developing:
 
