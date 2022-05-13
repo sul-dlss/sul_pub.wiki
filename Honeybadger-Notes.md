@@ -12,13 +12,9 @@ Something to do with the Web of Scince API.  Often a temporary blip or a timed o
 
 3. **Faraday::ServerError**, e.g. https://app.honeybadger.io/projects/50046/faults/85147098 or **Errno::ECONNRESET** e.g. https://app.honeybadger.io/projects/50046/faults/84999652
 
-One of the external APIs we depend on may have been down temporarily or there may have been a temporary authentication issue due to a session expiration, which is self correcting.  Look at the status page to ensure all external clients are up: https://sul-pub-prod.stanford.edu/status/all and then consult DevOpsDocs if things don't look correct: https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul_pub/operations-concerns.md
+One of the external APIs we depend on may have been down temporarily or there may have been a temporary authentication issue due to a session expiration, which is self correcting.  Since these operations will be retried again at the next harvest interval (currently every few days), it is safe to ignore.  To be sure, look at the status page to ensure all external clients are up: https://sul-pub-prod.stanford.edu/status/all and then consult DevOpsDocs if things don't look correct: https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul_pub/operations-concerns.md
 
-4. **NoMethodError**, e.g. https://app.honeybadger.io/projects/50046/faults/79687160
-
-When retrieving identifiers via the WoS Links API, there is sometimes a temporary authentication error, which likely triggers this exception and the one above: `Faraday::ServerError`.  See https://github.com/sul-dlss/sul_pub/issues/1501 and https://github.com/sul-dlss/sul_pub/issues/1502.  Since these operations will be retried again at the next harvest interval (currently every few days), it is safe to ignore.
-
-5. **Harvester::Error**, e.g. https://app.honeybadger.io/projects/50046/faults/79598796
+4. **Harvester::Error**, e.g. https://app.honeybadger.io/projects/50046/faults/79598796
 
 We sent a bad query to one of our external clients (e.g. Pubmed or Web of Science), most certainly because we have bad author data.  If you scroll down and look at the exception details in HB, you will see the author that caused the problem.  Common examples are that the author has no first name (or has their first and last name incorrectly appended into the last name field).  This bad data comes from Profiles, and there is nothing we can do about it.  Safe to ignore unless we are contacted by the Profiles project manager, in which case you should look at the author and see what the problem may be.  Also, should investigate if it occurs very frequently to be sure there is no bug in our code.
 
