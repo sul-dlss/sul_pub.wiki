@@ -14,7 +14,7 @@ Something to do with the Web of Scince API.  Often a temporary blip or a timed o
 
 One of the external APIs we depend on may have been down temporarily or there may have been a temporary authentication issue due to a session expiration, which is self correcting.  Look at the status page to ensure all external clients are up: https://sul-pub-prod.stanford.edu/status/all and then consult DevOpsDocs if things don't look correct: https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/sul_pub/operations-concerns.md
 
-5. **NoMethodError**, e.g. https://app.honeybadger.io/projects/50046/faults/79687160
+4. **NoMethodError**, e.g. https://app.honeybadger.io/projects/50046/faults/79687160
 
 When retrieving identifiers via the WoS Links API, there is sometimes a temporary authentication error, which likely triggers this exception and the one above: `Faraday::ServerError`.  See https://github.com/sul-dlss/sul_pub/issues/1501 and https://github.com/sul-dlss/sul_pub/issues/1502.  Since these operations will be retried again at the next harvest interval (currently every few days), it is safe to ignore.
 
