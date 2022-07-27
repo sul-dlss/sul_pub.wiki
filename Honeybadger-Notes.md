@@ -8,7 +8,7 @@ This error happens when pushing a publication to ORCID via their API.  This occu
 
 2. **Savon: SOAP Fault**, e.g. https://app.honeybadger.io/projects/50046/faults/79809428
 
-Something to do with the Web of Scince API.  Often a temporary blip or a timed out session identifier that will be fixed it you restart the app (e.g. `bundle exec cap prod deploy:restart`).  An attempt to minimize this from occurring was done here: https://github.com/sul-dlss/sul_pub/pull/1495 but it has not entirely stopped this from happening.
+Something to do with the Web of Science API.  Often a temporary blip or a timed out session identifier that will be fixed it you restart the app (e.g. `bundle exec cap prod deploy:restart`).  An attempt to minimize this from occurring was done here: https://github.com/sul-dlss/sul_pub/pull/1495 but it has not entirely stopped this from happening.
 
 3. **Faraday::ServerError**, e.g. https://app.honeybadger.io/projects/50046/faults/85147098 or **Errno::ECONNRESET** e.g. https://app.honeybadger.io/projects/50046/faults/84999652
 
