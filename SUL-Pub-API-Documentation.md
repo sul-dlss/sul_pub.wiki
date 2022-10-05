@@ -170,7 +170,7 @@ Response is plain text indicating success or error, http code 201 for success or
 
 ### Create or update an authorship record, i.e. an association between an existing publication and an existing author. 
 
-The POST operation will create or update an existing record.  Authors can be identified using `cap_profile_id` or `sul_author_id` (primary key on our author table). Publications can be identified using `sul_pub_id` (primary key on our publications table), `pmid`, `sw_id`, or `wos_uid`.  At least one author identifier and one publication identifier are required.  Example JSON shown below with allowed values for the attributes.
+The POST operation will create or update an existing record.  Authors can be identified using `cap_profile_id` or `sul_author_id` (primary key on our author table). Publications can be identified using `sul_pub_id` (primary key on our publications table), `pmid`, `sw_id`, or `wos_uid`.  At least one author identifier and one publication identifier are required.  Example JSON shown below with allowed values for the attributes.  Note you must send all attributes with this request (even if using to only update one attribute).  Attributes shown with values in brackets [ ] below indicate the allowed values for the attributes separated by a pipe |.
 
 ```
 POST /authorship.json
