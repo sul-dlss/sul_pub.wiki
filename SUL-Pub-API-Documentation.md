@@ -321,7 +321,7 @@ Response is 200 for success, 404 for publication not found, 410 for publication 
 
 ### Look up publications by Title, DOI or PMID
 
-Used to search for publications, either currently in sul-pub or at the Web of Science or Pubmed Central. Pass in a title, a DOI or a PMID as a the search parameter in the URL of the request using the appropriated query string parameter.  It returns JSON with a `metadata` element and a `records` array of BibJSON, exactly the same format as the `Return Publications` endpoint described above.  Note that this may return some publications which already exist on Profiles or publications which do not yet exist on Profiles (but are found in the Web of Science or Pubmed).  In the case of existing Profile publications, the `authorship` block in the BibJSON will be returned, else it will be blank (as there is no established Profiles authorships in these cases)
+Used to search for publications, either currently in sul-pub or at the Web of Science or Pubmed Central. Pass in a title, a DOI or a PMID as a search parameter in the URL of the request using the appropriated query string parameter as shown below.  It returns JSON with a `metadata` element and a `records` array of BibJSON, exactly the same format as the `Return Publications` endpoint described above.  Note that this may return some publications which already exist on Profiles or publications which do not yet exist on Profiles (but are found in the Web of Science or Pubmed databases).  In the case of existing Profile publications, the `authorship` block in the BibJSON will be returned, else it will be blank (as there is no established Profiles authorships in these cases)
 
 Search by title:
 ```
