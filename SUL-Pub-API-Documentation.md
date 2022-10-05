@@ -185,7 +185,7 @@ Response is code 201 for success, 400 or 406 for bad parameters or 500 for error
 
 ### Update an authorship record, i.e. an association between an existing publication and an existing author. 
 
-The PUT or PATCH request option allows partial (or full) attribute updates on an existing contribution (association between a publication and an author). It will not create any new authors, publication or contributions. You send a PATCH request with JSON data. It requires a `sul_pub_id` (primary key on our publication table) to identify an *existing* publication (it does not accept a 'pmid' or 'sw_id').  It accepts `sul_author_id` (primary key on our author table) or `cap_profile_id` to identify an *existing* author.  If it can find an *existing* contribution for the given author and publication, it will update any of the contribution attributes: `featured`, `status`, or `visibility`.  Any or all of these can be included in the JSON payload.  Any attributes that are not given should not be changed. It thus allows partial updating for an existing contribution record. Example JSON shown below with allowed values for the attributes.
+The PUT or PATCH request option allows partial (or full) attribute updates on an existing contribution (association between a publication and an author). It will not create any new authors, publication or contributions. You send a PATCH request with JSON data. It requires a `sul_pub_id` (primary key on our publication table) to identify an *existing* publication (it does not accept a `pmid` or `sw_id`).  It accepts `sul_author_id` (primary key on our author table) or `cap_profile_id` to identify an *existing* author.  If it can find an *existing* contribution for the given author and publication, it will update any of the contribution attributes: `featured`, `status`, or `visibility`.  Any or all of these can be included in the JSON payload.  Any attributes that are not given should not be changed. It thus allows partial updating for an existing contribution record. Example JSON shown below with allowed values for the attributes.
 
 ```
 PUT OR PATCH /authorship.json
@@ -256,7 +256,7 @@ If there is more than one pages of results (i.e if `records == per_page`), you w
       Publication 1 BibJSON
     },
     {
-     Publication 2 BibJSON
+      Publication 2 BibJSON
     }
    ]
 }
@@ -273,9 +273,9 @@ Returns a 404 for publication not found, or 500 for error.
 
 `POST /publications`
 
-Request should be a valid BibJSON record, for example:
-
 Note that you must include the `authorship` block, which connects this publication to a valid author via the `cap_profile_id` or `sul_author_id`.  Publications can be identified using `sul_pub_id` (primary key on our publications table), `pmid`, `sw_id`, or `wos_uid`.  At least one author identifier and one publication identifier are required.
+
+Request should be a valid BibJSON record, for example:
 
 ```
 { "type":"book",
@@ -301,9 +301,9 @@ Note that you must include the `authorship` block, which connects this publicati
 
 Response is code 201 for success, 400 or 406 for bad parameters or 500 for error.
 
-### Update a manual publication by putting BibJSON.
+### Update a manual publication by putting BibJSON
 
-This updates an existing manual publication - not if you try to update a `sul_pub_id` for a publication whose provenance is not `CAP` (i.e. it was harvested, not manually created), you get a 403 forbidden response.  You must pass in the `sul_pub_id` for the publication in the request URL.
+This updates an existing manually created publication - note that if you try to update a `sul_pub_id` for a publication whose provenance is not `CAP` (i.e. it was harvested, not manually created), you get a 403 forbidden response.  You must pass in the `sul_pub_id` for the publication in the request URL.
 
 `PUT OR PATCH /publications/:sul_pub_id`
 
@@ -313,7 +313,7 @@ Response is 202 for success, 403 for not allowed, 404 for publication not found,
 
 ### Mark a publication as deleted
 
-NOTE: There is not a current use case for this.  The publication will be marked as deleted, but the data remains in the database.
+IMPORTANT: There is not a current use case for this.  The publication will be marked as deleted in the database, but the data remains in the database.  Deleted publications are still returned when requesting publications for authors.
 
 `DELETE /publications/:sul_pub_id`
 
