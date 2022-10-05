@@ -1,6 +1,8 @@
 Note: This documentation can be used until an official OpenAPI spec is available (see https://github.com/sul-dlss/sul_pub/issues/1413)
 
-The available endpoints shown below are appended to the base URL of the API being called (which depends on the environment, e.g. prod vs UAT).  Authorization for all endpoints is via private API passed in the header with each request.  You will get a 401 unauthorized if you leave off the API key or a 403 forbidden if it is not correct for the environment you are using.  The API is also Stanford only and restricted to the campus network.
+The first section shows the JSON response to any API call that requests publications.  For API calls that return multiple publications, you will receive an array of BibJSON objects.
+
+The second section shows the the available endpoints.  Note that the endpoints shown below are appended to the base URL of the API being called (which depends on the environment, e.g. prod vs UAT).  Authorization for all endpoints is via private API passed in the header with each request.  You will get a 401 unauthorized if you leave off the API key or a 403 forbidden if it is not correct for the environment you are using.  The API is only available to Stanford consumers and restricted to the campus network.
 
 ## BibJSON Schema
 
