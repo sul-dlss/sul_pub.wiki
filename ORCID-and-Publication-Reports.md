@@ -20,6 +20,17 @@ Results: https://docs.google.com/spreadsheets/d/17MBdJ3w7KJUCtwNs-DVa8q63atviE5a
 
 ## Exporting Publications
 
+### For all authors
+
+We sometimes get requests to export publications for all authors for a specific time period.  This can be done via a rake task.  Specify the output file name and the date after which publications should be exported
+
+See the rake task in https://github.com/sul-dlss/sul_pub/blob/main/lib/tasks/sul.rake for more info.
+
+```
+RAILS_ENV=production bundle exec rake sul:export_pubs_csv['tmp/pubs.csv','01/01/2022']
+```
+
+### For specific authors
 We sometimes get requests to export publications for specific sets of authors (e.g. for all med school authors).  This can be done given an input file which contains sunets.  
 
 1. Ensure the provided spreadsheet/csv has a column called "sunetid" (may need to rename it) and no extra blank rows
