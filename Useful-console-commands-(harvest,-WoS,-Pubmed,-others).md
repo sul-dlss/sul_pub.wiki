@@ -117,7 +117,7 @@ author_query = WebOfScience::QueryAuthor.new(author);
 puts "ALL NAMES: #{author_query.name_query.send(:names).join(";")}";
 puts "INSTITUTIONS: #{author_query.name_query.send(:institutions).join(";")}";
 puts "WOS (by name): #{author_query.name_query.send(:name_query)[:queryParameters][:userQuery]}";
-puts "WOS (by orcid): #{author_query.orcid_query.send(:orcid_query)[:queryParameters][:userQuery]}";
+puts "WOS (by orcid): #{author_query.orcid_query.send(:orcid_query)[:queryParameters][:userQuery]}" if author.orcidid;
 pm_query = Pubmed::QueryAuthor.new(author, {});
 puts "Pubmed: #{pm_query.send(:term)}";
 ```
