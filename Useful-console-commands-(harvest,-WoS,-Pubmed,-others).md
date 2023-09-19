@@ -200,6 +200,8 @@ uid = 'WOS:000087898000028'
 results = WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a;
 results.each { |rec| rec.print }
 puts results.first.titles["item"]
+
+results.map(&:pub_hash)
 ```
 or from terminal:
 
@@ -213,17 +215,21 @@ The WoS API does a partial string match on the DOI, it can return many results.
 
 ```ruby
 doi = '10.1118/1.598623'
-results = WebOfScience.queries.search_by_doi(doi).next_batch.to_a;
+results = WebOfScience.queries.user_query("DO=#{doi}").next_batch.to_a;
 results.each { |rec| rec.print }
 results[0].uid
 => "WOS:000081515000015"
+
+results.map(&:pub_hash)
 ```
 ### Fetch a WoS record by PMID
 
 ```ruby
 pmid='29273806'
-results = WebOfScience.queries.retrieve_by_pmid([pmid]).next_batch.to_a;
+results = WebOfScience.queries.retrieve_by_id(["MEDLINE:#{pmid}"]).next_batch.to_a;
 results.each { |rec| rec.print }
+
+results.map(&:pub_hash)
 ```
 
 ### Pubmed Query
@@ -281,7 +287,7 @@ retriever = WebOfScience.queries.search(params);
 results = retriever.next_batch.to_a;
 puts retriever.records_found # shows total number of results returned
 puts retriever.records_retrieved # show total number returned in the given batch
-results.each {|result| puts result.pub_hash[:title]}; # print all of the titles
+results.each {|result| puts result.pub_hash[:title]} # print all of the titles
 results = retriever.next_batch.to_a if retriever.next_batch? # get the next batch if available
 ```
 e.g. Search for a WoS record by title using WoS API and show the first record as a pub hash
