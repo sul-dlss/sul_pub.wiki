@@ -409,13 +409,8 @@ To return DOI, PMID and times cited given WoS IDs.  If you are starting with DOI
 ```
 wos_uids = ["WOS:000081515000015"]
 results = WebOfScience.links_client.links(wos_uids,fields: %w(timesCited doi pmid))
-=> {"WOS:000081515000015"=>{"timesCited"=>"86", "pmid"=>"10435530", "doi"=>"10.1118/1.598623"}}
-
-Clarivate::LinksClient::ALL_FIELDS # show all of the fields available
-=> ["ut", "doi", "pmid", "title", "isbn", "issn", "issue", "vol", "year", "tpages", "sourceURL", "timesCited", "citingArticlesURL", "relatedRecordsURL"]
+=> {"WOS:000081515000015"=>{"pmid"=>"MEDLINE:10435530"}}
 ```
-
-The full list of available fields you can request is also visible in the code: https://github.com/sul-dlss/sul_pub/blob/master/lib/clarivate/links_client.rb#L8
 
 All data via a Rake Task:
 ```
