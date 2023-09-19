@@ -31,7 +31,7 @@ RAILS_ENV=production bundle exec rake pubmed:harvest_authors_update["52"] # look
 ```
 RAILS_ENV=production bundle exec rake wos:harvest_authors # no lookback window = harvest all authors for all available times
 RAILS_ENV=production bundle exec rake wos:harvest_authors_update # lookback window = the default update timeframe specified in Settings.WOS.regular_harvest_timeframe
-RAILS_ENV=production bundle exec rake wos:harvest_authors_update["26week"] # lookback window = specified by WOS symbolicTimeSpan parameter
+RAILS_ENV=production bundle exec rake wos:harvest_authors_update["26W"] # lookback window = specified by WOS loadTimeSpan parameter
 ```
 ### Single Author
 
@@ -44,8 +44,8 @@ pub_count = author.publications.count;
 
 # set up your options, you really only need one of the below
 options = {} # accept defaults as defined in config/settings.yml
-options = {symbolicTimeSpan: '52week', relDate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is an examplefor 1 year (symbolicTimeSpan is for WoS, relDate is for Pubmed)
-options = {symbolicTimeSpan: nil, relDate: nil} # if you want to harvest for all time
+options = {loadTimeSpan: '52W', relDate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is an examplefor 1 year (loadTimeSpan is for WoS, relDate is for Pubmed)
+options = {loadTimeSpan: nil, relDate: nil} # if you want to harvest for all time
 
 # to harvest just one source
 WebOfScience.harvester.process_author(author, options); # for WoS only
@@ -146,7 +146,7 @@ author_query.name_query.send(:name_query) # the name query that will be sent to 
 author_query.orcid_query.send(:orcid_query) # the orcid query that will be sent to WoS (only makes sense if the user has an orcid, else returns an error)
 
 # with optional timespan, e.g. go back 1 year
-author_query = WebOfScience::QueryAuthor.new(author,{symbolicTimeSpan: '52week'}) # could also do things like 10year here
+author_query = WebOfScience::QueryAuthor.new(author,{loadTimeSpan: '52W'}) 
 uids_year  = author_query.uids
 
 # the authors current UIDs
@@ -265,13 +265,13 @@ results = retriever.next_batch.to_a if retriever.next_batch? # get the next batc
 results.each {|result| puts "#{result.pub_hash[:apa_citation]}\n\r"};nil
 ```
 
-e.g. set a really specific query with additional options from the WoS API, such as symbolicTimeSpan
+e.g. set a really specific query with additional options from the WoS API, such as loadTimeSpan
 ```ruby
 query = 'AU=("TestUser,First") AND AD=("Stanford" OR "Nebraska")' # publications involving both Stanford and University of Nebraska
-timespan = '52week'
+timespan = '52W'
 params = {:queryParameters=>
-  {:databaseId=>"WOK",:userQuery=>query,:queryLanguage=>"en",:symbolicTimeSpan=>timespan,
-  :"order!"=>[:databaseId, :userQuery, :symbolicTimeSpan, :queryLanguage]},
+  {:databaseId=>"WOK",:userQuery=>query,:queryLanguage=>"en",:loadTimeSpan=>timespan,
+  :"order!"=>[:databaseId, :userQuery, :loadTimeSpan, :queryLanguage]},
   :retrieveParameters=>{:firstRecord=>1,:count=>100,
   :viewField=>[{:collectionName=>"WOS", :fieldName=>[""]},
   {:collectionName=>"MEDLINE", :fieldName=>[""]}],:option=>[{:key=>"RecordIDs", :value=>"On"}]}}
