@@ -407,9 +407,9 @@ The WoS Links Client provides additional information, such as the times cited an
 
 To return DOI, PMID and times cited given WoS IDs.  If you are starting with DOIs, you can first look up the WoS UID given a query above.
 ```
-wos_uids = ["WOS:000081515000015"]
-results = WebOfScience.links_client.links(wos_uids,fields: %w(timesCited doi pmid))
-=> {"WOS:000081515000015"=>{"pmid"=>"MEDLINE:10435530"}}
+wos_uids = ["WOS:001061548400001"]
+results = WebOfScience.links_client.links(wos_uids)
+=> {"WOS:001061548400001"=>{"doi"=>"10.1038/s41387-023-00244-4", "pmid"=>"MEDLINE:37689792"}}
 ```
 
 All data via a Rake Task:
