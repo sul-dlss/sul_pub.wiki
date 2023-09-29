@@ -26,7 +26,7 @@ The alternative is for the user to "deny" the publications in the Profiles UI, w
 
 ## Merge Duplicate Authors
 
-This request also comes in typically via a HelpSU ticket to the Profiles project manager, and then gets routed to the sul-pub team.   The use case is an author who has two database rows in the system with two different IDs and those need to be merged into a single author record.  You need to know the "primary" record and the "duped" record, since you will be merging one into the other and want to be sure you end up with all of the publications associated with the record author record.
+This request also comes in typically via a HelpSU ticket to the Profiles project manager, and then gets routed to the sul-pub team.   The use case is an author who has two database rows in the system with two different IDs and those need to be merged into a single author record.  You need to know the "primary" record and the "duped" record, since you will be merging one into the other and want to be sure you end up with all of the publications associated with the correct author record.
 
 Steps to take:
 
