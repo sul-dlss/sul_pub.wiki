@@ -1,16 +1,5 @@
 # Summary of Clarivate APIs
 
-## The Links Service
-
-This API is intended to operate at the publication level when you know the publications you are looking for.
-
-Examples:
-* I know the WoSUID, can you tell me if it has a DOI or PMID?  
-* I know the WoSUID, can you tell me how many times this paper has been cited? (edited)
-
-Documentation: 
-https://help.incites.clarivate.com/LAMRService/WebServicesOverviewGroup/overview.html
-
 ## The Web Services Expanded API 
 
 This API is intended to search for publications by other criteria
