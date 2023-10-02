@@ -5,7 +5,7 @@
 This API is intended to search for publications by other criteria
 
 Examples:
-* I want to know which publications have been authored by Russ Altman, the response will include the WosIDs and most of the metadata for those records. LinksAMR could then be used to do updates to those known publications.
+* I want to know which publications have been authored by Russ Altman, the response will include the WosIDs and most of the metadata for those records. 
 
 Documentation for the older SOAP based API:
 http://help.incites.clarivate.com/wosWebServicesExpanded/WebServicesExpandedOverviewGroup/Introduction.html
