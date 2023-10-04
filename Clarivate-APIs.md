@@ -27,7 +27,7 @@ Documentation for the REST based API:
 The loadTimeSpan element defines a range of load dates. This is the date when a record was added to a database. If loadTimeSpan is omitted, then the maximum publication date time span will be inferred from the editions data.
   - The documented values are strings: '1W', '2W', '4W' (prior to today)
   - the actual values it accepts are any value of "ND" for 1 < N < ?, "NW" for 1 < N < 53, or "NY" for 1 <= N < 10...basically going back a certain number of days, weeks or years
-* If you want to just get WosUIDs for not full records, you need to issue two queries.  Basically, issue a normal query as you would for full records, but use a count of 0 (i.e. request no results).  The response will include a QueryID like this:
+* If you want to just get WosUIDs for not full records, you need to issue two queries.  Basically, issue a normal query as you would for full records, but use a `count` of 0 (e.g. add `count=0` to the query, thus request no results).  The response will include a QueryID like this:
 
 ```
       <map name="QueryResult">
