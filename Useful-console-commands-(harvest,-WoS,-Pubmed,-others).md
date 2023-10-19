@@ -276,14 +276,9 @@ results.each {|result| puts "#{result.pub_hash[:apa_citation]}\n\r"};nil
 e.g. set a really specific query with additional options from the WoS API, such as load_time_span
 ```ruby
 query = 'AU=("TestUser,First") AND AD=("Stanford" OR "Nebraska")' # publications involving both Stanford and University of Nebraska
-timespan = '52W'
-params = {:queryParameters=>
-  {:databaseId=>"WOK",:userQuery=>query,:queryLanguage=>"en",:load_time_span=>timespan,
-  :"order!"=>[:databaseId, :userQuery, :loadTimeSpan, :queryLanguage]},
-  :retrieveParameters=>{:firstRecord=>1,:count=>100,
-  :viewField=>[{:collectionName=>"WOS", :fieldName=>[""]},
-  {:collectionName=>"MEDLINE", :fieldName=>[""]}],:option=>[{:key=>"RecordIDs", :value=>"On"}]}}
-retriever = WebOfScience.queries.search(params);
+params = {database: 'WOS', load_time_span: '4W'}
+query_params = WebOfScience::UserQueryRestRetriever::Query.new(params)
+retriever = WebOfScience.queries.user_query(query, query_params:);
 results = retriever.next_batch.to_a;
 puts retriever.records_found # shows total number of results returned
 puts retriever.records_retrieved # show total number returned in the given batch
