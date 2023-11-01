@@ -266,13 +266,16 @@ query = 'AU=("Casciotti,Karen") AND AD=("Stanford" OR "Princeton" OR "Woods Hole
 # fetch UIDs only, not full records (fast)
 uids = WebOfScience.queries.user_query_uids(query).merged_uids
 
-# fetch full records (slower)
+# fetch first batch of full records (slower)
 retriever = WebOfScience.queries.user_query(query);
 results = retriever.next_batch.to_a;
 puts retriever.records_found # shows total number of results returned
 puts retriever.records_retrieved # show total number returned in the given batch
 results.each {|result| puts result.pub_hash[:title]}; # print all of the titles
 results = retriever.next_batch.to_a if retriever.next_batch? # get the next batch if available
+
+# fetch all records at once (even slower if there are multiple pages)
+results = retriever.send(:merged_records).to_a;
 
 # look at the citations
 results.each {|result| puts "#{result.pub_hash[:apa_citation]}\n\r"};nil
