@@ -261,7 +261,12 @@ you can also specify a `reldate=XXX` parameter to only lookback the specified nu
 Send an arbitrary query to WoS and fetch the results.  See the [WoS API documentation](https://github.com/sul-dlss/sul_pub/wiki/Clarivate-APIs) for query syntax.
 
 ```ruby
-query = 'AU=("TestUser,First") AND AD=("Stanford" OR "Nebraska")' # publications involving both Stanford and University of Nebraska
+query = 'AU=("Casciotti,Karen") AND AD=("Stanford" OR "Princeton" OR "Woods Hole")' 
+
+# fetch UIDs only, not full records (fast)
+uids = WebOfScience.queries.user_query_uids(query).merged_uids
+
+# fetch full records (slower)
 retriever = WebOfScience.queries.user_query(query);
 results = retriever.next_batch.to_a;
 puts retriever.records_found # shows total number of results returned
