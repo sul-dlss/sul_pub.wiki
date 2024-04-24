@@ -131,6 +131,16 @@ sunetuser,
 ,,Condoleezza,,Rice,"stanford,harvard"
 ```
 
+## Update a Pubmed record
+
+It is possible to refresh a Pubmed record with updated data from Pubmed and then rebuild the pub hash.  This is useful for a Pubmed provenance record that had a typo in the originally harvested data but is now fixed:
+
+```ruby
+pmid='25277988'
+pub = Publication.find_by_pmid(pmid)
+pub.update_from_pubmed
+```
+
 ## HB Alert for a bad ORCID Token
 
 You may see this HB alert: https://app.honeybadger.io/projects/50046/faults/80045843
