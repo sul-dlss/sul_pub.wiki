@@ -351,6 +351,13 @@ pub = Publication.find_by_pmid(pmid)
 pub.rebuild_pub_hash
 pub.save
 ```
+refresh a pubmed record with updated data from Pubmed and then rebuild the pub hash (useful for a pubmed provenance record that had a typo in the originally harvested data but is now fixed:
+
+```ruby
+pmid='25277988'
+pub = Publication.find_by_pmid(pmid)
+pub.update_from_pubmed
+```
 
 update pubmed addition data for an older sciencewire record (useful if pmcid is missing for some reason)
 ```ruby
