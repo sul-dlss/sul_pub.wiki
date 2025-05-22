@@ -17,6 +17,8 @@ Content-Type: application/json`
 CAPKEY: API_KEY_FROM_VAULT_FOR_ENVIRONMENT_TESTED
 ```
 
+Example calls are below with some sample data.  Note you will need to alter publication IDs, author IDs, etc. to match what actually exists in the database.
+
 1.  Get publications by date: specify a date, get all publications after this date
 
 GET to `/publications.json?changedSince=2024-01-01`
