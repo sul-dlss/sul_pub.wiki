@@ -9,7 +9,12 @@ However, it can be easier to do this via a browser based extension for making RE
 
 You can then save common API calls, edit the data you are posting and see the responses easily.
 
-Useful calls to test:
+## Useful calls to test:
+
+Each call needs to have the following headers:
+- `Content-Type: application/json`
+- `CAPKEY: API_KEY_FROM_VAULT_FOR_ENVIRONMENT_TESTED`
+
 - Get publications by date: specify a date, get all publications after this date
 
 GET to `/publications.json?changedSince=2024-01-01`
