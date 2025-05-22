@@ -13,7 +13,7 @@ You can then save common API calls, edit the data you are posting and see the re
 
 Each call needs to have the following headers:
 ```
-Content-Type: application/json`
+Content-Type: application/json
 CAPKEY: API_KEY_FROM_VAULT_FOR_ENVIRONMENT_TESTED
 ```
 
