@@ -12,8 +12,10 @@ You can then save common API calls, edit the data you are posting and see the re
 ## Useful calls to test:
 
 Each call needs to have the following headers:
-- `Content-Type: application/json`
-- `CAPKEY: API_KEY_FROM_VAULT_FOR_ENVIRONMENT_TESTED`
+```
+Content-Type: application/json`
+CAPKEY: API_KEY_FROM_VAULT_FOR_ENVIRONMENT_TESTED
+```
 
 - Get publications by date: specify a date, get all publications after this date
 
