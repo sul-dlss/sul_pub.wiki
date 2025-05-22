@@ -21,44 +21,44 @@ CAPKEY: API_KEY_FROM_VAULT_FOR_ENVIRONMENT_TESTED
 
 GET to `/publications.json?changedSince=2024-01-01`
 
-1. Get publication for a specific author: specify an author, get all publications for this author
+2. Get publication for a specific author: specify an author, get all publications for this author
 
 GET to `/publications.json?capProfileId=35324`
 
-1. Get a specific publication: specify a publication, get details for that publication
+3. Get a specific publication: specify a publication, get details for that publication
 
 GET to `/publications.json/248211`
 
-1. Accept/deny a publication (update contribution): specify a publication and author and contributions attribute, update it
+4. Accept/deny a publication (update contribution): specify a publication and author and contributions attribute, update it
 
 PATCH to `/authorship.json` with JSON like `{"cap_profile_id":"35324","featured":false,"status":"denied","sul_pub_id":"921815"}`
 
-1. Assign an existing publication to an existing author (create contribution):  specify a publication and author and contributions attribute, create it
+5. Assign an existing publication to an existing author (create contribution):  specify a publication and author and contributions attribute, create it
 
 POST to `/authorship.json` with JSON like `{"cap_profile_id":"35324","featured":false,"status":"approved","visibility":"PUBLIC","sul_pub_id":"921815"}`
 
-1. Create a new manually entered publication (create publication and contribution): specify a publication details and an author, create it
+6. Create a new manually entered publication (create publication and contribution): specify a publication details and an author, create it
 
 POST to `/publications` with JSON like
 ```
 {"type":"book","title":"Test Title","year":"1938","issn":"32242424","pages":"34-56","author":[{"name":"Peter Mangiafico"}],"authorship":[{"cap_profile_id":35324,"sul_author_id":17853,"status":"APPROVED","visibility":"PUBLIC","featured":true,"additionalProperties":{}}]}
 ```
 
-1. Update an existing manual publication: specify a publication and new details, update it
+7. Update an existing manual publication: specify a publication and new details, update it
 
 PUT to `/publications/921684` with JSON like
 ```
 {"type":"book","title":"Test Title 2","year":"1938","issn":"32242424","pages":"34-56","author":[{"name":"Peter Mangiafico"}],"authorship":[{"cap_profile_id":35324,"sul_author_id":17853,"status":"APPROVED","visibility":"PUBLIC","featured":true,"additionalProperties":{}}]}
 ```
 
-1. Search by DOI: specify a DOI, return matching publications
+8. Search by DOI: specify a DOI, return matching publications
 
 GET to `/publications/sourcelookup.json?doi=10.1109/T-PAS.1977.32416`
 
-1. Search by PMID: specify a PMID, return matching publications
+9. Search by PMID: specify a PMID, return matching publications
 
 GET to `/publications/sourcelookup.json?pmid=12345`
 
-1. Search by title: specify a title, return matching publications
+10. Search by title: specify a title, return matching publications
 
 GET to `/publications/sourcelookup.json?title=Noise+Power+Spectra`
