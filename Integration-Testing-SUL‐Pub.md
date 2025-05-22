@@ -4,7 +4,6 @@ This can be done via carefully crafted CURL commands using the API key, which is
 
 However, it can be easier to do this via a browser based extension for making REST calls visually.  One such example is called RESTer:
 
-- Chrome: https://chromewebstore.google.com/detail/rester/eejfoncpjfgmeleakejdcanedmefagga
 - Firefox: https://addons.mozilla.org/en-US/firefox/addon/rester/
 
 You can then save common API calls, edit the data you are posting and see the responses easily.
