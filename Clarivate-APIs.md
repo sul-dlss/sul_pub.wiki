@@ -4,6 +4,8 @@
 
 This API is intended to search for publications by other criteria
 
+Release notes: https://clarivate.com/academia-government/release-notes/wos-apis/
+
 Examples:
 
 * I want to know which publications have been authored by Russ Altman, the response will include the WosIDs and most of the metadata for those records. 
