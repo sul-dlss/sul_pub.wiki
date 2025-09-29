@@ -318,10 +318,10 @@ records = WebOfScienceSourceRecord.where.not(pmid: nil)
 
 ### Updating the pub hash
 
-update pub_hash for WoS provenance record
+update pub_hash for WoS provenance record using the web of science source record in the database
 ```ruby
-uid='WOS:000425499800006'  # WOS:000393359400001
-record = WebOfScienceSourceRecord.find_by_uid(uid)
+uid='WOS:000425499800006'  
+record = WebOfScienceSourceRecord.find_by_uid(uid) # this will find the existing record in the database
 pub = Publication.find_by(wos_uid: uid)
 authors = pub.authors
 wos_record = WebOfScience::Record.new(record: record.source_data,encoded_record: false)
@@ -333,6 +333,27 @@ pub.save! # update the pub_hash with wos_record data
 processor = WebOfScience::ProcessRecords.new(authors.first,WebOfScience::Records.new(records:wos_record.source_data))
 processor.send(:pubmed_additions,processor.send(:records))
 ```
+
+update pub_hash for WoS provenance record using an updated web of science source record pulled from the API:
+```ruby
+uid = 'WOS:000087898000028'
+results = WebOfScience.queries.retrieve_by_id([uid]).next_batch.to_a; # this pulls a new record from the WoS API
+new_record = results[0].to_xml
+db_record = WebOfScienceSourceRecord.find_by_uid(uid) # this will find the existing record in the database
+db_record.source_data = new_record
+db_record.save # update the database
+wos_record = WebOfScience::Record.new(record: db_record.source_data,encoded_record: false)
+pub.pub_hash = wos_record.pub_hash
+
+pub.pubhash_needs_update = true
+pub.save! # update the pub_hash with wos_record data
+
+# add in any supplementary pubmed data if needed
+processor = WebOfScience::ProcessRecords.new(authors.first,WebOfScience::Records.new(records:wos_record.source_data))
+processor.send(:pubmed_additions,processor.send(:records))
+```
+
+
 update pub_hash for a PMID provenance record
 ```ruby
 pmid='29632959'
