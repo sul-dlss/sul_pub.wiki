@@ -236,7 +236,7 @@ results.map(&:pub_hash)
 
 See the pubmed query that would be sent for a harvest
 
-```
+```ruby
 sunetid='petucket'
 author=Author.find_by_sunetid(sunetid);
 query = Pubmed::QueryAuthor.new(author, {});nil
@@ -297,8 +297,16 @@ e.g. Search for a WoS record by title using WoS API and show the first record as
 
 ```ruby
 title = "ESTIMATION OF THE AVERAGE WARFARIN MAINTENANCE DOSE IN SAUDI POPULATION"
-puts WebOfScience.queries.user_query("TI=\"#{title}\"").next_batch.to_a.first.pub_hash
+pub_hash = WebOfScience.queries.user_query("TI=\"#{title}\"").next_batch.to_a.first.pub_hash
 ```
+
+e.g. Search for a WoS record by Wos_UID using WoS API and show the first record as a pub hash
+
+```ruby
+uid= "WOS:000083212200022"
+pub_hash = WebOfScience.queries.user_query("UT=\"#{uid}\"").next_batch.to_a.first.pub_hash
+```
+
 ### `WebOfScienceSourceRecord` data
 
 find all the MEDLINE records
