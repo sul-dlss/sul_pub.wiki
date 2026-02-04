@@ -6,7 +6,7 @@ Periodically, we'll get an email or HelpSU ticket saying that we need to "catch 
 We'll do a specific targeted retrieval of known/manually determined citations for this faculty member and use a rake task to harvest those citations from Web of Science.  Once we've made the authorship association for this faculty member, we can either wait for overnight processing to pick them up or send a note to CAP support to ask them to do a directed harvest for those faculty.
 
 ## Step-by-step guide
-Support staff generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  Grace typically manually go into [Web of Knowledge](https://stanford.idm.oclc.org/login?url=http://webofknowledge.com/UA) (another Clarivate service) to do a manual search to create a search result for the faculty member.  
+Support staff generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  You can do this manually go into [Web of Knowledge](https://stanford.idm.oclc.org/login?url=http://webofknowledge.com/UA) (another Clarivate service) to do a manual search to create a search result for the faculty member.  
 
 Possible query to use:
 `AUTHOR: Last Name, First Initial OR Last Name, First Name`
@@ -41,4 +41,14 @@ RAILS_ENV=production bundle exec rake wos:assign_uids[12345] < '/tmp/diehn.txt'
 To view progress, tail the log (only of course in a different process or if you happened to use nohup above)or just watch the output of the rake task:
 ```
 tail -99f log/web_of_science.log
+```
+
+## DOIs
+
+If you have DOIs, you avoid the initial search against the Web of Science and just a create a line delimited file of DOIs, and this rake task instead:
+
+```
+ssh pub@sul-pub-prod
+cd sul-pub/current
+RAILS_ENV=production bundle exec rake wos:assign_dois[12345] < '/tmp/diehn_dois.txt'
 ```
