@@ -5,6 +5,8 @@ Periodically, we'll get an email or HelpSU ticket saying that we need to "catch 
 
 We'll do a specific targeted retrieval of known/manually determined citations for this faculty member and use a rake task to harvest those citations from Web of Science.  Once we've made the authorship association for this faculty member, we can either wait for overnight processing to pick them up or send a note to CAP support to ask them to do a directed harvest for those faculty.
 
+All publications added via these rake tasks will be marked as new, just like a harvested publication (they are not automatically approved).
+
 ## Step-by-step guide
 Support staff generates a spreadsheet that lists the CAP ProfileID and the list of WoSIDs for the faculty member.  You can do this manually go into [Web of Knowledge](https://stanford.idm.oclc.org/login?url=http://webofknowledge.com/UA) (another Clarivate service) to do a manual search to create a search result for the faculty member.  
 
