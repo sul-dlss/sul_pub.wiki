@@ -27,7 +27,7 @@ RAILS_ENV=production bundle exec rake harvest:all_authors_update # lookback wind
 ```
 RAILS_ENV=production bundle exec rake pubmed:harvest_authors # no lookback window = harvest all authors for all available times
 RAILS_ENV=production bundle exec rake pubmed:harvest_authors_update # lookback window = the default update timeframe specified in Settings.PUBMED.regular_harvest_timeframe
-RAILS_ENV=production bundle exec rake pubmed:harvest_authors_update["52"] # lookback window = specified by Pubmed relDate parameter
+RAILS_ENV=production bundle exec rake pubmed:harvest_authors_update["52"] # lookback window = specified by Pubmed reldate parameter
 ```
 **Just WOS:**
 ```
@@ -46,8 +46,8 @@ pub_count = author.publications.count;
 
 # set up your options, you really only need one of the below
 options = {} # accept defaults as defined in config/settings.yml
-options = {load_time_span: '52W', relDate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is an example for 1 year (load_time_span is for WoS, relDate is for Pubmed)
-options = {load_time_span: nil, relDate: nil} # if you want to harvest for all time
+options = {load_time_span: '52W', reldate: '365'} # if you want to change the default lookup harvesting time, send in options for each harvester, this is an example for 1 year (load_time_span is for WoS, reldate is for Pubmed)
+options = {load_time_span: nil, reldate: nil} # if you want to harvest for all time
 
 # to harvest just one source
 WebOfScience.harvester.process_author(author, options) # for WoS only
